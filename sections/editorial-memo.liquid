@@ -1,82 +1,82 @@
-<section class="split section-pad split--{{ section.settings.layout }}">
-  <div class="page-width split__inner">
-    <div class="split__media">
-      {%- if section.settings.image != blank -%}
-        {{ section.settings.image | image_url: width: 1800 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 50vw, 100vw', widths: '600, 900, 1200, 1800', class: 'split__img' }}
-      {%- else -%}
-        {{ 'lifestyle-2' | placeholder_svg_tag: 'split__img placeholder-svg' }}
-      {%- endif -%}
-      {%- if section.settings.show_stamp -%}
-        {% render 'stamp', class: 'split__stamp', center: section.settings.stamp_center %}
-      {%- endif -%}
-    </div>
-
-    <div class="split__content">
-      <div class="memo-sheet">
-        <dl class="memo-sheet__meta memo">
-          {%- for block in section.blocks -%}
-            <div class="memo-sheet__row" {{ block.shopify_attributes }}>
-              <dt>{{ block.settings.label }}</dt>
-              <dd>{{ block.settings.value }}</dd>
-            </div>
-          {%- endfor -%}
-        </dl>
-        {%- if section.settings.heading != blank -%}
-          <h2 class="display display--md split__heading">{{ section.settings.heading }}</h2>
-        {%- endif -%}
-        {%- if section.settings.text != blank -%}
-          <div class="rte split__text">{{ section.settings.text }}</div>
-        {%- endif -%}
-        {%- if section.settings.button_label != blank -%}
-          <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="link-button">{{ section.settings.button_label }} {% render 'icon', name: 'arrow' %}</a>
-        {%- endif -%}
-        {%- if section.settings.signature != blank -%}
-          <p class="split__signature">{{ section.settings.signature }}</p>
+<section class="memo-room section-pad">
+  <div class="page-width memo-room__inner memo-room--{{ section.settings.layout }}">
+    <figure class="polaroid">
+      <div class="polaroid__photo">
+        {%- if section.settings.image != blank -%}
+          {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 40vw, 90vw', widths: '600, 900, 1400', class: 'polaroid__img' }}
+        {%- else -%}
+          {{ 'lifestyle-2' | placeholder_svg_tag: 'polaroid__img placeholder-svg' }}
         {%- endif -%}
       </div>
-    </div>
+      <figcaption class="polaroid__cap">{{ section.settings.photo_caption }}</figcaption>
+      <span class="tape-strip" aria-hidden="true"></span>
+    </figure>
+
+    <article class="memo-sheet">
+      <svg class="coffee-ring" viewBox="0 0 200 200" aria-hidden="true">
+        <defs><filter id="ring-rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter></defs>
+        <g filter="url(#ring-rough)" fill="none">
+          <circle cx="100" cy="100" r="78" stroke="#8a5a2b" stroke-width="7" opacity=".16"/>
+          <circle cx="100" cy="100" r="74" stroke="#8a5a2b" stroke-width="2" opacity=".22"/>
+          <path d="M40 140 A78 78 0 0 0 150 160" stroke="#6b4320" stroke-width="3" opacity=".2"/>
+        </g>
+      </svg>
+
+      <header class="memo-sheet__head">
+        <p class="engraved memo-sheet__co">{{ shop.name }}</p>
+        <p class="type memo-sheet__kind">{{ section.settings.kind }}</p>
+      </header>
+      <dl class="memo-sheet__meta type">
+        {%- for block in section.blocks -%}
+          <div class="memo-sheet__row" {{ block.shopify_attributes }}><dt>{{ block.settings.label }}:</dt><dd>{{ block.settings.value }}</dd></div>
+        {%- endfor -%}
+      </dl>
+      <div class="memo-sheet__body type" data-typewriter>{{ section.settings.text }}</div>
+      <p class="memo-sheet__sign">{{ section.settings.signature }}</p>
+      {%- if section.settings.button_label != blank -%}
+        <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="link-type">{{ section.settings.button_label }} →</a>
+      {%- endif -%}
+      <span class="stamp-ink stamp-ink--red memo-sheet__stamp">{{ section.settings.stamp }}</span>
+    </article>
   </div>
 </section>
 
 {% schema %}
 {
-  "name": "Editorial memo",
-  "class": "section-split",
+  "name": "Interoffice type",
+  "class": "section-memo",
   "settings": [
-    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "image_picker", "id": "image", "label": "Pinned photo" },
+    { "type": "text", "id": "photo_caption", "label": "Photo caption", "default": "Q3 offsite. Nobody came." },
     {
-      "type": "select", "id": "layout", "label": "Image position", "default": "image-left",
-      "options": [
-        { "value": "image-left", "label": "Left" },
-        { "value": "image-right", "label": "Right" }
-      ]
+      "type": "select", "id": "layout", "label": "Photo position", "default": "left",
+      "options": [{ "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }]
     },
-    { "type": "checkbox", "id": "show_stamp", "label": "Show stamp on image", "default": true },
-    { "type": "text", "id": "stamp_center", "label": "Stamp center", "default": "✦" },
-    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Apply for unemployment. <em>Wear it well.</em>" },
-    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Every piece is made in small runs from long-staple cotton, garment-dyed for a softness that only improves with prolonged lounging. We take leisure seriously, so you don't have to.</p>" },
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "Read the handbook" },
-    { "type": "url", "id": "button_link", "label": "Button link" },
-    { "type": "text", "id": "signature", "label": "Signature", "default": "— The Management" }
+    { "type": "text", "id": "kind", "label": "Memo type", "default": "Interoffice memorandum · Nº 001" },
+    { "type": "richtext", "id": "text", "label": "Memo body", "default": "<p>Effective immediately, the dress code is rescinded. In its place: heavyweight cotton, garment-dyed in small runs, cut boxy for long afternoons of deliberate inactivity.</p><p>Staff are reminded that the uniform is not suitable for job interviews. This is intentional.</p>" },
+    { "type": "text", "id": "signature", "label": "Signature", "default": "The Management" },
+    { "type": "text", "id": "stamp", "label": "Stamp", "default": "Confidential" },
+    { "type": "text", "id": "button_label", "label": "Link label", "default": "Read the employee handbook" },
+    { "type": "url", "id": "button_link", "label": "Link" }
   ],
   "blocks": [
     {
       "type": "row",
-      "name": "Memo row",
+      "name": "Header row",
       "settings": [
         { "type": "text", "id": "label", "label": "Label", "default": "To" },
-        { "type": "text", "id": "value", "label": "Value", "default": "All staff" }
+        { "type": "text", "id": "value", "label": "Value", "default": "All staff (none)" }
       ]
     }
   ],
   "max_blocks": 5,
   "presets": [
     {
-      "name": "Editorial memo",
+      "name": "Interoffice type",
       "blocks": [
         { "type": "row", "settings": { "label": "To", "value": "All staff (none)" } },
         { "type": "row", "settings": { "label": "From", "value": "The Management" } },
-        { "type": "row", "settings": { "label": "Re", "value": "Dress code, effective never" } }
+        { "type": "row", "settings": { "label": "Re", "value": "Revised dress code, effective never" } }
       ]
     }
   ]

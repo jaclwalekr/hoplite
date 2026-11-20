@@ -1,14 +1,14 @@
 <section class="account page-width">
   <header class="page-head account__head">
     <div>
-      <p class="memo">{{ 'customer.account.eyebrow' | t }}</p>
+      <p class="type">{{ 'customer.account.eyebrow' | t }}</p>
       <h1 class="display display--lg">{{ 'customer.account.title' | t: name: customer.first_name }}</h1>
     </div>
     <a href="{{ routes.account_logout_url }}" class="link-button">{{ 'customer.account.logout' | t }}</a>
   </header>
   <div class="account__grid">
     <div>
-      <h2 class="memo account__label">{{ 'customer.orders.title' | t }}</h2>
+      <h2 class="type account__label">{{ 'customer.orders.title' | t }}</h2>
       {%- paginate customer.orders by 20 -%}
         {%- if customer.orders.size > 0 -%}
           <table class="table">
@@ -31,7 +31,7 @@
       {%- endpaginate -%}
     </div>
     <aside>
-      <h2 class="memo account__label">{{ 'customer.account.details' | t }}</h2>
+      <h2 class="type account__label">{{ 'customer.account.details' | t }}</h2>
       {{ customer.default_address | format_address }}
       <a href="{{ routes.account_addresses_url }}" class="link-button">{{ 'customer.account.view_addresses' | t: count: customer.addresses_count }}</a>
     </aside>

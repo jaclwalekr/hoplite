@@ -1,27 +1,27 @@
-<section class="lookbook section-pad">
+<section class="floors section-pad">
   <div class="page-width">
-    {%- if section.settings.heading != blank -%}
-      <div class="section-head">
-        <div>
-          {%- if section.settings.eyebrow != blank -%}<p class="memo">{{ section.settings.eyebrow }}</p>{%- endif -%}
-          <h2 class="display display--md">{{ section.settings.heading }}</h2>
-        </div>
+    <div class="ledger-head">
+      <div class="ledger-head__l">
+        <p class="type">{{ section.settings.eyebrow }}</p>
+        <h2 class="display display--lg">{{ section.settings.heading }}</h2>
       </div>
-    {%- endif -%}
-    <div class="lookbook__grid lookbook__grid--{{ section.blocks.size }}">
+    </div>
+    <div class="floors__grid floors__grid--{{ section.blocks.size }}">
       {%- for block in section.blocks -%}
-        <a class="lookbook__tile" href="{{ block.settings.link | default: '#' }}" {{ block.shopify_attributes }}>
-          <div class="lookbook__media">
+        <a class="floor-door" href="{{ block.settings.link | default: routes.all_products_collection_url }}" data-elevator-link data-floor="{{ block.settings.floor | escape }}" {{ block.shopify_attributes }}>
+          <div class="floor-door__frame">
             {%- if block.settings.image != blank -%}
-              {{ block.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 50vw, 100vw', widths: '600, 900, 1200, 1600', class: 'lookbook__img' }}
+              {{ block.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 50vw, 100vw', widths: '600, 900, 1200, 1600', class: 'floor-door__img' }}
             {%- else -%}
               {%- assign ph = forloop.index | modulo: 2 | plus: 1 | prepend: 'lifestyle-' -%}
-              {{ ph | placeholder_svg_tag: 'lookbook__img placeholder-svg' }}
+              {{ ph | placeholder_svg_tag: 'floor-door__img placeholder-svg' }}
             {%- endif -%}
+            <span class="floor-door__glass type">{{ block.settings.glass }}</span>
           </div>
-          <div class="lookbook__caption">
-            <span class="memo">{{ forloop.index | prepend: '0' }} — {{ block.settings.label }}</span>
-            <span class="display lookbook__title">{{ block.settings.title }}</span>
+          <div class="floor-door__plaque">
+            <span class="floor-door__no engraved">{{ block.settings.floor }}</span>
+            <span class="floor-door__title display">{{ block.settings.title }}</span>
+            <span class="type floor-door__go">{{ 'building.press_to_visit' | t }} →</span>
           </div>
         </a>
       {%- endfor -%}
@@ -31,20 +31,21 @@
 
 {% schema %}
 {
-  "name": "Lookbook tiles",
-  "class": "section-lookbook",
+  "name": "Floor directory",
+  "class": "section-floors",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Departments" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Human Resources" }
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Building directory" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Departments by floor" }
   ],
   "blocks": [
     {
-      "type": "tile",
-      "name": "Tile",
+      "type": "door",
+      "name": "Office door",
       "settings": [
         { "type": "image_picker", "id": "image", "label": "Image" },
-        { "type": "text", "id": "label", "label": "Label", "default": "Department" },
-        { "type": "text", "id": "title", "label": "Title", "default": "Tees" },
+        { "type": "text", "id": "floor", "label": "Floor", "default": "1" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Graphic tees" },
+        { "type": "text", "id": "glass", "label": "Frosted-glass lettering", "default": "Private — Knock never" },
         { "type": "url", "id": "link", "label": "Link" }
       ]
     }
@@ -52,10 +53,10 @@
   "max_blocks": 3,
   "presets": [
     {
-      "name": "Lookbook tiles",
+      "name": "Floor directory",
       "blocks": [
-        { "type": "tile", "settings": { "label": "Full-time", "title": "Graphic Tees" } },
-        { "type": "tile", "settings": { "label": "Part-time", "title": "Knitwear & Fleece" } }
+        { "type": "door", "settings": { "floor": "1", "title": "Graphic tees", "glass": "Human Resources" } },
+        { "type": "door", "settings": { "floor": "2", "title": "Knitwear & fleece", "glass": "Executive Lounge" } }
       ]
     }
   ]

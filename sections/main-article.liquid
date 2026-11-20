@@ -1,6 +1,6 @@
 <article class="article page-width page-width--narrow">
   <header class="page-head">
-    <p class="memo"><a href="{{ blog.url }}">{{ blog.title }}</a> / {{ article.published_at | date: format: 'date' }}</p>
+    <p class="type"><a href="{{ blog.url }}">{{ blog.title }}</a> / {{ article.published_at | date: format: 'date' }}</p>
     <h1 class="display display--lg">{{ article.title }}</h1>
   </header>
   {%- if article.image -%}
@@ -9,7 +9,7 @@
     </div>
   {%- endif -%}
   <div class="rte article__content">{{ article.content }}</div>
-  <p class="memo muted article__sign">— {{ article.author }}</p>
+  <p class="type muted article__sign">— {{ article.author }}</p>
 </article>
 
 {% schema %}

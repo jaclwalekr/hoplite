@@ -1,52 +1,63 @@
-<section class="newsletter section-pad newsletter--{{ section.settings.tone }}">
-  <div class="page-width newsletter__inner">
-    {% render 'stamp', class: 'newsletter__stamp', text: section.settings.stamp_text, center: section.settings.stamp_center %}
-    <div class="newsletter__body">
-      {%- if section.settings.eyebrow != blank -%}<p class="memo">{{ section.settings.eyebrow }}</p>{%- endif -%}
-      <h2 class="display display--lg">{{ section.settings.heading }}</h2>
-      {%- if section.settings.text != blank -%}<div class="rte newsletter__text">{{ section.settings.text }}</div>{%- endif -%}
-
-      {%- form 'customer', class: 'newsletter-form', id: 'NewsletterSection' -%}
+<section class="application section-pad" id="application">
+  <div class="page-width application__inner">
+    {%- form 'customer', class: 'application__form', id: 'ApplicationForm' -%}
+      {%- if form.posted_successfully? -%}
+        <article class="letter">
+          <p class="engraved letter__co">{{ shop.name }}</p>
+          <p class="type letter__date">{{ 'now' | date: '%B %-d, %Y' }}</p>
+          <p class="letter__body">{{ section.settings.success_text }}</p>
+          <p class="letter__sign">{{ 'building.letter_sign' | t }}</p>
+          {% render 'seal', class: 'letter__seal', text: 'Accepted · Accepted · Accepted · ' %}
+        </article>
+      {%- else -%}
+        <header class="application__head">
+          <p class="type">{{ section.settings.form_no }}</p>
+          <h2 class="display display--lg">{{ section.settings.heading }}</h2>
+          <div class="rte application__text">{{ section.settings.text }}</div>
+        </header>
         <input type="hidden" name="contact[tags]" value="newsletter">
-        <div class="newsletter-form__row">
-          <label class="visually-hidden" for="NewsletterEmail-{{ section.id }}">{{ 'newsletter.label' | t }}</label>
-          <input id="NewsletterEmail-{{ section.id }}" type="email" name="contact[email]" autocomplete="email" required placeholder="{{ 'newsletter.placeholder' | t }}">
+        <ol class="application__fields">
+          <li class="application__field">
+            <label class="type" for="ApplicationEmail-{{ section.id }}">1. {{ 'building.application.email' | t }}</label>
+            <input id="ApplicationEmail-{{ section.id }}" type="email" name="contact[email]" autocomplete="email" required class="field--line" placeholder="{{ 'newsletter.placeholder' | t }}">
+          </li>
+          <li class="application__field">
+            <span class="type">2. {{ 'building.application.experience' | t }}</span>
+            <div class="application__checks type" aria-hidden="true">
+              <span class="checkbox-ink is-checked">{{ 'building.application.none' | t }}</span>
+              <span class="checkbox-ink">{{ 'building.application.some' | t }}</span>
+              <span class="checkbox-ink is-struck">{{ 'building.application.lots' | t }}</span>
+            </div>
+          </li>
+          <li class="application__field">
+            <span class="type">3. {{ 'building.application.salary' | t }}</span>
+            <span class="application__scrawl" aria-hidden="true">{{ 'building.application.salary_value' | t }}</span>
+          </li>
+        </ol>
+        {%- if form.errors -%}
+          <p class="form-status form-status--error type" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+        {%- endif -%}
+        <div class="application__submit">
           <button type="submit" class="button">{{ section.settings.button_label }}</button>
+          <p class="type muted">{{ section.settings.fine_print }}</p>
         </div>
-        {%- if form.posted_successfully? -%}
-          <p class="form-status memo" role="status">{{ 'newsletter.success' | t }}</p>
-        {%- elsif form.errors -%}
-          <p class="form-status form-status--error memo" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
-        {%- endif -%}
-        {%- if section.settings.fine_print != blank -%}
-          <p class="newsletter__fine memo muted">{{ section.settings.fine_print }}</p>
-        {%- endif -%}
-      {%- endform -%}
-    </div>
+      {%- endif -%}
+    {%- endform -%}
   </div>
 </section>
 
 {% schema %}
 {
-  "name": "Newsletter",
-  "class": "section-newsletter",
+  "name": "Job application",
+  "class": "section-application",
   "settings": [
-    {
-      "type": "select", "id": "tone", "label": "Color", "default": "surface",
-      "options": [
-        { "value": "default", "label": "Background" },
-        { "value": "surface", "label": "Surface" },
-        { "value": "inverse", "label": "Inverse" }
-      ]
-    },
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Form UC-1 — Application" },
-    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Apply for <em>unemployment.</em>" },
-    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>First access to new drops, quiet restocks and the occasional memo. No interview. No follow-up call.</p>" },
+    { "type": "text", "id": "form_no", "label": "Form number", "default": "Form UC-1 — Application for unemployment" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "We are not hiring. <em>Apply anyway.</em>" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Successful applicants receive first access to new departments, quiet restocks and the occasional memo. No interview. No follow-up call.</p>" },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Submit application" },
-    { "type": "text", "id": "fine_print", "label": "Fine print", "default": "By applying you agree to receive marketing emails. Unsubscribe whenever you find a job." },
-    { "type": "text", "id": "stamp_text", "label": "Stamp text", "default": "Application Approved · Application Approved · " },
-    { "type": "text", "id": "stamp_center", "label": "Stamp center", "default": "✓" }
+    { "type": "text", "id": "fine_print", "label": "Fine print", "default": "By applying you agree to receive emails. Resign anytime." },
+    { "type": "textarea", "id": "success_text", "label": "Acceptance letter", "default": "Dear applicant, after careful consideration we are delighted to inform you that you have been accepted to absolutely nothing. You will hear from us occasionally, and without warning." }
   ],
-  "presets": [{ "name": "Newsletter" }]
+  "presets": [{ "name": "Job application" }]
 }
 {% endschema %}

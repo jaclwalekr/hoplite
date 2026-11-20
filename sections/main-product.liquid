@@ -1,35 +1,45 @@
 {%- liquid
   assign current_variant = product.selected_or_first_available_variant
   assign form_id = 'product-form-' | append: section.id
+  assign file_no = product.id | modulo: 10000 | prepend: '000' | slice: -4, 4
+  assign dept = product.type | default: settings.card_department
+  assign exhibits = 'A,B,C,D,E,F,G,H,I,J,K,L' | split: ','
 -%}
-<section class="product page-width" data-product-section data-section-id="{{ section.id }}">
-  <div class="product__gallery" aria-label="{{ 'products.product.gallery' | t }}">
+<section class="record page-width" data-product-section data-section-id="{{ section.id }}">
+  <div class="record__gallery" aria-label="{{ 'products.product.gallery' | t }}">
     {%- if product.media.size > 0 -%}
       {%- for media in product.media -%}
-        <figure class="product__media{% if media.id == current_variant.featured_media.id %} is-current{% endif %}" data-media-id="{{ media.id }}">
+        <figure class="record__media" data-media-id="{{ media.id }}">
           {%- case media.media_type -%}
             {%- when 'image' -%}
               {%- assign loading = 'lazy' -%}
               {%- if forloop.first -%}{%- assign loading = 'eager' -%}{%- endif -%}
-              {{ media | image_url: width: 2000 | image_tag: loading: loading, sizes: '(min-width: 990px) 60vw, 100vw', widths: '600, 900, 1200, 1600, 2000', class: 'product__img' }}
+              {{ media | image_url: width: 2000 | image_tag: loading: loading, sizes: '(min-width: 990px) 55vw, 100vw', widths: '600, 900, 1200, 1600, 2000', class: 'record__img' }}
             {%- when 'video' -%}
-              {{ media | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true, class: 'product__img' }}
+              {{ media | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true, class: 'record__img' }}
             {%- when 'external_video' -%}
-              {{ media | external_video_tag: class: 'product__img' }}
+              {{ media | external_video_tag: class: 'record__img' }}
             {%- else -%}
-              {{ media | media_tag: class: 'product__img' }}
+              {{ media | media_tag: class: 'record__img' }}
           {%- endcase -%}
+          {%- assign ex_index = forloop.index0 | modulo: 12 -%}
+          <figcaption class="type record__exhibit">{{ 'products.product.exhibit' | t }} {{ exhibits[ex_index] }}</figcaption>
         </figure>
       {%- endfor -%}
     {%- else -%}
-      <figure class="product__media">{{ 'product-apparel-1' | placeholder_svg_tag: 'product__img placeholder-svg' }}</figure>
+      <figure class="record__media">{{ 'product-apparel-1' | placeholder_svg_tag: 'record__img placeholder-svg' }}<figcaption class="type record__exhibit">{{ 'products.product.exhibit' | t }} A</figcaption></figure>
     {%- endif -%}
   </div>
 
-  <div class="product__info">
-    <div class="product__info-inner">
-      <nav class="breadcrumb memo" aria-label="{{ 'general.breadcrumb' | t }}">
-        <a href="{{ routes.root_url }}">{{ shop.name }}</a>
+  <div class="record__info">
+    <div class="record__sheet">
+      <div class="record__sheet-head type">
+        <span>{{ 'products.product.record_form' | t }}</span>
+        <span>{{ 'products.product.file_no' | t }} {{ file_no }}</span>
+      </div>
+
+      <nav class="breadcrumb type" aria-label="{{ 'general.breadcrumb' | t }}">
+        <a href="{{ routes.root_url }}">{{ 'building.lobby' | t }}</a>
         <span aria-hidden="true">/</span>
         {%- if collection -%}
           <a href="{{ collection.url }}">{{ collection.title }}</a>
@@ -41,17 +51,18 @@
       {%- for block in section.blocks -%}
         {%- case block.type -%}
           {%- when 'title' -%}
-            <h1 class="display display--md product__title" {{ block.shopify_attributes }}>{{ product.title }}</h1>
+            <h1 class="display display--md record__title" {{ block.shopify_attributes }}>{{ product.title }}</h1>
 
-          {%- when 'price' -%}
-            <div class="product__price" data-product-price {{ block.shopify_attributes }}>
-              {% render 'price', product: product %}
-              {%- if cart.taxes_included or shop.shipping_policy.body != blank -%}
-                <p class="memo muted product__tax">
-                  {%- if cart.taxes_included -%}{{ 'products.product.taxes_included' | t }}{%- else -%}{{ 'products.product.taxes_excluded' | t }}{%- endif -%}
-                </p>
-              {%- endif -%}
-            </div>
+          {%- when 'record' -%}
+            <dl class="record__rows type" {{ block.shopify_attributes }}>
+              <div class="record__row"><dt>{{ 'products.product.department' | t }}</dt><dd>{{ dept }}</dd></div>
+              <div class="record__row record__row--price" data-product-price><dt>{{ 'products.product.compensation' | t }}</dt><dd>{% render 'price', product: product %}</dd></div>
+              <div class="record__row"><dt>{{ 'products.product.start_date' | t }}</dt><dd>{{ block.settings.start_date }}</dd></div>
+              <div class="record__row"><dt>{{ 'products.product.status' | t }}</dt><dd data-record-status>{% if current_variant.available %}{{ 'products.product.employed' | t }}{% else %}{{ 'products.product.terminated' | t }}{% endif %}</dd></div>
+            </dl>
+            {%- if cart.taxes_included -%}
+              <p class="type muted record__tax">{{ 'products.product.taxes_included' | t }}</p>
+            {%- endif -%}
 
           {%- when 'variant_picker' -%}
             {%- unless product.has_only_default_variant -%}
@@ -59,7 +70,7 @@
                 {%- for option in product.options_with_values -%}
                   {%- assign option_index = forloop.index0 -%}
                   <fieldset class="variant-picker__group">
-                    <legend class="memo">{{ option.name }}<span class="variant-picker__selected" data-selected-option="{{ option_index }}">{{ option.selected_value }}</span></legend>
+                    <legend class="type">{{ 'products.product.uniform' | t: option: option.name }} — <span class="variant-picker__selected" data-selected-option="{{ option_index }}">{{ option.selected_value }}</span></legend>
                     <div class="variant-picker__values">
                       {%- for value in option.values -%}
                         <input type="radio" class="visually-hidden" id="{{ section.id }}-{{ option_index }}-{{ forloop.index0 }}" name="option-{{ option_index }}" value="{{ value | escape }}" form="{{ form_id }}" data-option-index="{{ option_index }}" {% if option.selected_value == value %}checked{% endif %}>
@@ -69,13 +80,23 @@
                   </fieldset>
                 {%- endfor -%}
                 {%- if block.settings.size_note != blank -%}
-                  <p class="memo muted variant-picker__note">{{ block.settings.size_note }}</p>
+                  <p class="type muted variant-picker__note">{{ block.settings.size_note }}</p>
                 {%- endif -%}
               </div>
             {%- endunless -%}
 
+          {%- when 'review' -%}
+            <div class="review" {{ block.shopify_attributes }}>
+              <p class="type review__label">{{ 'products.product.review' | t }}</p>
+              <p class="review__stars" aria-label="{{ block.settings.stars }} / 5">
+                {%- for i in (1..5) -%}<span class="{% if i <= block.settings.stars %}is-on{% endif %}">★</span>{%- endfor -%}
+              </p>
+              <p class="review__text">“{{ block.settings.text }}”</p>
+              <p class="type muted review__by">— {{ block.settings.by }}</p>
+            </div>
+
           {%- when 'buy_buttons' -%}
-            <div class="product__buy" {{ block.shopify_attributes }}>
+            <div class="record__buy" {{ block.shopify_attributes }}>
               {%- form 'product', product, id: form_id, class: 'product-form', novalidate: 'novalidate', data-product-form: '' -%}
                 <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id>
                 <div class="product-form__row">
@@ -92,13 +113,17 @@
                 {%- if block.settings.show_dynamic_checkout -%}
                   {{ form | payment_button }}
                 {%- endif -%}
-                <p class="form-status form-status--error memo" role="alert" hidden data-form-error></p>
+                <p class="form-status form-status--error type" role="alert" hidden data-form-error></p>
               {%- endform -%}
+              {% render 'seal', class: 'record__seal' %}
             </div>
 
           {%- when 'description' -%}
             {%- if product.description != blank -%}
-              <div class="rte product__description" {{ block.shopify_attributes }}>{{ product.description }}</div>
+              <div class="record__notes" {{ block.shopify_attributes }}>
+                <p class="type record__notes-label">{{ 'products.product.supervisor_notes' | t }}</p>
+                <div class="rte">{{ product.description }}</div>
+              </div>
             {%- endif -%}
 
           {%- when 'collapsible' -%}
@@ -114,8 +139,8 @@
             </details>
 
           {%- when 'memo' -%}
-            <div class="product__memo memo" {{ block.shopify_attributes }}>
-              <span class="product__memo-label">{{ block.settings.label }}</span>
+            <div class="record__memo type" {{ block.shopify_attributes }}>
+              <span class="record__memo-label">{{ block.settings.label }}</span>
               <span>{{ block.settings.text }}</span>
             </div>
 
@@ -124,9 +149,6 @@
         {%- endcase -%}
       {%- endfor -%}
     </div>
-    {%- if section.settings.show_stamp -%}
-      {% render 'stamp', class: 'product__stamp' %}
-    {%- endif -%}
   </div>
 
   <script type="application/json" data-product-json>
@@ -140,19 +162,29 @@
 
 {% schema %}
 {
-  "name": "Product information",
+  "name": "Personnel record",
   "class": "section-main-product",
-  "settings": [
-    { "type": "checkbox", "id": "show_stamp", "label": "Show floating stamp", "default": true }
-  ],
   "blocks": [
     { "type": "@app" },
     { "type": "title", "name": "Title", "limit": 1 },
-    { "type": "price", "name": "Price", "limit": 1 },
+    {
+      "type": "record", "name": "Record rows", "limit": 1,
+      "settings": [
+        { "type": "text", "id": "start_date", "label": "Start date text", "default": "Immediately" }
+      ]
+    },
     {
       "type": "variant_picker", "name": "Variant picker", "limit": 1,
       "settings": [
-        { "type": "text", "id": "size_note", "label": "Size note", "default": "Oversized fit. Take your usual size, or one up for maximum leisure." }
+        { "type": "text", "id": "size_note", "label": "Size note", "default": "Cut boxy. Take your usual size, or one up for maximum leisure." }
+      ]
+    },
+    {
+      "type": "review", "name": "Performance review",
+      "settings": [
+        { "type": "range", "id": "stars", "label": "Stars", "min": 1, "max": 5, "step": 1, "default": 5 },
+        { "type": "text", "id": "text", "label": "Review", "default": "Consistently exceeds expectations at doing absolutely nothing." },
+        { "type": "text", "id": "by", "label": "Reviewer", "default": "Line manager (on leave)" }
       ]
     },
     {
@@ -161,7 +193,7 @@
         { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show dynamic checkout buttons", "default": false }
       ]
     },
-    { "type": "description", "name": "Description", "limit": 1 },
+    { "type": "description", "name": "Supervisor's notes", "limit": 1 },
     {
       "type": "collapsible", "name": "Collapsible row",
       "settings": [

@@ -1,0 +1,144 @@
+{%- comment -%}
+  Split-flap departures board. Every row is 26 cells:
+  department (13) · gap · floor (2) · gap · status (9).
+{%- endcomment -%}
+{%- liquid
+  assign cols = 26
+  assign pad = '                                '
+  assign phrases = section.settings.phrases | newline_to_br | split: '<br />'
+  assign first_phrase = phrases | first | strip | split: '|'
+  assign line1 = first_phrase[0] | strip | upcase
+  assign line2 = first_phrase[1] | strip | upcase
+-%}
+<section class="lobby" data-board-section>
+  <div class="lobby__inner">
+    <div class="lobby__board-wrap">
+      <div class="lobby__meta type">
+        <span>{{ section.settings.eyebrow }}</span>
+        <span>{{ 'building.local_time' | t }} <span data-lobby-clock>--:--</span></span>
+      </div>
+
+      <h2 class="visually-hidden">{{ line1 }} {{ line2 }}</h2>
+
+      <div class="board" data-board data-phrases="{{ section.settings.phrases | strip | escape }}" data-interval="{{ section.settings.interval }}" style="--cols: {{ cols }};">
+        <div class="board__screws" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+        <div class="board__headline" aria-hidden="true">
+          {%- for line in (1..2) -%}
+            {%- liquid
+              if line == 1
+                assign text = line1
+              else
+                assign text = line2
+              endif
+              assign text = text | slice: 0, cols
+              assign left = cols | minus: text.size | divided_by: 2
+              assign padded = pad | slice: 0, left | append: text | append: pad | slice: 0, cols
+              assign chars = padded | split: ''
+            -%}
+            <div class="board__row board__row--headline" data-headline-row="{{ forloop.index0 }}">
+              {%- for c in chars -%}<span class="flap" data-ch="{{ c | escape }}"><span class="flap__c">{{ c }}</span></span>{%- endfor -%}
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <div class="board__cols type" aria-hidden="true">
+          <span>{{ 'building.board.department' | t }}</span><span>{{ 'building.board.floor' | t }}</span><span>{{ 'building.board.status' | t }}</span>
+        </div>
+
+        <ul class="board__rows">
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign dept = block.settings.department | upcase | append: pad | slice: 0, 13
+              assign fl = block.settings.floor | upcase | prepend: '  ' | slice: -2, 2
+              assign st = block.settings.status | upcase | append: pad | slice: 0, 9
+              assign row = dept | append: ' ' | append: fl | append: ' ' | append: st
+              assign chars = row | split: ''
+              assign label = block.settings.department | append: ', ' | append: block.settings.status
+            -%}
+            <li {{ block.shopify_attributes }}>
+              {%- if block.settings.link != blank -%}
+                <a href="{{ block.settings.link }}" class="board__row board__row--dept board__row--{{ block.settings.style }}" aria-label="{{ label | escape }}" data-elevator-link data-floor="{{ block.settings.floor | escape }}">
+              {%- else -%}
+                <div class="board__row board__row--dept board__row--{{ block.settings.style }}" role="text" aria-label="{{ label | escape }}">
+              {%- endif -%}
+                {%- for c in chars -%}<span class="flap{% if forloop.index > 17 %} flap--status{% endif %}" data-ch="{{ c | escape }}" aria-hidden="true"><span class="flap__c">{{ c }}</span></span>{%- endfor -%}
+              {%- if block.settings.link != blank -%}</a>{%- else -%}</div>{%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+
+      <div class="lobby__foot">
+        {%- if section.settings.button_label != blank -%}
+          <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="brass-button" data-elevator-link data-floor="1">
+            <span class="brass-button__dot" aria-hidden="true"></span>{{ section.settings.button_label }}
+          </a>
+        {%- endif -%}
+        <p class="type lobby__note">{{ section.settings.note }}</p>
+      </div>
+    </div>
+
+    <figure class="lobby__arch">
+      <div class="lobby__arch-frame">
+        {%- if section.settings.image != blank -%}
+          {{ section.settings.image | image_url: width: 1600 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 38vw, 100vw', widths: '600, 900, 1200, 1600', class: 'lobby__img' }}
+        {%- else -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'lobby__img placeholder-svg' }}
+        {%- endif -%}
+      </div>
+      {%- if section.settings.caption != blank -%}
+        <figcaption class="type lobby__caption">{{ section.settings.caption }}</figcaption>
+      {%- endif -%}
+    </figure>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lobby board",
+  "class": "section-lobby",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Lobby — Directory of departments" },
+    { "type": "textarea", "id": "phrases", "label": "Headlines", "default": "The uniform for|doing nothing\nNow not hiring|any positions\nOut of office|indefinitely\nDress for the job|you don't want", "info": "One headline per line. Split the two board rows with |. Max 26 characters per row." },
+    { "type": "range", "id": "interval", "label": "Seconds between headlines", "min": 4, "max": 15, "step": 1, "default": 7 },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Take the elevator to floor 1" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "text", "id": "note", "label": "Note", "default": "Visitors must sign in at reception. Reception is closed." },
+    { "type": "image_picker", "id": "image", "label": "Arched portrait" },
+    { "type": "text", "id": "caption", "label": "Portrait caption", "default": "Fig. 1 — Senior Vice President of Nothing" }
+  ],
+  "blocks": [
+    {
+      "type": "department",
+      "name": "Department",
+      "settings": [
+        { "type": "text", "id": "department", "label": "Department", "default": "Graphic tees", "info": "Max 13 characters." },
+        { "type": "text", "id": "floor", "label": "Floor", "default": "01", "info": "Max 2 characters." },
+        { "type": "text", "id": "status", "label": "Status", "default": "Open", "info": "Max 9 characters." },
+        {
+          "type": "select", "id": "style", "label": "Status color", "default": "open",
+          "options": [
+            { "value": "open", "label": "Open (cream)" },
+            { "value": "closed", "label": "Closed (red)" },
+            { "value": "boarding", "label": "Boarding (brass)" }
+          ]
+        },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 7,
+  "presets": [
+    {
+      "name": "Lobby board",
+      "blocks": [
+        { "type": "department", "settings": { "department": "Graphic tees", "floor": "01", "status": "Open", "style": "open" } },
+        { "type": "department", "settings": { "department": "Knitwear", "floor": "02", "status": "Boarding", "style": "boarding" } },
+        { "type": "department", "settings": { "department": "Ambition", "floor": "--", "status": "Closed", "style": "closed" } },
+        { "type": "department", "settings": { "department": "Career", "floor": "--", "status": "Cancelled", "style": "closed" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

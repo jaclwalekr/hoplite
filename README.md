@@ -1,6 +1,22 @@
-# Idle Hours — Shopify theme
+# Idle Hours & Co. — Shopify theme
 
-An Online Store 2.0 theme: quiet-luxury layout (ivory and espresso palette, Cormorant serif, generous whitespace, full-bleed editorial imagery) with streetwear humour in the details: monospaced "office memo" labels, rotating stamp badges, ticker marquees and deadpan copy.
+An Online Store 2.0 theme built around one idea: **the store is the headquarters of an old-money company (est. 1897) that has never done a day's work.** Quiet luxury in the materials (ivory paper, boardroom green, brass, engraved serif type), streetwear humour in everything those materials say.
+
+## The building
+
+| Store part | In the building |
+| --- | --- |
+| Navigation | Brass elevator panel with an LED floor display. Pressing a floor chimes, closes brass doors, and opens them on the next page. Bottom bar on mobile. |
+| Homepage hero | Split-flap departures board in the lobby; headlines clatter between phrases, departments show OPEN / BOARDING / CANCELLED and link to collections. |
+| Header | Engraved letterhead and a punch-clock time card counting each visitor's "hours not worked". |
+| Announcement bar | Company stock ticker (LEISURE ▲, AMBITION ▼). |
+| Product cards | Personnel files: tab number, paper clip, "Employee of the month" rosette (tag `Bestseller`), "New hire" (tag `New`), "Pay cut" on sale, "Position filled" when sold out. |
+| Collection | Staff directory with a Files / Ledger toggle; the ledger previews each photo at the cursor. |
+| Product page | Personnel record: compensation, start date, typewriter-key size picker, performance review. Adding to the bag stamps a wax "APPROVED" seal. |
+| Cart | Requisition Form 27-B, in triplicate, with a signature that writes itself. |
+| Sections | Business card (tilts, turns over), typed interoffice memo with coffee ring, office-door floor directory, job application newsletter with an acceptance letter, employee-handbook footer. |
+| Idle visitors | Screensaver: the monogram bounces around; hitting a corner earns the day off. |
+| 404 / password | "This position has been eliminated." / a swinging CLOSED sign. |
 
 ## Install
 
@@ -10,11 +26,7 @@ shopify theme push --unpublished   # or zip the repo and upload in Online Store 
 
 ## Setup checklist
 
-- **Navigation**: create `main-menu` and `footer` menus.
-- **Homepage**: in the editor, pick a collection for *Featured collection* and upload images for *Hero*, *Editorial memo* and *Lookbook tiles*.
-- **Badges**: tag products `Bestseller` or `New` to get the stamped card badge. Sold-out and sale badges are automatic.
-- **Brand**: *Theme settings → Brand* holds the logo (falls back to a serif wordmark), and the stamp text that appears across the site.
-
-## Sections
-
-Hero · Statement · Featured collection · Marquee · Editorial memo · Lookbook tiles · Newsletter · Product recommendations, plus the header/announcement ticker, footer with oversized wordmark, and an AJAX cart drawer.
+- **Menus**: `main-menu` drives the header and the elevator floors (the homepage link becomes floor L); `footer` becomes the handbook's table of contents.
+- **Homepage**: pick a collection for *Personnel files*, link the lobby board rows and office doors to collections, and upload the arched portrait, memo photo and door photos.
+- **Tags**: `Bestseller` and `New` drive the rosette and stamps.
+- **Theme settings → The building**: turn the elevator, door transition, chime, time card and screensaver on or off, and set the screensaver delay.

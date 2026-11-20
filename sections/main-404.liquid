@@ -1,8 +1,11 @@
-<section class="not-found page-width">
-  {% render 'stamp', text: 'Position Not Found · Position Not Found · ', center: '404' %}
-  <h1 class="display display--xl">{{ 'templates.404.title' | t }}</h1>
-  <p class="memo muted">{{ 'templates.404.subtext' | t }}</p>
-  <a href="{{ routes.all_products_collection_url }}" class="link-button">{{ 'cart.continue' | t }} {% render 'icon', name: 'arrow' %}</a>
+<section class="eliminated page-width">
+  <div class="eliminated__sheet">
+    <p class="type">{{ 'templates.404.memo' | t }}</p>
+    <h1 class="display display--xl">{{ 'templates.404.title' | t }}</h1>
+    <p class="eliminated__text">{{ 'templates.404.subtext' | t }}</p>
+    <span class="stamp-ink stamp-ink--red eliminated__stamp">{{ 'templates.404.stamp' | t }}</span>
+    <a href="{{ routes.root_url }}" class="brass-button" data-elevator-link data-floor="L"><span class="brass-button__dot" aria-hidden="true"></span>{{ 'templates.404.back' | t }}</a>
+  </div>
 </section>
 
 {% schema %}

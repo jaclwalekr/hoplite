@@ -1,85 +1,105 @@
 {
   "sections": {
-    "hero": {
-      "type": "hero",
+    "lobby": {
+      "type": "lobby-board",
+      "blocks": {
+        "d1": { "type": "department", "settings": { "department": "Graphic tees", "floor": "01", "status": "Open", "style": "open", "link": "" } },
+        "d2": { "type": "department", "settings": { "department": "Knitwear", "floor": "02", "status": "Boarding", "style": "boarding", "link": "" } },
+        "d3": { "type": "department", "settings": { "department": "Ambition", "floor": "--", "status": "Closed", "style": "closed", "link": "" } },
+        "d4": { "type": "department", "settings": { "department": "Career", "floor": "--", "status": "Cancelled", "style": "closed", "link": "" } }
+      },
+      "block_order": ["d1", "d2", "d3", "d4"],
       "settings": {
-        "height": "full",
-        "align": "bottom-left",
-        "overlay": 20,
-        "eyebrow": "Collection 001 — Autumn / Winter",
-        "heading": "The uniform for <em>doing nothing.</em>",
-        "button_label": "Discover the collection",
+        "eyebrow": "Lobby — Directory of departments",
+        "phrases": "The uniform for|doing nothing\nNow not hiring|any positions\nOut of office|indefinitely\nDress for the job|you don't want",
+        "interval": 7,
+        "button_label": "Take the elevator to floor 1",
         "button_link": "",
-        "show_stamp": true,
-        "caption": "Fig. 1 — A man between opportunities"
+        "note": "Visitors must sign in at reception. Reception is closed.",
+        "caption": "Fig. 1 — Senior Vice President of Nothing"
+      }
+    },
+    "personnel": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "",
+        "eyebrow": "Floor 1 — Human Resources",
+        "heading": "Current personnel",
+        "link_label": "Full staff directory",
+        "limit": 4,
+        "columns": "4"
       }
     },
     "statement": {
       "type": "statement",
       "settings": {
-        "tone": "default",
-        "eyebrow": "Memo No. 001 — Re: Your career",
-        "text": "Made to be worn. <em>No job required.</em> Cut from heavyweight cotton for long afternoons of deliberate inactivity.",
+        "tone": "paper",
+        "eyebrow": "A word from the chairman",
+        "text": "Founded in 1897 by a man who simply <em>never got round to it.</em> Five generations later, we remain proudly unproductive.",
         "link_label": "",
         "link": ""
       }
     },
-    "featured": {
-      "type": "featured-collection",
+    "memo": {
+      "type": "editorial-memo",
+      "blocks": {
+        "r1": { "type": "row", "settings": { "label": "To", "value": "All staff (none)" } },
+        "r2": { "type": "row", "settings": { "label": "From", "value": "The Management" } },
+        "r3": { "type": "row", "settings": { "label": "Re", "value": "Revised dress code, effective never" } }
+      },
+      "block_order": ["r1", "r2", "r3"],
       "settings": {
-        "collection": "",
-        "eyebrow": "The catalogue",
-        "heading": "Clothing",
-        "link_label": "View all",
-        "limit": 4,
-        "columns": "4"
+        "layout": "left",
+        "photo_caption": "Q3 offsite. Nobody came.",
+        "kind": "Interoffice memorandum · Nº 001",
+        "text": "<p>Effective immediately, the dress code is rescinded. In its place: heavyweight cotton, garment-dyed in small runs, cut boxy for long afternoons of deliberate inactivity.</p><p>Staff are reminded that the uniform is not suitable for job interviews. This is intentional.</p>",
+        "signature": "The Management",
+        "stamp": "Confidential",
+        "button_label": "Read the employee handbook",
+        "button_link": ""
       }
     },
     "marquee": {
       "type": "marquee",
-      "settings": { "text": "Out of office <em>indefinitely</em>", "separator": "✦", "speed": 40, "tone": "inverse" }
+      "settings": { "text": "Out of office <em>indefinitely</em>", "separator": "✦", "speed": 40, "tone": "green" }
     },
-    "memo": {
-      "type": "editorial-memo",
-      "blocks": {
-        "row-1": { "type": "row", "settings": { "label": "To", "value": "All staff (none)" } },
-        "row-2": { "type": "row", "settings": { "label": "From", "value": "The Management" } },
-        "row-3": { "type": "row", "settings": { "label": "Re", "value": "Dress code, effective never" } }
-      },
-      "block_order": ["row-1", "row-2", "row-3"],
-      "settings": {
-        "layout": "image-left",
-        "show_stamp": true,
-        "stamp_center": "✦",
-        "heading": "Apply for unemployment. <em>Wear it well.</em>",
-        "text": "<p>Every piece is made in small runs from long-staple cotton, garment-dyed for a softness that only improves with prolonged lounging. We take leisure seriously, so you don't have to.</p>",
-        "button_label": "Read the handbook",
-        "button_link": "",
-        "signature": "— The Management"
-      }
-    },
-    "lookbook": {
+    "floors": {
       "type": "lookbook",
       "blocks": {
-        "tile-1": { "type": "tile", "settings": { "label": "Full-time", "title": "Graphic Tees", "link": "" } },
-        "tile-2": { "type": "tile", "settings": { "label": "Part-time", "title": "Knitwear & Fleece", "link": "" } }
+        "door-1": { "type": "door", "settings": { "floor": "1", "title": "Graphic tees", "glass": "Human Resources", "link": "" } },
+        "door-2": { "type": "door", "settings": { "floor": "2", "title": "Knitwear & fleece", "glass": "Executive Lounge", "link": "" } }
       },
-      "block_order": ["tile-1", "tile-2"],
-      "settings": { "eyebrow": "Departments", "heading": "Human Resources" }
+      "block_order": ["door-1", "door-2"],
+      "settings": { "eyebrow": "Building directory", "heading": "Departments by floor" }
     },
-    "newsletter": {
+    "card": {
+      "type": "business-card",
+      "blocks": {
+        "l1": { "type": "line", "settings": { "label": "Position", "value": "None" } },
+        "l2": { "type": "line", "settings": { "label": "Office hours", "value": "Not applicable" } },
+        "l3": { "type": "line", "settings": { "label": "Direct reports", "value": "A houseplant" } },
+        "l4": { "type": "line", "settings": { "label": "Availability", "value": "Immediately, forever" } }
+      },
+      "block_order": ["l1", "l2", "l3", "l4"],
+      "settings": {
+        "eyebrow": "Floor 3 — Stationery",
+        "heading": "Bone stock. Raised lettering. <em>No job title.</em>",
+        "text": "<p>Every order ships with our card: 600gsm cotton, letterpressed by hand, entirely useless at networking events. Tilt it. Turn it over. Take your time — you have plenty.</p>",
+        "title": "Chairman of the Board (of Nothing)",
+        "phone": "Tel. — Do not call",
+        "address": "The Couch · Living Room · Ground Floor"
+      }
+    },
+    "application": {
       "type": "newsletter",
       "settings": {
-        "tone": "surface",
-        "eyebrow": "Form UC-1 — Application",
-        "heading": "Apply for <em>unemployment.</em>",
-        "text": "<p>First access to new drops, quiet restocks and the occasional memo. No interview. No follow-up call.</p>",
+        "form_no": "Form UC-1 — Application for unemployment",
+        "heading": "We are not hiring. <em>Apply anyway.</em>",
+        "text": "<p>Successful applicants receive first access to new departments, quiet restocks and the occasional memo. No interview. No follow-up call.</p>",
         "button_label": "Submit application",
-        "fine_print": "By applying you agree to receive marketing emails. Unsubscribe whenever you find a job.",
-        "stamp_text": "Application Approved · Application Approved · ",
-        "stamp_center": "✓"
+        "fine_print": "By applying you agree to receive emails. Resign anytime."
       }
     }
   },
-  "order": ["hero", "statement", "featured", "marquee", "memo", "lookbook", "newsletter"]
+  "order": ["lobby", "personnel", "statement", "memo", "marquee", "floors", "card", "application"]
 }

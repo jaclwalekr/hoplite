@@ -2,7 +2,7 @@
   Accepts: paginate (object)
 {%- endcomment -%}
 {%- if paginate.pages > 1 -%}
-  <nav class="pagination memo" aria-label="{{ 'general.pagination.label' | t }}">
+  <nav class="pagination type" aria-label="{{ 'general.pagination.label' | t }}">
     {%- if paginate.previous -%}
       <a href="{{ paginate.previous.url }}" class="pagination__prev">{{ 'general.pagination.previous' | t }}</a>
     {%- endif -%}

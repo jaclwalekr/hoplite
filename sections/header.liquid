@@ -1,36 +1,30 @@
-{%- liquid
-  assign overlay = false
-  if section.settings.overlay_on_home and template.name == 'index'
-    assign overlay = true
-  endif
-  assign menu = section.settings.menu
-  assign cart_href = routes.cart_url
--%}
-<header class="header{% if overlay %} header--overlay{% endif %}" data-header>
-  <div class="header__inner page-width">
-    <div class="header__left">
+{%- assign menu = section.settings.menu -%}
+<header class="letterhead" data-header>
+  <div class="letterhead__inner">
+    <div class="letterhead__left">
       <details class="mobile-nav" data-mobile-nav>
-        <summary class="header__icon mobile-nav__toggle" aria-label="{{ 'sections.header.menu' | t }}">
+        <summary class="letterhead__icon" aria-label="{{ 'sections.header.menu' | t }}">
           {% render 'icon', name: 'menu' %}
         </summary>
         <div class="mobile-nav__panel">
+          <p class="type mobile-nav__eyebrow">{{ 'sections.header.directory' | t }}</p>
           <nav aria-label="{{ 'sections.header.menu' | t }}">
-            <ul class="mobile-nav__list">
+            <ol class="mobile-nav__list">
               {%- for link in menu.links -%}
                 <li>
-                  <a href="{{ link.url }}" class="mobile-nav__link">{{ link.title }}</a>
+                  <a href="{{ link.url }}" class="mobile-nav__link">
+                    <span class="type mobile-nav__no">{{ forloop.index | prepend: '0' }}</span>{{ link.title }}
+                  </a>
                   {%- if link.links.size > 0 -%}
                     <ul class="mobile-nav__sub">
-                      {%- for child in link.links -%}
-                        <li><a href="{{ child.url }}">{{ child.title }}</a></li>
-                      {%- endfor -%}
+                      {%- for child in link.links -%}<li><a href="{{ child.url }}">{{ child.title }}</a></li>{%- endfor -%}
                     </ul>
                   {%- endif -%}
                 </li>
               {%- endfor -%}
-            </ul>
+            </ol>
           </nav>
-          <div class="mobile-nav__footer memo">
+          <div class="mobile-nav__footer type">
             {%- if shop.customer_accounts_enabled -%}
               <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}">{{ 'sections.header.account' | t }}</a>
             {%- endif -%}
@@ -39,18 +33,14 @@
         </div>
       </details>
 
-      <nav class="header__nav" aria-label="{{ 'sections.header.menu' | t }}">
-        <ul class="header__menu">
+      <nav class="letterhead__nav" aria-label="{{ 'sections.header.menu' | t }}">
+        <ul>
           {%- for link in menu.links -%}
-            <li class="header__menu-item{% if link.links.size > 0 %} has-dropdown{% endif %}">
-              <a href="{{ link.url }}" class="header__link{% if link.active or link.child_active %} is-active{% endif %}">{{ link.title }}</a>
+            <li class="letterhead__item{% if link.links.size > 0 %} has-dropdown{% endif %}">
+              <a href="{{ link.url }}" class="letterhead__link{% if link.active or link.child_active %} is-active{% endif %}">{{ link.title }}</a>
               {%- if link.links.size > 0 -%}
-                <div class="header__dropdown">
-                  <ul>
-                    {%- for child in link.links -%}
-                      <li><a href="{{ child.url }}">{{ child.title }}</a></li>
-                    {%- endfor -%}
-                  </ul>
+                <div class="letterhead__dropdown">
+                  <ul>{%- for child in link.links -%}<li><a href="{{ child.url }}">{{ child.title }}</a></li>{%- endfor -%}</ul>
                 </div>
               {%- endif -%}
             </li>
@@ -59,24 +49,30 @@
       </nav>
     </div>
 
-    {%- if template.name == 'index' -%}<h1 class="header__brand">{%- else -%}<div class="header__brand">{%- endif -%}
-      <a href="{{ routes.root_url }}" class="header__logo">
+    {%- if template.name == 'index' -%}<h1 class="letterhead__brand">{%- else -%}<div class="letterhead__brand">{%- endif -%}
+      <a href="{{ routes.root_url }}" class="letterhead__logo">
         {%- if settings.logo != blank -%}
-          {{ settings.logo | image_url: width: 600 | image_tag: class: 'header__logo-img', alt: shop.name, widths: '200, 300, 400, 600', sizes: '300px' }}
+          {{ settings.logo | image_url: width: 600 | image_tag: class: 'letterhead__logo-img', alt: shop.name, widths: '200, 300, 400, 600', sizes: '300px' }}
         {%- else -%}
-          <span class="wordmark">{{ shop.name }}</span>
+          <span class="engraved letterhead__name">{{ shop.name }}</span>
+        {%- endif -%}
+        {%- if settings.established != blank -%}
+          <span class="letterhead__est type">{{ settings.established }}</span>
         {%- endif -%}
       </a>
     {%- if template.name == 'index' -%}</h1>{%- else -%}</div>{%- endif -%}
 
-    <div class="header__right">
-      <a href="{{ routes.search_url }}" class="header__link header__util header__util--desktop">{{ 'sections.header.search' | t }}</a>
-      {%- if shop.customer_accounts_enabled -%}
-        <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="header__link header__util header__util--desktop">{{ 'sections.header.account' | t }}</a>
+    <div class="letterhead__right">
+      {%- if settings.timecard_enabled -%}
+        <button type="button" class="timecard" data-timecard title="{{ settings.timecard_label | escape }}">
+          <span class="timecard__slot" aria-hidden="true"></span>
+          <span class="timecard__label type">{{ settings.timecard_label }}</span>
+          <span class="timecard__value type" data-timecard-value>00:00:00</span>
+        </button>
       {%- endif -%}
-      <a href="{{ routes.search_url }}" class="header__icon header__util--mobile" aria-label="{{ 'sections.header.search' | t }}">{% render 'icon', name: 'search' %}</a>
-      <a href="{{ cart_href }}" class="header__link header__util" data-cart-toggle>
-        {{ 'sections.header.bag' | t }} (<span data-cart-count>{{ cart.item_count }}</span>)
+      <a href="{{ routes.search_url }}" class="letterhead__link letterhead__util">{{ 'sections.header.search' | t }}</a>
+      <a href="{{ routes.cart_url }}" class="letterhead__link letterhead__tray" data-cart-toggle>
+        {{ 'sections.header.bag' | t }} <span class="letterhead__count">(<span data-cart-count>{{ cart.item_count }}</span>)</span>
       </a>
     </div>
   </div>
@@ -84,11 +80,10 @@
 
 {% schema %}
 {
-  "name": "Header",
+  "name": "Letterhead",
   "class": "section-header",
   "settings": [
-    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
-    { "type": "checkbox", "id": "overlay_on_home", "label": "Overlay header on homepage hero", "default": true, "info": "Header sits transparently over the first section, then turns solid on scroll." }
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" }
   ]
 }
 {% endschema %}

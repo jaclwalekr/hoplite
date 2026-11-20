@@ -1,0 +1,22 @@
+{%- comment -%}
+  Wax seal. Accepts: text (ring text), class
+{%- endcomment -%}
+{%- assign seal_text = text | default: 'Approved · Approved · Approved · ' -%}
+{%- assign uid = seal_text | handle | prepend: 'seal-' | append: class.size -%}
+<div class="seal {{ class }}" aria-hidden="true">
+  <svg viewBox="0 0 200 200" class="seal__svg">
+    <defs>
+      <radialGradient id="{{ uid }}-g" cx="38%" cy="32%" r="75%">
+        <stop offset="0" stop-color="#b8402d"/>
+        <stop offset=".55" stop-color="var(--seal)"/>
+        <stop offset="1" stop-color="#4d130b"/>
+      </radialGradient>
+      <path id="{{ uid }}-p" d="M100,100 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/>
+    </defs>
+    <path fill="url(#{{ uid }}-g)" d="M100 6c14 0 18 9 30 12s22-2 30 8 2 20 8 30 15 14 14 28-11 16-12 28 6 22-2 32-20 6-30 12-14 18-30 18-22-6-34-8-22 4-30-6-2-20-8-30-14-18-12-30 12-14 14-26-6-22 4-30 20-2 30-8 14-18 28-18z"/>
+    <circle cx="100" cy="100" r="70" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="3"/>
+    <circle cx="100" cy="100" r="44" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/>
+    <text class="seal__ring"><textPath href="#{{ uid }}-p" textLength="356">{{ seal_text | upcase | escape }}</textPath></text>
+    <text class="seal__mono" x="100" y="110" text-anchor="middle">{{ settings.monogram | default: 'IH' | escape }}</text>
+  </svg>
+</div>

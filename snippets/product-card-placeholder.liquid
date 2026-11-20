@@ -1,17 +1,24 @@
 {%- comment -%}
-  Placeholder product card for the editor when no collection is chosen.
-  Accepts: index (number), title (string)
+  Editor placeholder personnel file. Accepts: index, title
 {%- endcomment -%}
 {%- assign ph = index | modulo: 2 | plus: 1 | prepend: 'product-apparel-' -%}
-<article class="card">
-  <div class="card__link">
-    <div class="card__media">
-      {{ ph | placeholder_svg_tag: 'card__img placeholder-svg' }}
-      {%- if index == 0 -%}<span class="card__badge">{{ 'products.product.bestseller' | t }}</span>{%- endif -%}
-    </div>
-    <div class="card__info">
-      <h3 class="card__title">{{ title | default: 'Example Graphic Tee' }}</h3>
-      <div class="price"><span class="price__regular">{{ 4900 | money_with_currency }}</span></div>
+{%- assign file_no = index | plus: 1 | prepend: '000' | slice: -4, 4 -%}
+<article class="file">
+  <div class="file__link">
+    <span class="file__tab type" aria-hidden="true">{{ 'products.product.file_no' | t }} {{ file_no }}</span>
+    <div class="file__sheet">
+      <div class="file__head type"><span>{{ 'products.product.dept' | t }} {{ settings.card_department }}</span><span>{{ 'products.product.employed' | t }}</span></div>
+      <div class="file__photo">
+        {{ ph | placeholder_svg_tag: 'file__img placeholder-svg' }}
+        {% render 'icon', name: 'paperclip' %}
+        {%- if index == 0 -%}{% render 'rosette' %}{%- endif -%}
+      </div>
+      <h3 class="file__name">{{ title | default: 'Example Graphic Tee' }}</h3>
+      <div class="file__row type">
+        <span class="file__k">{{ 'products.product.compensation' | t }}</span>
+        <span class="file__leader" aria-hidden="true"></span>
+        <div class="price"><span class="price__regular">{{ 4900 | money }}</span></div>
+      </div>
     </div>
   </div>
 </article>

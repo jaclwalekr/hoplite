@@ -1,8 +1,8 @@
 <section class="account page-width">
   <header class="page-head">
-    <p class="memo"><a href="{{ routes.account_url }}">{{ 'customer.account.eyebrow' | t }}</a> / {{ order.created_at | date: format: 'date' }}</p>
+    <p class="type"><a href="{{ routes.account_url }}">{{ 'customer.account.eyebrow' | t }}</a> / {{ order.created_at | date: format: 'date' }}</p>
     <h1 class="display display--lg">{{ 'customer.order.title' | t: name: order.name }}</h1>
-    {%- if order.cancelled -%}<p class="memo muted">{{ 'customer.order.cancelled' | t: date: order.cancelled_at | date: format: 'date' }}</p>{%- endif -%}
+    {%- if order.cancelled -%}<p class="type muted">{{ 'customer.order.cancelled' | t: date: order.cancelled_at | date: format: 'date' }}</p>{%- endif -%}
   </header>
   <div class="account__grid">
     <table class="table">
@@ -28,9 +28,9 @@
       </tfoot>
     </table>
     <aside>
-      <h2 class="memo account__label">{{ 'customer.order.billing' | t }}</h2>
+      <h2 class="type account__label">{{ 'customer.order.billing' | t }}</h2>
       {{ order.billing_address | format_address }}
-      <h2 class="memo account__label">{{ 'customer.order.shipping' | t }}</h2>
+      <h2 class="type account__label">{{ 'customer.order.shipping' | t }}</h2>
       {{ order.shipping_address | format_address }}
     </aside>
   </div>

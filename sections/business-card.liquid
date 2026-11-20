@@ -1,0 +1,69 @@
+<section class="cardroom section-pad">
+  <div class="page-width cardroom__inner">
+    <div class="cardroom__copy">
+      <p class="type">{{ section.settings.eyebrow }}</p>
+      <h2 class="display display--lg">{{ section.settings.heading }}</h2>
+      <div class="rte cardroom__text">{{ section.settings.text }}</div>
+      <p class="type cardroom__hint">{{ 'building.card_hint' | t }}</p>
+    </div>
+
+    <div class="bcard-stage" data-bcard>
+      <button type="button" class="bcard" aria-label="{{ 'building.card_flip' | t }}" aria-pressed="false">
+        <span class="bcard__face bcard__face--front">
+          <span class="bcard__corner type">{{ section.settings.phone }}</span>
+          <span class="bcard__name engraved">{{ section.settings.name | default: shop.name }}</span>
+          <span class="bcard__title">{{ section.settings.title }}</span>
+          <span class="bcard__rule" aria-hidden="true"></span>
+          <span class="bcard__foot type">{{ section.settings.address }}</span>
+        </span>
+        <span class="bcard__face bcard__face--back">
+          <span class="bcard__mono engraved">{{ settings.monogram | default: shop.name }}</span>
+          <dl class="bcard__dl type">
+            {%- for block in section.blocks -%}
+              <div {{ block.shopify_attributes }}><dt>{{ block.settings.label }}</dt><dd>{{ block.settings.value }}</dd></div>
+            {%- endfor -%}
+          </dl>
+        </span>
+      </button>
+      <span class="bcard-stage__shadow" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Business card",
+  "class": "section-cardroom",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Floor 3 — Stationery" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Bone stock. Raised lettering. <em>No job title.</em>" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Every order ships with our card: 600gsm cotton, letterpressed by hand, entirely useless at networking events. Tilt it. Turn it over. Take your time — you have plenty.</p>" },
+    { "type": "text", "id": "name", "label": "Card name", "info": "Defaults to the shop name." },
+    { "type": "text", "id": "title", "label": "Card title", "default": "Chairman of the Board (of Nothing)" },
+    { "type": "text", "id": "phone", "label": "Corner text", "default": "Tel. — Do not call" },
+    { "type": "text", "id": "address", "label": "Address line", "default": "The Couch · Living Room · Ground Floor" }
+  ],
+  "blocks": [
+    {
+      "type": "line",
+      "name": "Back line",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Position" },
+        { "type": "text", "id": "value", "label": "Value", "default": "None" }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [
+    {
+      "name": "Business card",
+      "blocks": [
+        { "type": "line", "settings": { "label": "Position", "value": "None" } },
+        { "type": "line", "settings": { "label": "Office hours", "value": "Not applicable" } },
+        { "type": "line", "settings": { "label": "Direct reports", "value": "A houseplant" } },
+        { "type": "line", "settings": { "label": "Availability", "value": "Immediately, forever" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

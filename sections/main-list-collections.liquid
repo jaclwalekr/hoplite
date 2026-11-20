@@ -1,6 +1,6 @@
 <section class="list-collections page-width">
   <header class="page-head">
-    <p class="memo">{{ shop.name }}</p>
+    <p class="type">{{ shop.name }}</p>
     <h1 class="display display--lg">{{ section.settings.title }}</h1>
   </header>
   <div class="lookbook__grid lookbook__grid--3">
@@ -14,7 +14,7 @@
           {%- endif -%}
         </div>
         <div class="lookbook__caption">
-          <span class="memo">{{ 'collections.general.items_count' | t: count: collection.products_count }}</span>
+          <span class="type">{{ 'collections.general.items_count' | t: count: collection.products_count }}</span>
           <span class="display lookbook__title">{{ collection.title }}</span>
         </div>
       </a>

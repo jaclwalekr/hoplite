@@ -1,24 +1,30 @@
 {%- paginate collection.products by section.settings.per_page -%}
-  <section class="collection page-width">
-    <header class="collection__head">
-      <nav class="breadcrumb memo" aria-label="{{ 'general.breadcrumb' | t }}">
-        <a href="{{ routes.root_url }}">{{ shop.name }}</a>
+  <section class="directory page-width" data-directory>
+    <header class="directory__head">
+      <nav class="breadcrumb type" aria-label="{{ 'general.breadcrumb' | t }}">
+        <a href="{{ routes.root_url }}">{{ 'building.lobby' | t }}</a>
         <span aria-hidden="true">/</span>
         <span aria-current="page">{{ collection.title }}</span>
       </nav>
-      <h1 class="display display--lg collection__title">
+      <p class="type directory__eyebrow">{{ section.settings.eyebrow }}</p>
+      <h1 class="display display--xl directory__title">
         {%- if section.settings.tagline != blank -%}{{ section.settings.tagline }}{%- else -%}{{ collection.title }}{%- endif -%}
       </h1>
       {%- if collection.description != blank and section.settings.show_description -%}
-        <div class="rte collection__desc">{{ collection.description }}</div>
+        <div class="rte directory__desc">{{ collection.description }}</div>
       {%- endif -%}
     </header>
 
-    <div class="collection__toolbar memo">
-      <span>{{ 'collections.general.items_count' | t: count: collection.products_count }}</span>
+    <div class="directory__toolbar type">
+      <span>{{ 'collections.general.on_payroll' | t: count: collection.products_count }}</span>
+
+      <div class="view-toggle" role="group" aria-label="{{ 'collections.view.label' | t }}">
+        <button type="button" class="view-toggle__btn is-active" data-view="files" aria-pressed="true">{{ 'collections.view.files' | t }}</button>
+        <button type="button" class="view-toggle__btn" data-view="ledger" aria-pressed="false">{{ 'collections.view.ledger' | t }}</button>
+      </div>
 
       {%- if section.settings.enable_sorting -%}
-        <form class="collection__sort" data-sort-form>
+        <form class="directory__sort">
           {%- for filter in collection.filters -%}
             {%- for value in filter.active_values -%}
               <input type="hidden" name="{{ value.param_name }}" value="{{ value.value }}">
@@ -36,7 +42,7 @@
     </div>
 
     {%- if section.settings.enable_filtering and collection.filters.size > 0 -%}
-      <form class="filters memo" data-filter-form>
+      <form class="filters type">
         {%- for filter in collection.filters -%}
           {%- if filter.type == 'list' -%}
             <details class="filters__group">
@@ -62,15 +68,37 @@
     {%- endif -%}
 
     {%- if collection.products.size > 0 -%}
-      <div class="product-grid product-grid--{{ section.settings.columns }}">
-        {%- for product in collection.products -%}
-          {% render 'product-card', card_product: product, index: forloop.index0 %}
-        {%- endfor -%}
+      <div class="directory__view directory__view--files" data-view-panel="files">
+        <div class="file-grid file-grid--{{ section.settings.columns }}">
+          {%- for product in collection.products -%}
+            {% render 'product-card', card_product: product, index: forloop.index0 %}
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <div class="directory__view directory__view--ledger" data-view-panel="ledger" hidden>
+        <table class="ledger">
+          <thead class="type">
+            <tr><th scope="col">{{ 'collections.ledger.no' | t }}</th><th scope="col">{{ 'collections.ledger.name' | t }}</th><th scope="col">{{ 'collections.ledger.department' | t }}</th><th scope="col">{{ 'collections.ledger.status' | t }}</th><th scope="col" class="ledger__num">{{ 'collections.ledger.compensation' | t }}</th></tr>
+          </thead>
+          <tbody>
+            {%- for product in collection.products -%}
+              <tr class="ledger__row{% unless product.available %} is-filled{% endunless %}" data-ledger-row data-thumb="{% if product.featured_media %}{{ product.featured_media | image_url: width: 600 }}{% endif %}">
+                <td class="type">{{ product.id | modulo: 10000 | prepend: '000' | slice: -4, 4 }}</td>
+                <td><a href="{{ product.url }}" class="ledger__name">{{ product.title }}</a></td>
+                <td class="type">{{ product.type | default: settings.card_department }}</td>
+                <td class="type">{% if product.available %}{{ 'products.product.employed' | t }}{% else %}<span class="ledger__filled">{{ 'products.product.terminated' | t }}</span>{% endif %}</td>
+                <td class="ledger__num">{% render 'price', product: product, use_from: true %}</td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+        <img class="ledger__peek" alt="" aria-hidden="true" width="170" height="212" data-ledger-peek>
       </div>
     {%- else -%}
       <div class="empty-state">
         <p class="display display--md">{{ 'collections.general.empty' | t }}</p>
-        <p class="memo muted">{{ 'collections.general.empty_joke' | t }}</p>
+        <p class="type muted">{{ 'collections.general.empty_joke' | t }}</p>
       </div>
     {%- endif -%}
 
@@ -80,10 +108,11 @@
 
 {% schema %}
 {
-  "name": "Collection grid",
+  "name": "Staff directory",
   "class": "section-main-collection",
   "settings": [
-    { "type": "inline_richtext", "id": "tagline", "label": "Heading override", "info": "Replaces the collection title, e.g. a brand tagline." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Staff directory — Floor 1" },
+    { "type": "inline_richtext", "id": "tagline", "label": "Heading override", "info": "Replaces the collection title." },
     { "type": "checkbox", "id": "show_description", "label": "Show collection description", "default": true },
     { "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 },
     {

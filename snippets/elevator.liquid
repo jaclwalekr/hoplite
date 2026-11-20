@@ -1,0 +1,50 @@
+{%- comment -%}
+  Brass elevator panel. Floors come from settings.elevator_menu;
+  the homepage link is floor L, others are numbered, and B is the in-tray (cart).
+{%- endcomment -%}
+{%- liquid
+  assign menu = settings.elevator_menu
+  assign floor_num = 0
+  assign current_label = ''
+-%}
+<nav class="elevator" aria-label="{{ 'building.elevator' | t }}" data-elevator>
+  <div class="elevator__display" aria-hidden="true">
+    <span class="elevator__arrow" data-elevator-arrow>▲</span>
+    <span class="elevator__floor" data-elevator-floor>—</span>
+  </div>
+  <ul class="elevator__buttons">
+    {%- for link in menu.links -%}
+      {%- liquid
+        if link.url == routes.root_url
+          assign label = 'L'
+        else
+          assign floor_num = floor_num | plus: 1
+          assign label = floor_num
+        endif
+        assign is_current = false
+        if link.active or link.child_active
+          assign is_current = true
+        elsif link.url == routes.root_url and template.name == 'index'
+          assign is_current = true
+        endif
+        if is_current
+          assign current_label = label
+        endif
+      -%}
+      <li>
+        <a href="{{ link.url }}" class="elevator__btn{% if is_current %} is-current{% endif %}" data-elevator-link data-floor="{{ label }}"{% if is_current %} aria-current="page"{% endif %}>
+          <span class="elevator__num">{{ label }}</span>
+          <span class="elevator__label">{{ link.title }}</span>
+        </a>
+      </li>
+    {%- endfor -%}
+    <li>
+      <a href="{{ routes.cart_url }}" class="elevator__btn elevator__btn--tray{% if template.name == 'cart' %} is-current{% endif %}" data-cart-toggle data-floor="B">
+        <span class="elevator__num">B</span>
+        <span class="elevator__label">{{ 'sections.header.bag' | t }} (<span data-cart-count>{{ cart.item_count }}</span>)</span>
+      </a>
+    </li>
+  </ul>
+  <span class="elevator__plate type" aria-hidden="true">{{ 'building.capacity' | t }}</span>
+  <script type="application/json" data-elevator-current>{{ current_label | default: '—' | json }}</script>
+</nav>

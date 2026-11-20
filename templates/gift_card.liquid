@@ -11,13 +11,13 @@
   <body class="template-gift-card">
     <main class="gift-card page-width page-width--form">
       <p class="wordmark wordmark--lg">{{ shop.name }}</p>
-      <p class="memo">{{ 'gift_cards.eyebrow' | t }}</p>
+      <p class="type">{{ 'gift_cards.eyebrow' | t }}</p>
       <h1 class="display display--lg">{{ gift_card.initial_value | money }}</h1>
       {%- if gift_card.expired or gift_card.enabled == false -%}
-        <p class="memo muted">{{ 'gift_cards.expired' | t }}</p>
+        <p class="type muted">{{ 'gift_cards.expired' | t }}</p>
       {%- endif -%}
       {%- if gift_card.balance != gift_card.initial_value -%}
-        <p class="memo">{{ 'gift_cards.remaining' | t: balance: gift_card.balance | money }}</p>
+        <p class="type">{{ 'gift_cards.remaining' | t: balance: gift_card.balance | money }}</p>
       {%- endif -%}
       <p class="gift-card__code">{{ gift_card.code | format_code }}</p>
       {%- if gift_card.pass_url -%}

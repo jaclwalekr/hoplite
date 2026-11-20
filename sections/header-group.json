@@ -5,16 +5,19 @@
     "announcement": {
       "type": "announcement-bar",
       "blocks": {
-        "msg-1": { "type": "message", "settings": { "text": "Complimentary shipping on all orders", "link": "" } },
-        "msg-2": { "type": "message", "settings": { "text": "The uniform for doing nothing", "link": "" } },
-        "msg-3": { "type": "message", "settings": { "text": "Now hiring: no one", "link": "" } }
+        "q1": { "type": "quote", "settings": { "symbol": "LEISURE", "direction": "up", "value": "4.20%" } },
+        "q2": { "type": "quote", "settings": { "symbol": "NAPS", "direction": "up", "value": "12.00%" } },
+        "q3": { "type": "quote", "settings": { "symbol": "AMBITION", "direction": "down", "value": "38.10%" } },
+        "q4": { "type": "quote", "settings": { "symbol": "SHIPPING", "direction": "flat", "value": "Complimentary" } },
+        "q5": { "type": "quote", "settings": { "symbol": "CAREER", "direction": "down", "value": "Delisted" } },
+        "q6": { "type": "quote", "settings": { "symbol": "SNACKS", "direction": "up", "value": "Bullish" } }
       },
-      "block_order": ["msg-1", "msg-2", "msg-3"],
-      "settings": { "style": "ticker", "speed": 50 }
+      "block_order": ["q1", "q2", "q3", "q4", "q5", "q6"],
+      "settings": { "label": "IH&Co. Exchange", "speed": 60 }
     },
     "header": {
       "type": "header",
-      "settings": { "menu": "main-menu", "overlay_on_home": true }
+      "settings": { "menu": "main-menu" }
     }
   },
   "order": ["announcement", "header"]

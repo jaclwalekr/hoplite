@@ -4,20 +4,20 @@
       "type": "main-product",
       "blocks": {
         "title": { "type": "title" },
-        "price": { "type": "price" },
-        "variant_picker": { "type": "variant_picker", "settings": { "size_note": "Oversized fit. Take your usual size, or one up for maximum leisure." } },
+        "record": { "type": "record", "settings": { "start_date": "Immediately" } },
+        "variant_picker": { "type": "variant_picker", "settings": { "size_note": "Cut boxy. Take your usual size, or one up for maximum leisure." } },
         "buy_buttons": { "type": "buy_buttons", "settings": { "show_dynamic_checkout": false } },
-        "memo": { "type": "memo", "settings": { "label": "Note", "text": "Not suitable for job interviews." } },
+        "review": { "type": "review", "settings": { "stars": 5, "text": "Consistently exceeds expectations at doing absolutely nothing.", "by": "Line manager (on leave)" } },
         "description": { "type": "description" },
         "details": { "type": "collapsible", "settings": { "heading": "Composition & care", "content": "<p>100% long-staple cotton, 280 gsm. Garment-dyed. Wash cold, dry flat, iron never.</p>", "open": false } },
-        "shipping": { "type": "collapsible", "settings": { "heading": "Shipping & returns", "content": "<p>Complimentary shipping on all orders. Returns accepted within 30 days, which is longer than most of our customers' notice periods.</p>", "open": false } }
+        "shipping": { "type": "collapsible", "settings": { "heading": "Shipping & returns", "content": "<p>Complimentary shipping on all orders. Returns accepted within 30 days, which is longer than most of our customers' notice periods.</p>", "open": false } },
+        "memo": { "type": "memo", "settings": { "label": "Note", "text": "Not suitable for job interviews." } }
       },
-      "block_order": ["title", "price", "variant_picker", "buy_buttons", "memo", "description", "details", "shipping"],
-      "settings": { "show_stamp": true }
+      "block_order": ["title", "record", "variant_picker", "buy_buttons", "review", "description", "details", "shipping", "memo"]
     },
     "recommendations": {
       "type": "product-recommendations",
-      "settings": { "eyebrow": "Also unemployed", "heading": "You may also like", "limit": 4 }
+      "settings": { "eyebrow": "Colleagues", "heading": "Also on payroll", "limit": 4 }
     }
   },
   "order": ["main", "recommendations"]

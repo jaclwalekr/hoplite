@@ -4,9 +4,9 @@
   </header>
   {%- form 'activate_customer_password', class: 'form-stack' -%}
     {%- if form.errors -%}<p class="form-status form-status--error" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
-    <label class="memo" for="ActivatePassword">{{ 'customer.fields.password' | t }}</label>
+    <label class="type" for="ActivatePassword">{{ 'customer.fields.password' | t }}</label>
     <input class="field" type="password" id="ActivatePassword" name="customer[password]" autocomplete="new-password" required>
-    <label class="memo" for="ActivatePasswordConfirm">{{ 'customer.fields.password_confirm' | t }}</label>
+    <label class="type" for="ActivatePasswordConfirm">{{ 'customer.fields.password_confirm' | t }}</label>
     <input class="field" type="password" id="ActivatePasswordConfirm" name="customer[password_confirmation]" autocomplete="new-password" required>
     <button class="button button--full">{{ 'customer.activate.submit' | t }}</button>
     <button class="button button--ghost button--full" name="decline">{{ 'customer.activate.decline' | t }}</button>

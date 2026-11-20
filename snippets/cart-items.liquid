@@ -1,36 +1,37 @@
 {%- comment -%}
-  Shared cart line items. Accepts: context ('drawer' or 'page')
+  Requisition line items, shared by drawer and cart page.
 {%- endcomment -%}
-<ul class="cart-items" role="list">
+<ol class="req-items" role="list">
   {%- for item in cart.items -%}
-    <li class="cart-item" data-line="{{ forloop.index }}" data-key="{{ item.key }}">
-      <a href="{{ item.url }}" class="cart-item__media">
+    <li class="req-item" data-line="{{ forloop.index }}" data-key="{{ item.key }}">
+      <span class="req-item__no type">{{ forloop.index | prepend: '0' | slice: -2, 2 }}.</span>
+      <a href="{{ item.url }}" class="req-item__media">
         {%- if item.image -%}
-          {{ item.image | image_url: width: 300 | image_tag: loading: 'lazy', class: 'cart-item__img', alt: item.title, widths: '150, 300', sizes: '120px' }}
+          {{ item.image | image_url: width: 300 | image_tag: loading: 'lazy', class: 'req-item__img', alt: item.title, widths: '150, 300', sizes: '96px' }}
         {%- else -%}
-          {{ 'product-apparel-1' | placeholder_svg_tag: 'cart-item__img placeholder-svg' }}
+          {{ 'product-apparel-1' | placeholder_svg_tag: 'req-item__img placeholder-svg' }}
         {%- endif -%}
       </a>
-      <div class="cart-item__info">
-        <a href="{{ item.url }}" class="cart-item__title">{{ item.product.title }}</a>
+      <div class="req-item__info">
+        <a href="{{ item.url }}" class="req-item__title">{{ item.product.title }}</a>
         {%- unless item.product.has_only_default_variant -%}
-          <p class="memo muted">{{ item.variant.title }}</p>
+          <p class="type muted">{{ item.variant.title }}</p>
         {%- endunless -%}
         {%- for prop in item.properties -%}
           {%- unless prop.last == blank or prop.first contains '_' -%}
-            <p class="memo muted">{{ prop.first }}: {{ prop.last }}</p>
+            <p class="type muted">{{ prop.first }}: {{ prop.last }}</p>
           {%- endunless -%}
         {%- endfor -%}
-        <div class="cart-item__row">
+        <div class="req-item__row">
           <div class="qty qty--small">
             <button type="button" class="qty__btn" data-cart-qty="{{ item.quantity | minus: 1 }}" aria-label="{{ 'products.product.quantity.decrease' | t }}">{% render 'icon', name: 'minus' %}</button>
-            <span class="qty__value" aria-label="{{ 'products.product.quantity.label' | t }}">{{ item.quantity }}</span>
+            <span class="qty__value type" aria-label="{{ 'products.product.quantity.label' | t }}">{{ item.quantity }}</span>
             <button type="button" class="qty__btn" data-cart-qty="{{ item.quantity | plus: 1 }}" aria-label="{{ 'products.product.quantity.increase' | t }}">{% render 'icon', name: 'plus' %}</button>
           </div>
-          <button type="button" class="memo cart-item__remove" data-cart-qty="0">{{ 'cart.remove' | t }}</button>
+          <button type="button" class="type req-item__remove" data-cart-qty="0">{{ 'cart.remove' | t }}</button>
         </div>
       </div>
-      <div class="cart-item__price">
+      <div class="req-item__price type">
         {%- if item.original_line_price != item.final_line_price -%}
           <s class="muted">{{ item.original_line_price | money }}</s>
         {%- endif -%}
@@ -38,4 +39,4 @@
       </div>
     </li>
   {%- endfor -%}
-</ul>
+</ol>

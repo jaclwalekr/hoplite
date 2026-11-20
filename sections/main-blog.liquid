@@ -1,7 +1,7 @@
 {%- paginate blog.articles by 9 -%}
   <section class="blog page-width">
     <header class="page-head">
-      <p class="memo">{{ 'blogs.eyebrow' | t }}</p>
+      <p class="type">{{ 'blogs.eyebrow' | t }}</p>
       <h1 class="display display--lg">{{ blog.title }}</h1>
     </header>
     <div class="blog__grid">
@@ -14,7 +14,7 @@
               {{ 'lifestyle-1' | placeholder_svg_tag: 'blog__img placeholder-svg' }}
             {%- endif -%}
           </div>
-          <p class="memo muted">{{ article.published_at | date: format: 'date' }}</p>
+          <p class="type muted">{{ article.published_at | date: format: 'date' }}</p>
           <h2 class="display display--sm">{{ article.title }}</h2>
         </a>
       {%- endfor -%}

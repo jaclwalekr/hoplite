@@ -1,7 +1,7 @@
 <section class="statement section-pad statement--{{ section.settings.tone }}">
   <div class="page-width statement__inner">
     {%- if section.settings.eyebrow != blank -%}
-      <p class="memo statement__eyebrow">{{ section.settings.eyebrow }}</p>
+      <p class="type statement__eyebrow">{{ section.settings.eyebrow }}</p>
     {%- endif -%}
     {%- if section.settings.text != blank -%}
       <p class="display display--lg statement__text">{{ section.settings.text }}</p>
@@ -10,7 +10,7 @@
       <div class="statement__sub rte">{{ section.settings.subtext }}</div>
     {%- endif -%}
     {%- if section.settings.link_label != blank -%}
-      <a href="{{ section.settings.link | default: routes.all_products_collection_url }}" class="link-button">{{ section.settings.link_label }} {% render 'icon', name: 'arrow' %}</a>
+      <a href="{{ section.settings.link | default: routes.all_products_collection_url }}" class="link-type">{{ section.settings.link_label }} →</a>
     {%- endif -%}
   </div>
 </section>
@@ -21,15 +21,15 @@
   "class": "section-statement",
   "settings": [
     {
-      "type": "select", "id": "tone", "label": "Color", "default": "default",
+      "type": "select", "id": "tone", "label": "Color", "default": "paper",
       "options": [
-        { "value": "default", "label": "Background" },
-        { "value": "surface", "label": "Surface" },
-        { "value": "inverse", "label": "Inverse" }
+        { "value": "paper", "label": "Paper" },
+        { "value": "card", "label": "Card stock" },
+        { "value": "green", "label": "Boardroom green" }
       ]
     },
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Memo No. 001 — Re: Your career" },
-    { "type": "inline_richtext", "id": "text", "label": "Statement", "default": "Made to be worn. <em>No job required.</em> Cut from heavyweight cotton for long afternoons of deliberate inactivity." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "A word from the chairman" },
+    { "type": "inline_richtext", "id": "text", "label": "Statement", "default": "Founded in 1897 by a man who simply <em>never got round to it.</em> Five generations later, we remain proudly unproductive." },
     { "type": "richtext", "id": "subtext", "label": "Supporting text" },
     { "type": "text", "id": "link_label", "label": "Link label" },
     { "type": "url", "id": "link", "label": "Link" }

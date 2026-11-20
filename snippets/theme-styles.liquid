@@ -15,23 +15,22 @@
   {{ accent_font | font_face: font_display: 'swap' }}
 
   :root {
-    --color-bg: {{ settings.color_background }};
-    --color-surface: {{ settings.color_surface }};
-    --color-fg: {{ settings.color_foreground }};
-    --color-muted: {{ settings.color_muted }};
-    --color-line: {{ settings.color_line }};
-    --color-accent: {{ settings.color_accent }};
-    --color-inverse-bg: {{ settings.color_inverse_background }};
-    --color-inverse-fg: {{ settings.color_inverse_foreground }};
+    --paper: {{ settings.color_paper }};
+    --paper-2: {{ settings.color_paper_2 }};
+    --ink: {{ settings.color_ink }};
+    --muted: {{ settings.color_muted }};
+    --line: {{ settings.color_line }};
+    --green: {{ settings.color_green }};
+    --brass: {{ settings.color_brass }};
+    --seal: {{ settings.color_seal }};
 
     --font-display: {{ heading_font.family }}, {{ heading_font.fallback_families }};
     --font-display-weight: {{ heading_font.weight }};
     --font-body: {{ body_font.family }}, {{ body_font.fallback_families }};
     --font-body-weight: {{ body_font.weight }};
-    --font-memo: {{ accent_font.family }}, {{ accent_font.fallback_families }};
+    --font-type: {{ accent_font.family }}, {{ accent_font.fallback_families }};
 
     --display-scale: {{ settings.heading_scale | divided_by: 100.0 }};
-    --page-width: {{ settings.page_width }}px;
     --logo-width: {{ settings.logo_width }}px;
     {%- case settings.card_ratio -%}
       {%- when 'tall' -%}--card-ratio: 2 / 3;

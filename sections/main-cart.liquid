@@ -1,44 +1,49 @@
-<section class="cart-page page-width" data-cart-page>
+<section class="req-page page-width">
   <header class="page-head">
-    <p class="memo">{{ 'cart.eyebrow' | t }}</p>
-    <h1 class="display display--lg">{{ 'cart.title' | t }}</h1>
+    <p class="type">{{ settings.cart_form_name }} · {{ 'cart.triplicate' | t }}</p>
+    <h1 class="display display--xl">{{ 'cart.title' | t }}</h1>
   </header>
 
   {%- if cart.item_count > 0 -%}
-    <form action="{{ routes.cart_url }}" method="post" class="cart-page__grid">
-      <div class="cart-page__items">
-        {% render 'cart-items', context: 'page' %}
+    <form action="{{ routes.cart_url }}" method="post" class="req-page__grid">
+      <div class="req-page__items requisition">
+        {% render 'cart-items' %}
       </div>
-      <aside class="cart-page__summary">
+      <aside class="req-page__summary requisition">
         {%- if section.settings.show_note -%}
-          <label class="memo" for="CartNote">{{ 'cart.note' | t }}</label>
+          <label class="type" for="CartNote">{{ 'cart.note' | t }}</label>
           <textarea id="CartNote" name="note" rows="3" class="field">{{ cart.note }}</textarea>
         {%- endif -%}
-        <div class="cart-total">
-          <span class="memo">{{ 'cart.subtotal' | t }}</span>
-          <span class="cart-total__value">{{ cart.total_price | money_with_currency }}</span>
+        <div class="req-total type">
+          <span>{{ 'cart.subtotal' | t }}</span>
+          <span class="req-total__dots" aria-hidden="true"></span>
+          <span class="req-total__value">{{ cart.total_price | money_with_currency }}</span>
+        </div>
+        <div class="requisition__sign">
+          {% render 'signature' %}
+          <span class="type muted">{{ 'cart.authorised' | t }}</span>
         </div>
         {%- if settings.cart_note_text != blank -%}
-          <p class="memo muted">{{ settings.cart_note_text }}</p>
+          <p class="type muted">{{ settings.cart_note_text }}</p>
         {%- endif -%}
         <button type="submit" name="checkout" class="button button--full">{{ 'cart.checkout' | t }}</button>
         {%- if additional_checkout_buttons -%}
-          <div class="cart-page__dynamic">{{ content_for_additional_checkout_buttons }}</div>
+          <div class="req-page__dynamic">{{ content_for_additional_checkout_buttons }}</div>
         {%- endif -%}
       </aside>
     </form>
   {%- else -%}
     <div class="empty-state">
       <p class="display display--md">{{ 'cart.empty' | t }}</p>
-      <p class="memo muted">{{ 'cart.empty_joke' | t }}</p>
-      <a href="{{ routes.all_products_collection_url }}" class="link-button">{{ 'cart.continue' | t }} {% render 'icon', name: 'arrow' %}</a>
+      <p class="type muted">{{ 'cart.empty_joke' | t }}</p>
+      <a href="{{ routes.all_products_collection_url }}" class="link-type">{{ 'cart.continue' | t }} →</a>
     </div>
   {%- endif -%}
 </section>
 
 {% schema %}
 {
-  "name": "Cart",
+  "name": "Requisition",
   "class": "section-main-cart",
   "settings": [
     { "type": "checkbox", "id": "show_note", "label": "Enable order note", "default": true }
