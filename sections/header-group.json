@@ -1,0 +1,21 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "blocks": {
+        "msg-1": { "type": "message", "settings": { "text": "Complimentary shipping on all orders", "link": "" } },
+        "msg-2": { "type": "message", "settings": { "text": "The uniform for doing nothing", "link": "" } },
+        "msg-3": { "type": "message", "settings": { "text": "Now hiring: no one", "link": "" } }
+      },
+      "block_order": ["msg-1", "msg-2", "msg-3"],
+      "settings": { "style": "ticker", "speed": 50 }
+    },
+    "header": {
+      "type": "header",
+      "settings": { "menu": "main-menu", "overlay_on_home": true }
+    }
+  },
+  "order": ["announcement", "header"]
+}

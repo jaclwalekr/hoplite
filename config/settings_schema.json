@@ -1,0 +1,84 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Idle Hours",
+    "theme_version": "1.0.0",
+    "theme_author": "Idle Hours",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      { "type": "image_picker", "id": "logo", "label": "Logo image", "info": "Leave empty to use the shop name as a serif wordmark." },
+      { "type": "range", "id": "logo_width", "label": "Logo width", "min": 60, "max": 300, "step": 10, "unit": "px", "default": 160 },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon" },
+      { "type": "text", "id": "stamp_text", "label": "Stamp text", "default": "Certified Unemployed · Est. Never · Office Hours: None · ", "info": "Circular badge used across the theme." }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      { "type": "color", "id": "color_background", "label": "Background", "default": "#F3EFE7" },
+      { "type": "color", "id": "color_surface", "label": "Surface", "default": "#EAE4D8" },
+      { "type": "color", "id": "color_foreground", "label": "Text", "default": "#1C1915" },
+      { "type": "color", "id": "color_muted", "label": "Muted text", "default": "#7C7466" },
+      { "type": "color", "id": "color_line", "label": "Lines", "default": "#D6CEBF" },
+      { "type": "color", "id": "color_accent", "label": "Accent", "default": "#9E3B24", "info": "Used sparingly for stamps, badges and the occasional joke." },
+      { "type": "color", "id": "color_inverse_background", "label": "Inverse background", "default": "#1C1915" },
+      { "type": "color", "id": "color_inverse_foreground", "label": "Inverse text", "default": "#F3EFE7" }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      { "type": "font_picker", "id": "font_heading", "label": "Display font", "default": "cormorant_n5" },
+      { "type": "font_picker", "id": "font_body", "label": "Body font", "default": "instrument_sans_n4" },
+      { "type": "font_picker", "id": "font_accent", "label": "Memo font", "default": "ibm_plex_mono_n4", "info": "Small monospaced details: memos, labels, stamps." },
+      { "type": "range", "id": "heading_scale", "label": "Display size", "min": 80, "max": 140, "step": 5, "unit": "%", "default": 100 }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      { "type": "range", "id": "page_width", "label": "Page width", "min": 1200, "max": 1800, "step": 50, "unit": "px", "default": 1600 },
+      { "type": "checkbox", "id": "grain", "label": "Paper grain overlay", "default": true }
+    ]
+  },
+  {
+    "name": "Product cards",
+    "settings": [
+      {
+        "type": "select", "id": "card_ratio", "label": "Image ratio", "default": "portrait",
+        "options": [
+          { "value": "portrait", "label": "Portrait 4:5" },
+          { "value": "tall", "label": "Tall 2:3" },
+          { "value": "square", "label": "Square" }
+        ]
+      },
+      { "type": "checkbox", "id": "card_hover_image", "label": "Show second image on hover", "default": true },
+      { "type": "checkbox", "id": "card_show_vendor", "label": "Show vendor", "default": false }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "select", "id": "cart_type", "label": "Cart type", "default": "drawer",
+        "options": [
+          { "value": "drawer", "label": "Drawer" },
+          { "value": "page", "label": "Page" }
+        ]
+      },
+      { "type": "text", "id": "cart_note_text", "label": "Drawer footnote", "default": "Shipping and taxes calculated at checkout. No employment verification required." }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      { "type": "text", "id": "social_instagram", "label": "Instagram URL" },
+      { "type": "text", "id": "social_tiktok", "label": "TikTok URL" },
+      { "type": "text", "id": "social_x", "label": "X URL" }
+    ]
+  }
+]

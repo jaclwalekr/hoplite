@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": { "tagline": "", "show_description": true, "per_page": 24, "columns": "3", "enable_sorting": true, "enable_filtering": true }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "tone": "surface",
+        "eyebrow": "Form UC-1 — Application",
+        "heading": "Apply for <em>unemployment.</em>",
+        "text": "<p>First access to new drops, quiet restocks and the occasional memo.</p>",
+        "button_label": "Submit application",
+        "fine_print": "Unsubscribe whenever you find a job.",
+        "stamp_text": "Application Approved · Application Approved · ",
+        "stamp_center": "✓"
+      }
+    }
+  },
+  "order": ["main", "newsletter"]
+}

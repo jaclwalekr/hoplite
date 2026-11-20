@@ -1,0 +1,44 @@
+<div class="cart-drawer" data-cart-drawer aria-hidden="true">
+  <div class="cart-drawer__overlay" data-cart-close></div>
+  <aside class="cart-drawer__panel" role="dialog" aria-modal="true" aria-label="{{ 'cart.title' | t }}" tabindex="-1">
+    <div class="cart-drawer__head">
+      <p class="memo">{{ 'cart.title' | t }} ({{ cart.item_count }})</p>
+      <button type="button" class="header__icon" data-cart-close aria-label="{{ 'cart.close' | t }}">{% render 'icon', name: 'close' %}</button>
+    </div>
+
+    <div class="cart-drawer__body" data-cart-contents>
+      {%- if cart.item_count > 0 -%}
+        {% render 'cart-items', context: 'drawer' %}
+      {%- else -%}
+        <div class="cart-empty">
+          <p class="display display--md">{{ 'cart.empty' | t }}</p>
+          <p class="memo muted">{{ 'cart.empty_joke' | t }}</p>
+          <a href="{{ routes.all_products_collection_url }}" class="link-button">{{ 'cart.continue' | t }} {% render 'icon', name: 'arrow' %}</a>
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if cart.item_count > 0 -%}
+      <div class="cart-drawer__foot">
+        <div class="cart-total">
+          <span class="memo">{{ 'cart.subtotal' | t }}</span>
+          <span class="cart-total__value">{{ cart.total_price | money_with_currency }}</span>
+        </div>
+        {%- if settings.cart_note_text != blank -%}
+          <p class="memo muted cart-drawer__note">{{ settings.cart_note_text }}</p>
+        {%- endif -%}
+        <form action="{{ routes.cart_url }}" method="post">
+          <button type="submit" name="checkout" class="button button--full">{{ 'cart.checkout' | t }}</button>
+        </form>
+        <a href="{{ routes.cart_url }}" class="memo cart-drawer__view">{{ 'cart.view' | t }}</a>
+      </div>
+    {%- endif -%}
+  </aside>
+</div>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "class": "section-cart-drawer"
+}
+{% endschema %}

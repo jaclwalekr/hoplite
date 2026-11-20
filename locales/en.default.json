@@ -1,0 +1,199 @@
+{
+  "accessibility": {
+    "skip_to_content": "Skip to content",
+    "link_messages": { "new_window": "Opens in a new window." }
+  },
+  "general": {
+    "breadcrumb": "Breadcrumb",
+    "meta": {
+      "tagged_with": "tagged \"{{ tags }}\"",
+      "page": "Page {{ page }}"
+    },
+    "pagination": {
+      "label": "Pagination",
+      "previous": "← Previous",
+      "next": "Next →",
+      "page_of": "Page {{ current }} of {{ total }}"
+    }
+  },
+  "sections": {
+    "announcement": { "label": "Announcements" },
+    "header": {
+      "menu": "Menu",
+      "search": "Search",
+      "account": "Account",
+      "bag": "Bag"
+    },
+    "footer": { "follow": "Elsewhere" }
+  },
+  "newsletter": {
+    "label": "Email",
+    "placeholder": "Email address",
+    "submit": "Apply",
+    "success": "Application received. Welcome to the team (there is no team)."
+  },
+  "localization": {
+    "country": "Country/region",
+    "language": "Language",
+    "update": "Update"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to bag",
+      "adding": "Adding…",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "on_sale": "Reduced",
+      "bestseller": "Bestseller",
+      "new": "New hire",
+      "gallery": "Product images",
+      "price_from": "From {{ price }}",
+      "taxes_included": "Taxes included.",
+      "taxes_excluded": "Shipping calculated at checkout.",
+      "quantity": {
+        "label": "Quantity",
+        "increase": "Increase quantity",
+        "decrease": "Decrease quantity"
+      }
+    }
+  },
+  "collections": {
+    "general": {
+      "catalog": "Catalog",
+      "items_count": {
+        "one": "{{ count }} item",
+        "other": "{{ count }} items"
+      },
+      "empty": "Nothing here yet.",
+      "empty_joke": "Like our calendars."
+    },
+    "sorting": { "title": "Sort" },
+    "filters": { "clear": "Clear all" }
+  },
+  "cart": {
+    "title": "Bag",
+    "eyebrow": "Your selection",
+    "close": "Close bag",
+    "empty": "Your bag is empty.",
+    "empty_joke": "Much like our inbox.",
+    "continue": "Continue shopping",
+    "subtotal": "Subtotal",
+    "checkout": "Checkout",
+    "view": "View bag",
+    "remove": "Remove",
+    "note": "Order note"
+  },
+  "templates": {
+    "404": {
+      "title": "Position not found.",
+      "subtext": "The page you're looking for has been let go."
+    },
+    "search": {
+      "eyebrow": "Search",
+      "title": "Looking for something?",
+      "placeholder": "Search the catalogue",
+      "submit": "Search",
+      "results_count": {
+        "one": "{{ count }} result for \"{{ terms }}\"",
+        "other": "{{ count }} results for \"{{ terms }}\""
+      },
+      "no_results": "No results. Try something less ambitious."
+    },
+    "password": {
+      "enter": "Enter with password",
+      "password": "Password",
+      "submit": "Enter"
+    }
+  },
+  "blogs": { "eyebrow": "The Journal" },
+  "customer": {
+    "fields": {
+      "email": "Email",
+      "password": "Password",
+      "password_confirm": "Confirm password",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "company": "Company (former)",
+      "address1": "Address",
+      "address2": "Apartment, suite, etc.",
+      "city": "City",
+      "country": "Country/region",
+      "province": "Province / State",
+      "zip": "Postal code",
+      "phone": "Phone"
+    },
+    "login": {
+      "eyebrow": "Staff entrance",
+      "title": "Sign in",
+      "submit": "Sign in",
+      "forgot": "Forgot your password?",
+      "create": "Create account",
+      "guest": "Continue as guest"
+    },
+    "recover": {
+      "subtext": "We'll send you an email to reset your password.",
+      "submit": "Send",
+      "cancel": "Cancel",
+      "success": "We've sent you an email with a link to update your password."
+    },
+    "register": {
+      "eyebrow": "Onboarding",
+      "title": "Create account",
+      "job": "Current position",
+      "job_value": "Unemployed (pre-filled)",
+      "submit": "Create account"
+    },
+    "account": {
+      "eyebrow": "Personnel file",
+      "title": "Hello, {{ name }}",
+      "logout": "Sign out",
+      "details": "Account details",
+      "view_addresses": "View addresses ({{ count }})"
+    },
+    "orders": {
+      "title": "Order history",
+      "order": "Order",
+      "date": "Date",
+      "status": "Status",
+      "total": "Total",
+      "none": "You haven't placed any orders yet."
+    },
+    "order": {
+      "title": "Order {{ name }}",
+      "cancelled": "Cancelled on {{ date }}",
+      "product": "Product",
+      "quantity": "Quantity",
+      "subtotal": "Subtotal",
+      "billing": "Billing address",
+      "shipping": "Shipping address"
+    },
+    "addresses": {
+      "title": "Addresses",
+      "add": "Add a new address",
+      "edit": "Edit",
+      "delete": "Delete",
+      "delete_confirm": "Are you sure you wish to delete this address?",
+      "save": "Save address",
+      "default": "Default",
+      "set_default": "Set as default address"
+    },
+    "activate": {
+      "title": "Activate account",
+      "submit": "Activate account",
+      "decline": "Decline invitation"
+    },
+    "reset": {
+      "title": "Reset password",
+      "submit": "Reset password"
+    }
+  },
+  "gift_cards": {
+    "title": "Your {{ shop }} gift card",
+    "eyebrow": "Severance package",
+    "expired": "This gift card has expired or is disabled.",
+    "remaining": "{{ balance }} remaining",
+    "apple_wallet": "Add to Apple Wallet",
+    "shop": "Go shopping",
+    "print": "Print"
+  }
+}

@@ -1,0 +1,43 @@
+<section class="account page-width">
+  <header class="page-head account__head">
+    <div>
+      <p class="memo">{{ 'customer.account.eyebrow' | t }}</p>
+      <h1 class="display display--lg">{{ 'customer.account.title' | t: name: customer.first_name }}</h1>
+    </div>
+    <a href="{{ routes.account_logout_url }}" class="link-button">{{ 'customer.account.logout' | t }}</a>
+  </header>
+  <div class="account__grid">
+    <div>
+      <h2 class="memo account__label">{{ 'customer.orders.title' | t }}</h2>
+      {%- paginate customer.orders by 20 -%}
+        {%- if customer.orders.size > 0 -%}
+          <table class="table">
+            <thead><tr><th>{{ 'customer.orders.order' | t }}</th><th>{{ 'customer.orders.date' | t }}</th><th>{{ 'customer.orders.status' | t }}</th><th>{{ 'customer.orders.total' | t }}</th></tr></thead>
+            <tbody>
+              {%- for order in customer.orders -%}
+                <tr>
+                  <td><a href="{{ order.customer_url }}">{{ order.name }}</a></td>
+                  <td>{{ order.created_at | date: format: 'date' }}</td>
+                  <td>{{ order.fulfillment_status_label }}</td>
+                  <td>{{ order.total_price | money_with_currency }}</td>
+                </tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+        {%- else -%}
+          <p class="muted">{{ 'customer.orders.none' | t }}</p>
+        {%- endif -%}
+        {% render 'pagination', paginate: paginate %}
+      {%- endpaginate -%}
+    </div>
+    <aside>
+      <h2 class="memo account__label">{{ 'customer.account.details' | t }}</h2>
+      {{ customer.default_address | format_address }}
+      <a href="{{ routes.account_addresses_url }}" class="link-button">{{ 'customer.account.view_addresses' | t: count: customer.addresses_count }}</a>
+    </aside>
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Account", "class": "section-main-account" }
+{% endschema %}

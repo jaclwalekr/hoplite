@@ -1,0 +1,22 @@
+{%- comment -%} Accepts: form, prefix {%- endcomment -%}
+<label class="memo" for="AddressFirst-{{ prefix }}">{{ 'customer.fields.first_name' | t }}</label>
+<input class="field" id="AddressFirst-{{ prefix }}" name="address[first_name]" value="{{ form.first_name }}" autocomplete="given-name">
+<label class="memo" for="AddressLast-{{ prefix }}">{{ 'customer.fields.last_name' | t }}</label>
+<input class="field" id="AddressLast-{{ prefix }}" name="address[last_name]" value="{{ form.last_name }}" autocomplete="family-name">
+<label class="memo" for="AddressCompany-{{ prefix }}">{{ 'customer.fields.company' | t }}</label>
+<input class="field" id="AddressCompany-{{ prefix }}" name="address[company]" value="{{ form.company }}" autocomplete="organization">
+<label class="memo" for="Address1-{{ prefix }}">{{ 'customer.fields.address1' | t }}</label>
+<input class="field" id="Address1-{{ prefix }}" name="address[address1]" value="{{ form.address1 }}" autocomplete="address-line1">
+<label class="memo" for="Address2-{{ prefix }}">{{ 'customer.fields.address2' | t }}</label>
+<input class="field" id="Address2-{{ prefix }}" name="address[address2]" value="{{ form.address2 }}" autocomplete="address-line2">
+<label class="memo" for="AddressCity-{{ prefix }}">{{ 'customer.fields.city' | t }}</label>
+<input class="field" id="AddressCity-{{ prefix }}" name="address[city]" value="{{ form.city }}" autocomplete="address-level2">
+<label class="memo" for="AddressCountry-{{ prefix }}">{{ 'customer.fields.country' | t }}</label>
+<select class="field" id="AddressCountry-{{ prefix }}" name="address[country]" data-default="{{ form.country }}" autocomplete="country">{{ all_country_option_tags }}</select>
+<label class="memo" for="AddressProvince-{{ prefix }}">{{ 'customer.fields.province' | t }}</label>
+<input class="field" id="AddressProvince-{{ prefix }}" name="address[province]" value="{{ form.province }}" autocomplete="address-level1">
+<label class="memo" for="AddressZip-{{ prefix }}">{{ 'customer.fields.zip' | t }}</label>
+<input class="field" id="AddressZip-{{ prefix }}" name="address[zip]" value="{{ form.zip }}" autocomplete="postal-code">
+<label class="memo" for="AddressPhone-{{ prefix }}">{{ 'customer.fields.phone' | t }}</label>
+<input class="field" type="tel" id="AddressPhone-{{ prefix }}" name="address[phone]" value="{{ form.phone }}" autocomplete="tel">
+<label class="memo checkbox"><input type="checkbox" name="address[default]" value="1" {% if form.set_as_default_checkbox %}checked{% endif %}> {{ 'customer.addresses.set_default' | t }}</label>

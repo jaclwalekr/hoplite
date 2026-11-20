@@ -1,0 +1,63 @@
+<section class="lookbook section-pad">
+  <div class="page-width">
+    {%- if section.settings.heading != blank -%}
+      <div class="section-head">
+        <div>
+          {%- if section.settings.eyebrow != blank -%}<p class="memo">{{ section.settings.eyebrow }}</p>{%- endif -%}
+          <h2 class="display display--md">{{ section.settings.heading }}</h2>
+        </div>
+      </div>
+    {%- endif -%}
+    <div class="lookbook__grid lookbook__grid--{{ section.blocks.size }}">
+      {%- for block in section.blocks -%}
+        <a class="lookbook__tile" href="{{ block.settings.link | default: '#' }}" {{ block.shopify_attributes }}>
+          <div class="lookbook__media">
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 50vw, 100vw', widths: '600, 900, 1200, 1600', class: 'lookbook__img' }}
+            {%- else -%}
+              {%- assign ph = forloop.index | modulo: 2 | plus: 1 | prepend: 'lifestyle-' -%}
+              {{ ph | placeholder_svg_tag: 'lookbook__img placeholder-svg' }}
+            {%- endif -%}
+          </div>
+          <div class="lookbook__caption">
+            <span class="memo">{{ forloop.index | prepend: '0' }} — {{ block.settings.label }}</span>
+            <span class="display lookbook__title">{{ block.settings.title }}</span>
+          </div>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lookbook tiles",
+  "class": "section-lookbook",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Departments" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Human Resources" }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Department" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Tees" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [
+    {
+      "name": "Lookbook tiles",
+      "blocks": [
+        { "type": "tile", "settings": { "label": "Full-time", "title": "Graphic Tees" } },
+        { "type": "tile", "settings": { "label": "Part-time", "title": "Knitwear & Fleece" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

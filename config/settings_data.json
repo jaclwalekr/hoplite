@@ -1,0 +1,19 @@
+{
+  "current": "Default",
+  "presets": {
+    "Default": {
+      "color_background": "#F3EFE7",
+      "color_surface": "#EAE4D8",
+      "color_foreground": "#1C1915",
+      "color_muted": "#7C7466",
+      "color_line": "#D6CEBF",
+      "color_accent": "#9E3B24",
+      "color_inverse_background": "#1C1915",
+      "color_inverse_foreground": "#F3EFE7",
+      "font_heading": "cormorant_n5",
+      "font_body": "instrument_sans_n4",
+      "font_accent": "ibm_plex_mono_n4",
+      "cart_type": "drawer"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+<section class="marquee marquee--{{ section.settings.tone }}" aria-label="{{ section.settings.text | strip_html | escape }}">
+  <div class="ticker ticker--display" style="--ticker-speed: {{ section.settings.speed }}s;">
+    {%- for i in (1..2) -%}
+      <div class="ticker__track" aria-hidden="true">
+        {%- for j in (1..3) -%}
+          <span class="ticker__item display">{{ section.settings.text }}</span>
+          <span class="ticker__sep">{{ section.settings.separator }}</span>
+        {%- endfor -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Marquee",
+  "class": "section-marquee",
+  "settings": [
+    { "type": "inline_richtext", "id": "text", "label": "Text", "default": "Out of office <em>indefinitely</em>" },
+    { "type": "text", "id": "separator", "label": "Separator", "default": "✦" },
+    { "type": "range", "id": "speed", "label": "Duration", "min": 15, "max": 90, "step": 5, "unit": "s", "default": 40 },
+    {
+      "type": "select", "id": "tone", "label": "Color", "default": "inverse",
+      "options": [
+        { "value": "default", "label": "Background" },
+        { "value": "inverse", "label": "Inverse" },
+        { "value": "accent", "label": "Accent" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Marquee" }]
+}
+{% endschema %}

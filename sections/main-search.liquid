@@ -1,0 +1,41 @@
+<section class="search page-width">
+  <header class="page-head">
+    <p class="memo">{{ 'templates.search.eyebrow' | t }}</p>
+    <h1 class="display display--lg">{{ 'templates.search.title' | t }}</h1>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search__form">
+      <label class="visually-hidden" for="SearchInput">{{ 'templates.search.title' | t }}</label>
+      <input id="SearchInput" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'templates.search.placeholder' | t }}" class="field field--line">
+      <input type="hidden" name="options[prefix]" value="last">
+      <button type="submit" class="link-button">{{ 'templates.search.submit' | t }} {% render 'icon', name: 'arrow' %}</button>
+    </form>
+  </header>
+
+  {%- if search.performed -%}
+    {%- paginate search.results by 24 -%}
+      <p class="memo muted search__count">{{ 'templates.search.results_count' | t: count: search.results_count, terms: search.terms }}</p>
+      {%- if search.results_count > 0 -%}
+        <div class="product-grid product-grid--4">
+          {%- for item in search.results -%}
+            {%- if item.object_type == 'product' -%}
+              {% render 'product-card', card_product: item, index: forloop.index0 %}
+            {%- else -%}
+              <article class="search__result">
+                <p class="memo muted">{{ item.object_type }}</p>
+                <a href="{{ item.url }}" class="display display--sm">{{ item.title }}</a>
+              </article>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- else -%}
+        <div class="empty-state">
+          <p class="memo muted">{{ 'templates.search.no_results' | t }}</p>
+        </div>
+      {%- endif -%}
+      {% render 'pagination', paginate: paginate %}
+    {%- endpaginate -%}
+  {%- endif -%}
+</section>
+
+{% schema %}
+{ "name": "Search results", "class": "section-main-search" }
+{% endschema %}

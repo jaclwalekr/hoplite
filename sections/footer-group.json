@@ -1,0 +1,22 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "menu-1": { "type": "menu", "settings": { "title": "Client services", "menu": "footer" } },
+        "text-1": { "type": "text", "settings": { "title": "Office hours", "text": "<p>Monday to Friday, whenever we wake up. Closed on weekdays.</p>" } }
+      },
+      "block_order": ["menu-1", "text-1"],
+      "settings": {
+        "heading": "Dress for the job you don't want.",
+        "show_newsletter": true,
+        "newsletter_label": "Join the list — no résumé required",
+        "legal_line": "All rights reserved. No positions available.",
+        "show_wordmark": true
+      }
+    }
+  },
+  "order": ["footer"]
+}

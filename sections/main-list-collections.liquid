@@ -1,0 +1,31 @@
+<section class="list-collections page-width">
+  <header class="page-head">
+    <p class="memo">{{ shop.name }}</p>
+    <h1 class="display display--lg">{{ section.settings.title }}</h1>
+  </header>
+  <div class="lookbook__grid lookbook__grid--3">
+    {%- for collection in collections -%}
+      <a class="lookbook__tile" href="{{ collection.url }}">
+        <div class="lookbook__media">
+          {%- if collection.featured_image -%}
+            {{ collection.featured_image | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 33vw, 100vw', widths: '400, 800, 1200', class: 'lookbook__img' }}
+          {%- else -%}
+            {{ 'collection-1' | placeholder_svg_tag: 'lookbook__img placeholder-svg' }}
+          {%- endif -%}
+        </div>
+        <div class="lookbook__caption">
+          <span class="memo">{{ 'collections.general.items_count' | t: count: collection.products_count }}</span>
+          <span class="display lookbook__title">{{ collection.title }}</span>
+        </div>
+      </a>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collections list",
+  "class": "section-main-list-collections",
+  "settings": [{ "type": "text", "id": "title", "label": "Heading", "default": "Departments" }]
+}
+{% endschema %}

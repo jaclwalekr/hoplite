@@ -1,0 +1,41 @@
+<section class="account page-width">
+  <header class="page-head">
+    <p class="memo"><a href="{{ routes.account_url }}">{{ 'customer.account.eyebrow' | t }}</a> / {{ order.created_at | date: format: 'date' }}</p>
+    <h1 class="display display--lg">{{ 'customer.order.title' | t: name: order.name }}</h1>
+    {%- if order.cancelled -%}<p class="memo muted">{{ 'customer.order.cancelled' | t: date: order.cancelled_at | date: format: 'date' }}</p>{%- endif -%}
+  </header>
+  <div class="account__grid">
+    <table class="table">
+      <thead><tr><th>{{ 'customer.order.product' | t }}</th><th>{{ 'customer.order.quantity' | t }}</th><th>{{ 'customer.orders.total' | t }}</th></tr></thead>
+      <tbody>
+        {%- for line_item in order.line_items -%}
+          <tr>
+            <td><a href="{{ line_item.product.url }}">{{ line_item.title }}</a></td>
+            <td>{{ line_item.quantity }}</td>
+            <td>{{ line_item.final_line_price | money }}</td>
+          </tr>
+        {%- endfor -%}
+      </tbody>
+      <tfoot>
+        <tr><td colspan="2">{{ 'customer.order.subtotal' | t }}</td><td>{{ order.line_items_subtotal_price | money }}</td></tr>
+        {%- for shipping_method in order.shipping_methods -%}
+          <tr><td colspan="2">{{ shipping_method.title }}</td><td>{{ shipping_method.price | money }}</td></tr>
+        {%- endfor -%}
+        {%- for tax_line in order.tax_lines -%}
+          <tr><td colspan="2">{{ tax_line.title }} ({{ tax_line.rate_percentage }}%)</td><td>{{ tax_line.price | money }}</td></tr>
+        {%- endfor -%}
+        <tr><td colspan="2"><strong>{{ 'customer.orders.total' | t }}</strong></td><td><strong>{{ order.total_price | money_with_currency }}</strong></td></tr>
+      </tfoot>
+    </table>
+    <aside>
+      <h2 class="memo account__label">{{ 'customer.order.billing' | t }}</h2>
+      {{ order.billing_address | format_address }}
+      <h2 class="memo account__label">{{ 'customer.order.shipping' | t }}</h2>
+      {{ order.shipping_address | format_address }}
+    </aside>
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Order", "class": "section-main-order" }
+{% endschema %}

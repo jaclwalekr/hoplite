@@ -1,0 +1,84 @@
+<section class="split section-pad split--{{ section.settings.layout }}">
+  <div class="page-width split__inner">
+    <div class="split__media">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1800 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 50vw, 100vw', widths: '600, 900, 1200, 1800', class: 'split__img' }}
+      {%- else -%}
+        {{ 'lifestyle-2' | placeholder_svg_tag: 'split__img placeholder-svg' }}
+      {%- endif -%}
+      {%- if section.settings.show_stamp -%}
+        {% render 'stamp', class: 'split__stamp', center: section.settings.stamp_center %}
+      {%- endif -%}
+    </div>
+
+    <div class="split__content">
+      <div class="memo-sheet">
+        <dl class="memo-sheet__meta memo">
+          {%- for block in section.blocks -%}
+            <div class="memo-sheet__row" {{ block.shopify_attributes }}>
+              <dt>{{ block.settings.label }}</dt>
+              <dd>{{ block.settings.value }}</dd>
+            </div>
+          {%- endfor -%}
+        </dl>
+        {%- if section.settings.heading != blank -%}
+          <h2 class="display display--md split__heading">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="rte split__text">{{ section.settings.text }}</div>
+        {%- endif -%}
+        {%- if section.settings.button_label != blank -%}
+          <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="link-button">{{ section.settings.button_label }} {% render 'icon', name: 'arrow' %}</a>
+        {%- endif -%}
+        {%- if section.settings.signature != blank -%}
+          <p class="split__signature">{{ section.settings.signature }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Editorial memo",
+  "class": "section-split",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    {
+      "type": "select", "id": "layout", "label": "Image position", "default": "image-left",
+      "options": [
+        { "value": "image-left", "label": "Left" },
+        { "value": "image-right", "label": "Right" }
+      ]
+    },
+    { "type": "checkbox", "id": "show_stamp", "label": "Show stamp on image", "default": true },
+    { "type": "text", "id": "stamp_center", "label": "Stamp center", "default": "✦" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Apply for unemployment. <em>Wear it well.</em>" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Every piece is made in small runs from long-staple cotton, garment-dyed for a softness that only improves with prolonged lounging. We take leisure seriously, so you don't have to.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Read the handbook" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "text", "id": "signature", "label": "Signature", "default": "— The Management" }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Memo row",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "To" },
+        { "type": "text", "id": "value", "label": "Value", "default": "All staff" }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [
+    {
+      "name": "Editorial memo",
+      "blocks": [
+        { "type": "row", "settings": { "label": "To", "value": "All staff (none)" } },
+        { "type": "row", "settings": { "label": "From", "value": "The Management" } },
+        { "type": "row", "settings": { "label": "Re", "value": "Dress code, effective never" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,94 @@
+{%- liquid
+  assign overlay = false
+  if section.settings.overlay_on_home and template.name == 'index'
+    assign overlay = true
+  endif
+  assign menu = section.settings.menu
+  assign cart_href = routes.cart_url
+-%}
+<header class="header{% if overlay %} header--overlay{% endif %}" data-header>
+  <div class="header__inner page-width">
+    <div class="header__left">
+      <details class="mobile-nav" data-mobile-nav>
+        <summary class="header__icon mobile-nav__toggle" aria-label="{{ 'sections.header.menu' | t }}">
+          {% render 'icon', name: 'menu' %}
+        </summary>
+        <div class="mobile-nav__panel">
+          <nav aria-label="{{ 'sections.header.menu' | t }}">
+            <ul class="mobile-nav__list">
+              {%- for link in menu.links -%}
+                <li>
+                  <a href="{{ link.url }}" class="mobile-nav__link">{{ link.title }}</a>
+                  {%- if link.links.size > 0 -%}
+                    <ul class="mobile-nav__sub">
+                      {%- for child in link.links -%}
+                        <li><a href="{{ child.url }}">{{ child.title }}</a></li>
+                      {%- endfor -%}
+                    </ul>
+                  {%- endif -%}
+                </li>
+              {%- endfor -%}
+            </ul>
+          </nav>
+          <div class="mobile-nav__footer memo">
+            {%- if shop.customer_accounts_enabled -%}
+              <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}">{{ 'sections.header.account' | t }}</a>
+            {%- endif -%}
+            <a href="{{ routes.search_url }}">{{ 'sections.header.search' | t }}</a>
+          </div>
+        </div>
+      </details>
+
+      <nav class="header__nav" aria-label="{{ 'sections.header.menu' | t }}">
+        <ul class="header__menu">
+          {%- for link in menu.links -%}
+            <li class="header__menu-item{% if link.links.size > 0 %} has-dropdown{% endif %}">
+              <a href="{{ link.url }}" class="header__link{% if link.active or link.child_active %} is-active{% endif %}">{{ link.title }}</a>
+              {%- if link.links.size > 0 -%}
+                <div class="header__dropdown">
+                  <ul>
+                    {%- for child in link.links -%}
+                      <li><a href="{{ child.url }}">{{ child.title }}</a></li>
+                    {%- endfor -%}
+                  </ul>
+                </div>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    </div>
+
+    {%- if template.name == 'index' -%}<h1 class="header__brand">{%- else -%}<div class="header__brand">{%- endif -%}
+      <a href="{{ routes.root_url }}" class="header__logo">
+        {%- if settings.logo != blank -%}
+          {{ settings.logo | image_url: width: 600 | image_tag: class: 'header__logo-img', alt: shop.name, widths: '200, 300, 400, 600', sizes: '300px' }}
+        {%- else -%}
+          <span class="wordmark">{{ shop.name }}</span>
+        {%- endif -%}
+      </a>
+    {%- if template.name == 'index' -%}</h1>{%- else -%}</div>{%- endif -%}
+
+    <div class="header__right">
+      <a href="{{ routes.search_url }}" class="header__link header__util header__util--desktop">{{ 'sections.header.search' | t }}</a>
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="header__link header__util header__util--desktop">{{ 'sections.header.account' | t }}</a>
+      {%- endif -%}
+      <a href="{{ routes.search_url }}" class="header__icon header__util--mobile" aria-label="{{ 'sections.header.search' | t }}">{% render 'icon', name: 'search' %}</a>
+      <a href="{{ cart_href }}" class="header__link header__util" data-cart-toggle>
+        {{ 'sections.header.bag' | t }} (<span data-cart-count>{{ cart.item_count }}</span>)
+      </a>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "checkbox", "id": "overlay_on_home", "label": "Overlay header on homepage hero", "default": true, "info": "Header sits transparently over the first section, then turns solid on scroll." }
+  ]
+}
+{% endschema %}

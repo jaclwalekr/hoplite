@@ -1,0 +1,52 @@
+<section class="newsletter section-pad newsletter--{{ section.settings.tone }}">
+  <div class="page-width newsletter__inner">
+    {% render 'stamp', class: 'newsletter__stamp', text: section.settings.stamp_text, center: section.settings.stamp_center %}
+    <div class="newsletter__body">
+      {%- if section.settings.eyebrow != blank -%}<p class="memo">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      <h2 class="display display--lg">{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}<div class="rte newsletter__text">{{ section.settings.text }}</div>{%- endif -%}
+
+      {%- form 'customer', class: 'newsletter-form', id: 'NewsletterSection' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <div class="newsletter-form__row">
+          <label class="visually-hidden" for="NewsletterEmail-{{ section.id }}">{{ 'newsletter.label' | t }}</label>
+          <input id="NewsletterEmail-{{ section.id }}" type="email" name="contact[email]" autocomplete="email" required placeholder="{{ 'newsletter.placeholder' | t }}">
+          <button type="submit" class="button">{{ section.settings.button_label }}</button>
+        </div>
+        {%- if form.posted_successfully? -%}
+          <p class="form-status memo" role="status">{{ 'newsletter.success' | t }}</p>
+        {%- elsif form.errors -%}
+          <p class="form-status form-status--error memo" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+        {%- endif -%}
+        {%- if section.settings.fine_print != blank -%}
+          <p class="newsletter__fine memo muted">{{ section.settings.fine_print }}</p>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "class": "section-newsletter",
+  "settings": [
+    {
+      "type": "select", "id": "tone", "label": "Color", "default": "surface",
+      "options": [
+        { "value": "default", "label": "Background" },
+        { "value": "surface", "label": "Surface" },
+        { "value": "inverse", "label": "Inverse" }
+      ]
+    },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Form UC-1 — Application" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Apply for <em>unemployment.</em>" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>First access to new drops, quiet restocks and the occasional memo. No interview. No follow-up call.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Submit application" },
+    { "type": "text", "id": "fine_print", "label": "Fine print", "default": "By applying you agree to receive marketing emails. Unsubscribe whenever you find a job." },
+    { "type": "text", "id": "stamp_text", "label": "Stamp text", "default": "Application Approved · Application Approved · " },
+    { "type": "text", "id": "stamp_center", "label": "Stamp center", "default": "✓" }
+  ],
+  "presets": [{ "name": "Newsletter" }]
+}
+{% endschema %}

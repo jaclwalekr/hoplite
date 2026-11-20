@@ -1,0 +1,55 @@
+<div class="announcement{% if section.settings.style == 'ticker' %} announcement--ticker{% endif %}" role="region" aria-label="{{ 'sections.announcement.label' | t }}">
+  {%- if section.settings.style == 'ticker' -%}
+    <div class="ticker" style="--ticker-speed: {{ section.settings.speed }}s;">
+      {%- for i in (1..2) -%}
+        <div class="ticker__track"{% if forloop.last %} aria-hidden="true"{% endif %}>
+          {%- for block in section.blocks -%}
+            {%- for j in (1..2) -%}
+              <span class="ticker__item" {% if forloop.first %}{{ block.shopify_attributes }}{% endif %}>
+                {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}">{{ block.settings.text }}</a>{%- else -%}{{ block.settings.text }}{%- endif -%}
+              </span>
+              <span class="ticker__sep">✦</span>
+            {%- endfor -%}
+          {%- endfor -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  {%- else -%}
+    <div class="announcement__static">
+      {%- for block in section.blocks limit: 1 -%}
+        <p {{ block.shopify_attributes }}>
+          {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}">{{ block.settings.text }}</a>{%- else -%}{{ block.settings.text }}{%- endif -%}
+        </p>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "class": "section-announcement",
+  "settings": [
+    {
+      "type": "select", "id": "style", "label": "Style", "default": "ticker",
+      "options": [
+        { "value": "ticker", "label": "Scrolling ticker" },
+        { "value": "static", "label": "Static (first message)" }
+      ]
+    },
+    { "type": "range", "id": "speed", "label": "Ticker duration", "min": 20, "max": 120, "step": 5, "unit": "s", "default": 50 }
+  ],
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Message",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Complimentary shipping on all orders" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [{ "name": "Announcement bar", "blocks": [{ "type": "message" }] }]
+}
+{% endschema %}

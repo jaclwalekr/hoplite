@@ -1,0 +1,17 @@
+<article class="article page-width page-width--narrow">
+  <header class="page-head">
+    <p class="memo"><a href="{{ blog.url }}">{{ blog.title }}</a> / {{ article.published_at | date: format: 'date' }}</p>
+    <h1 class="display display--lg">{{ article.title }}</h1>
+  </header>
+  {%- if article.image -%}
+    <div class="article__media">
+      {{ article.image | image_url: width: 2000 | image_tag: loading: 'eager', sizes: '100vw', widths: '800, 1200, 1600, 2000' }}
+    </div>
+  {%- endif -%}
+  <div class="rte article__content">{{ article.content }}</div>
+  <p class="memo muted article__sign">— {{ article.author }}</p>
+</article>
+
+{% schema %}
+{ "name": "Article", "class": "section-main-article" }
+{% endschema %}

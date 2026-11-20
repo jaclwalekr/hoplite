@@ -1,0 +1,30 @@
+<section class="featured section-pad recommendations" data-recommendations data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.limit }}">
+  {%- if recommendations.performed and recommendations.products_count > 0 -%}
+    <div class="page-width">
+      <div class="section-head">
+        <div>
+          <p class="memo">{{ section.settings.eyebrow }}</p>
+          <h2 class="display display--md">{{ section.settings.heading }}</h2>
+        </div>
+      </div>
+      <div class="product-grid product-grid--4">
+        {%- for rec in recommendations.products -%}
+          {% render 'product-card', card_product: rec, index: 10 %}
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Product recommendations",
+  "class": "section-recommendations",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Also unemployed" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "You may also like" },
+    { "type": "range", "id": "limit", "label": "Products", "min": 2, "max": 8, "step": 1, "default": 4 }
+  ],
+  "presets": [{ "name": "Product recommendations" }]
+}
+{% endschema %}

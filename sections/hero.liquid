@@ -1,0 +1,75 @@
+{%- liquid
+  assign height_class = 'hero--' | append: section.settings.height
+-%}
+<section class="hero {{ height_class }} hero--align-{{ section.settings.align }}" style="--overlay: {{ section.settings.overlay | divided_by: 100.0 }};">
+  <div class="hero__media">
+    {%- if section.settings.video != blank -%}
+      {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true, class: 'hero__video', image_size: '2400x' }}
+    {%- elsif section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 3000 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '750, 1100, 1500, 2000, 2400, 3000', class: 'hero__img' }}
+      {%- if section.settings.image_mobile != blank -%}
+        {{ section.settings.image_mobile | image_url: width: 1200 | image_tag: loading: 'eager', sizes: '100vw', widths: '600, 900, 1200', class: 'hero__img hero__img--mobile' }}
+      {%- endif -%}
+    {%- else -%}
+      {{ 'lifestyle-1' | placeholder_svg_tag: 'hero__img placeholder-svg' }}
+    {%- endif -%}
+  </div>
+
+  <div class="hero__content page-width">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="memo hero__eyebrow">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      <h2 class="display display--xl hero__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    {%- if section.settings.button_label != blank -%}
+      <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="link-button hero__cta">
+        {{ section.settings.button_label }} {% render 'icon', name: 'arrow' %}
+      </a>
+    {%- endif -%}
+  </div>
+
+  {%- if section.settings.show_stamp -%}
+    {% render 'stamp', class: 'hero__stamp' %}
+  {%- endif -%}
+
+  {%- if section.settings.caption != blank -%}
+    <p class="memo hero__caption">{{ section.settings.caption }}</p>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "class": "section-hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Mobile image" },
+    { "type": "video", "id": "video", "label": "Video", "info": "Plays muted on loop. Overrides the image." },
+    {
+      "type": "select", "id": "height", "label": "Height", "default": "full",
+      "options": [
+        { "value": "full", "label": "Full screen" },
+        { "value": "large", "label": "Large" },
+        { "value": "medium", "label": "Medium" }
+      ]
+    },
+    {
+      "type": "select", "id": "align", "label": "Content position", "default": "bottom-left",
+      "options": [
+        { "value": "bottom-left", "label": "Bottom left" },
+        { "value": "center", "label": "Center" },
+        { "value": "bottom-center", "label": "Bottom center" }
+      ]
+    },
+    { "type": "range", "id": "overlay", "label": "Image darkening", "min": 0, "max": 60, "step": 5, "unit": "%", "default": 20 },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Collection 001 — Autumn / Winter" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "The uniform for <em>doing nothing.</em>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Discover the collection" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "checkbox", "id": "show_stamp", "label": "Show rotating stamp", "default": true },
+    { "type": "text", "id": "caption", "label": "Corner caption", "default": "Fig. 1 — A man between opportunities" }
+  ],
+  "presets": [{ "name": "Hero" }]
+}
+{% endschema %}

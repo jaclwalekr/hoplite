@@ -1,0 +1,10 @@
+<section class="not-found page-width">
+  {% render 'stamp', text: 'Position Not Found · Position Not Found · ', center: '404' %}
+  <h1 class="display display--xl">{{ 'templates.404.title' | t }}</h1>
+  <p class="memo muted">{{ 'templates.404.subtext' | t }}</p>
+  <a href="{{ routes.all_products_collection_url }}" class="link-button">{{ 'cart.continue' | t }} {% render 'icon', name: 'arrow' %}</a>
+</section>
+
+{% schema %}
+{ "name": "404", "class": "section-main-404" }
+{% endschema %}

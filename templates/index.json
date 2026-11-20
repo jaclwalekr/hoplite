@@ -1,0 +1,85 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "height": "full",
+        "align": "bottom-left",
+        "overlay": 20,
+        "eyebrow": "Collection 001 — Autumn / Winter",
+        "heading": "The uniform for <em>doing nothing.</em>",
+        "button_label": "Discover the collection",
+        "button_link": "",
+        "show_stamp": true,
+        "caption": "Fig. 1 — A man between opportunities"
+      }
+    },
+    "statement": {
+      "type": "statement",
+      "settings": {
+        "tone": "default",
+        "eyebrow": "Memo No. 001 — Re: Your career",
+        "text": "Made to be worn. <em>No job required.</em> Cut from heavyweight cotton for long afternoons of deliberate inactivity.",
+        "link_label": "",
+        "link": ""
+      }
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "",
+        "eyebrow": "The catalogue",
+        "heading": "Clothing",
+        "link_label": "View all",
+        "limit": 4,
+        "columns": "4"
+      }
+    },
+    "marquee": {
+      "type": "marquee",
+      "settings": { "text": "Out of office <em>indefinitely</em>", "separator": "✦", "speed": 40, "tone": "inverse" }
+    },
+    "memo": {
+      "type": "editorial-memo",
+      "blocks": {
+        "row-1": { "type": "row", "settings": { "label": "To", "value": "All staff (none)" } },
+        "row-2": { "type": "row", "settings": { "label": "From", "value": "The Management" } },
+        "row-3": { "type": "row", "settings": { "label": "Re", "value": "Dress code, effective never" } }
+      },
+      "block_order": ["row-1", "row-2", "row-3"],
+      "settings": {
+        "layout": "image-left",
+        "show_stamp": true,
+        "stamp_center": "✦",
+        "heading": "Apply for unemployment. <em>Wear it well.</em>",
+        "text": "<p>Every piece is made in small runs from long-staple cotton, garment-dyed for a softness that only improves with prolonged lounging. We take leisure seriously, so you don't have to.</p>",
+        "button_label": "Read the handbook",
+        "button_link": "",
+        "signature": "— The Management"
+      }
+    },
+    "lookbook": {
+      "type": "lookbook",
+      "blocks": {
+        "tile-1": { "type": "tile", "settings": { "label": "Full-time", "title": "Graphic Tees", "link": "" } },
+        "tile-2": { "type": "tile", "settings": { "label": "Part-time", "title": "Knitwear & Fleece", "link": "" } }
+      },
+      "block_order": ["tile-1", "tile-2"],
+      "settings": { "eyebrow": "Departments", "heading": "Human Resources" }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "tone": "surface",
+        "eyebrow": "Form UC-1 — Application",
+        "heading": "Apply for <em>unemployment.</em>",
+        "text": "<p>First access to new drops, quiet restocks and the occasional memo. No interview. No follow-up call.</p>",
+        "button_label": "Submit application",
+        "fine_print": "By applying you agree to receive marketing emails. Unsubscribe whenever you find a job.",
+        "stamp_text": "Application Approved · Application Approved · ",
+        "stamp_center": "✓"
+      }
+    }
+  },
+  "order": ["hero", "statement", "featured", "marquee", "memo", "lookbook", "newsletter"]
+}

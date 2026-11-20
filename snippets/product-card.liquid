@@ -1,0 +1,46 @@
+{%- comment -%}
+  Accepts: card_product (product), index (number, optional), sizes (optional)
+{%- endcomment -%}
+{%- liquid
+  assign sizes = sizes | default: '(min-width: 990px) 25vw, 50vw'
+  assign first_image = card_product.featured_media
+  assign second_image = card_product.media[1]
+  assign badge = blank
+  if card_product.available == false
+    assign badge = 'products.product.sold_out' | t
+  elsif card_product.compare_at_price > card_product.price
+    assign badge = 'products.product.on_sale' | t
+  elsif card_product.tags contains 'Bestseller' or card_product.tags contains 'bestseller'
+    assign badge = 'products.product.bestseller' | t
+  elsif card_product.tags contains 'New' or card_product.tags contains 'new'
+    assign badge = 'products.product.new' | t
+  endif
+  assign loading = 'lazy'
+  if index and index < 4
+    assign loading = 'eager'
+  endif
+-%}
+<article class="card{% if settings.card_hover_image and second_image %} card--has-hover{% endif %}">
+  <a href="{{ card_product.url }}" class="card__link" aria-label="{{ card_product.title | escape }}">
+    <div class="card__media">
+      {%- if first_image -%}
+        {{ first_image | image_url: width: 1200 | image_tag: loading: loading, sizes: sizes, widths: '360, 540, 720, 900, 1200', class: 'card__img card__img--primary', alt: first_image.alt | default: card_product.title }}
+        {%- if settings.card_hover_image and second_image -%}
+          {{ second_image | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: sizes, widths: '360, 540, 720, 900, 1200', class: 'card__img card__img--secondary', alt: '' }}
+        {%- endif -%}
+      {%- else -%}
+        {{ 'product-apparel-1' | placeholder_svg_tag: 'card__img placeholder-svg' }}
+      {%- endif -%}
+      {%- if badge != blank -%}
+        <span class="card__badge">{{ badge }}</span>
+      {%- endif -%}
+    </div>
+    <div class="card__info">
+      {%- if settings.card_show_vendor -%}
+        <p class="card__vendor memo">{{ card_product.vendor }}</p>
+      {%- endif -%}
+      <h3 class="card__title">{{ card_product.title }}</h3>
+      {% render 'price', product: card_product, use_from: true %}
+    </div>
+  </a>
+</article>

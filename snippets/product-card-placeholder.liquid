@@ -1,0 +1,17 @@
+{%- comment -%}
+  Placeholder product card for the editor when no collection is chosen.
+  Accepts: index (number), title (string)
+{%- endcomment -%}
+{%- assign ph = index | modulo: 2 | plus: 1 | prepend: 'product-apparel-' -%}
+<article class="card">
+  <div class="card__link">
+    <div class="card__media">
+      {{ ph | placeholder_svg_tag: 'card__img placeholder-svg' }}
+      {%- if index == 0 -%}<span class="card__badge">{{ 'products.product.bestseller' | t }}</span>{%- endif -%}
+    </div>
+    <div class="card__info">
+      <h3 class="card__title">{{ title | default: 'Example Graphic Tee' }}</h3>
+      <div class="price"><span class="price__regular">{{ 4900 | money_with_currency }}</span></div>
+    </div>
+  </div>
+</article>

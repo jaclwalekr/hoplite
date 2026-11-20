@@ -1,0 +1,14 @@
+{%- comment -%}
+  Accepts: paginate (object)
+{%- endcomment -%}
+{%- if paginate.pages > 1 -%}
+  <nav class="pagination memo" aria-label="{{ 'general.pagination.label' | t }}">
+    {%- if paginate.previous -%}
+      <a href="{{ paginate.previous.url }}" class="pagination__prev">{{ 'general.pagination.previous' | t }}</a>
+    {%- endif -%}
+    <span class="pagination__count">{{ 'general.pagination.page_of' | t: current: paginate.current_page, total: paginate.pages }}</span>
+    {%- if paginate.next -%}
+      <a href="{{ paginate.next.url }}" class="pagination__next">{{ 'general.pagination.next' | t }}</a>
+    {%- endif -%}
+  </nav>
+{%- endif -%}
