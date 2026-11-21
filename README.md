@@ -30,3 +30,7 @@ shopify theme push --unpublished   # or zip the repo and upload in Online Store 
 - **Homepage**: pick a collection for *Personnel files*, link the lobby board rows and office doors to collections, and upload the arched portrait, memo photo and door photos.
 - **Tags**: `Bestseller` and `New` drive the rosette and stamps.
 - **Theme settings → The building**: turn the elevator, door transition, chime, time card and screensaver on or off, and set the screensaver delay.
+
+## Local preview
+
+`cd dev/preview && npm install && npm start` serves the theme at http://localhost:3000 with sample products and a working in-memory bag. It is excluded from theme uploads by `.shopifyignore`.

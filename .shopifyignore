@@ -1,0 +1,4 @@
+# Local preview tooling — not part of the theme.
+dev/**
+README.md
+.hoplite/**

@@ -1,0 +1,12 @@
+{
+  "name": "idle-hours-theme-preview",
+  "private": true,
+  "type": "module",
+  "description": "Local storefront mock that renders the theme with sample data.",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "liquidjs": "^10.30.1"
+  }
+}
