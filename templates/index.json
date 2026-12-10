@@ -24,26 +24,61 @@
         "link_label": "",
         "link": "",
         "tone": "paper",
-        "spacing": "vast"
+        "spacing": "vast",
+        "mark": "candle"
       }
     },
     "featured": {
       "type": "featured-asymmetric",
-      "settings": { "collection": "", "heading": "Three, for now", "link_label": "All of it" }
+      "settings": {
+        "collection": "",
+        "heading": "Three, for now",
+        "link_label": "All of it"
+      }
     },
     "spread": {
       "type": "editorial-fullbleed",
-      "settings": { "source": "image", "caption": "The plaster room, late afternoon.", "ratio": "wide", "inset": false, "light_leak": false }
+      "settings": {
+        "source": "image",
+        "caption": "The plaster room, late afternoon.",
+        "ratio": "wide",
+        "inset": false,
+        "light_leak": false
+      }
     },
     "set": {
       "type": "set-grid",
       "blocks": {
-        "s1": { "type": "set", "settings": { "line": "A plaster step, built for sitting.", "link": "" } },
-        "s2": { "type": "set", "settings": { "line": "Arches, painted the colour of the cloth.", "link": "" } },
-        "s3": { "type": "set", "settings": { "line": "A room with nothing in it but light.", "link": "" } }
+        "s1": {
+          "type": "set",
+          "settings": {
+            "line": "A plaster step, built for sitting.",
+            "link": ""
+          }
+        },
+        "s2": {
+          "type": "set",
+          "settings": {
+            "line": "Arches, painted the colour of the cloth.",
+            "link": ""
+          }
+        },
+        "s3": {
+          "type": "set",
+          "settings": {
+            "line": "A room with nothing in it but light.",
+            "link": ""
+          }
+        }
       },
-      "block_order": ["s1", "s2", "s3"],
-      "settings": { "heading": "The set" }
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {
+        "heading": "The set"
+      }
     },
     "closing": {
       "type": "statement-band",
@@ -53,9 +88,17 @@
         "link_label": "",
         "link": "",
         "tone": "rose",
-        "spacing": "generous"
+        "spacing": "generous",
+        "mark": "pear"
       }
     }
   },
-  "order": ["hero", "statement", "featured", "spread", "set", "closing"]
+  "order": [
+    "hero",
+    "statement",
+    "featured",
+    "spread",
+    "set",
+    "closing"
+  ]
 }

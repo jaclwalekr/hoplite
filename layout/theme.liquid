@@ -36,6 +36,19 @@
       window.theme = {
         cartType: {{ settings.cart_type | json }},
         reveal: {{ settings.reveal | json }},
+        seasoning: {
+          doodles: {{ settings.doodles | json }},
+          turnLines: {{ settings.turn_lines | json }},
+          tabWhisper: {{ settings.tab_whisper | json }},
+          hourNote: {{ settings.hour_note | json }},
+          hourNotes: [
+            {{ 'seasoning.hour_notes.night' | t | json }},
+            {{ 'seasoning.hour_notes.morning' | t | json }},
+            {{ 'seasoning.hour_notes.midday' | t | json }},
+            {{ 'seasoning.hour_notes.afternoon' | t | json }},
+            {{ 'seasoning.hour_notes.evening' | t | json }}
+          ]
+        },
         designMode: {% if request.design_mode %}true{% else %}false{% endif %},
         routes: {
           cart: {{ routes.cart_url | json }},
@@ -46,7 +59,9 @@
           addToCart: {{ 'products.product.add_to_cart' | t | json }},
           soldOut: {{ 'products.product.sold_out' | t | json }},
           unavailable: {{ 'products.product.unavailable' | t | json }},
-          adding: {{ 'products.product.adding' | t | json }}
+          adding: {{ 'products.product.adding' | t | json }},
+          turnHint: {{ 'seasoning.turn_hint' | t | json }},
+          welcomeBack: {{ 'seasoning.welcome_back' | t | json }}
         }
       };
     </script>

@@ -3,7 +3,10 @@
     <div class="footer__top">
       <a href="{{ routes.root_url }}" class="footer__brand">{% render 'wordmark', size: 'lg' %}</a>
       {%- if section.settings.line != blank -%}
-        <p class="footer__line italic">{{ section.settings.line }}</p>
+        <p class="footer__line italic"><span data-turn>{{ section.settings.line }}</span></p>
+      {%- endif -%}
+      {%- if settings.hour_note -%}
+        <p class="footer__hour" data-hour-note hidden>{% render 'doodle', name: 'candle', class: 'footer__mark' %}<span class="caps" data-hour-time></span> <span class="italic" data-hour-text></span></p>
       {%- endif -%}
     </div>
 

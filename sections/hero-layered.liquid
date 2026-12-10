@@ -34,7 +34,7 @@
 
   <div class="hero__bottom">
     {%- if s.line != blank -%}
-      <p class="scrim italic hero__line">{{ s.line }}</p>
+      <p class="scrim italic hero__line"><span data-turn>{{ s.line }}</span></p>
     {%- else -%}
       <span></span>
     {%- endif -%}

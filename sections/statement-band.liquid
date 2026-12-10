@@ -1,5 +1,6 @@
 <section class="statement statement--{{ section.settings.tone }} statement--{{ section.settings.spacing }}" data-reveal>
   <div class="page-width statement__inner">
+    {% render 'doodle', name: section.settings.mark, class: 'statement__mark' %}
     {%- if section.settings.line_1 != blank -%}
       <p class="display statement__line">{{ section.settings.line_1 }}</p>
     {%- endif -%}
@@ -19,6 +20,16 @@
   "settings": [
     { "type": "text", "id": "line_1", "label": "Display line", "default": "Nothing urgent." },
     { "type": "text", "id": "line_2", "label": "Italic line", "default": "Heavy cotton, cut square, printed once at the chest." },
+    {
+      "type": "select", "id": "mark", "label": "Ink mark above the lines", "default": "none",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "candle", "label": "Candle" },
+        { "value": "pear", "label": "Pear" },
+        { "value": "keyhole", "label": "Keyhole" },
+        { "value": "doorway", "label": "Doorway" }
+      ]
+    },
     { "type": "text", "id": "link_label", "label": "Link label" },
     { "type": "url", "id": "link", "label": "Link" },
     {

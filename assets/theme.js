@@ -210,4 +210,94 @@
       btn.textContent = label;
     }
   });
+
+  /* ---------- Seasoning ---------- */
+  const seasoning = theme.seasoning || {};
+
+  // Ink marks draw themselves once, the first time they are seen.
+  if (seasoning.doodles && !reduceMotion && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('doodles-on');
+    const ink = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('is-drawn');
+        ink.unobserve(en.target);
+      });
+    }, { threshold: 0.6 });
+    $$('[data-doodle]').forEach((el) => ink.observe(el));
+  } else {
+    $$('[data-doodle]').forEach((el) => el.classList.add('is-drawn'));
+  }
+
+  // Italic lines that turn to another line when clicked. Never on their own.
+  const lines = (seasoning.turnLines || '').split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  if (lines.length > 1) {
+    $$('[data-turn]').forEach((span) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'turn';
+      btn.textContent = span.textContent;
+      btn.setAttribute('aria-live', 'polite');
+      btn.title = theme.strings.turnHint || '';
+      span.replaceWith(btn);
+      let i = lines.indexOf(btn.textContent.trim());
+      btn.addEventListener('click', () => {
+        if (btn.classList.contains('is-turning')) return;
+        i = (i + 1) % lines.length;
+        const swap = () => { btn.textContent = lines[i]; btn.classList.remove('is-turning'); };
+        if (reduceMotion) { swap(); return; }
+        btn.classList.add('is-turning');
+        setTimeout(swap, 600);
+      });
+    });
+  }
+
+  // The tab title says something kind while the visitor is elsewhere.
+  if (seasoning.tabWhisper) {
+    const title = document.title;
+    let back;
+    document.addEventListener('visibilitychange', () => {
+      clearTimeout(back);
+      if (document.hidden) { document.title = seasoning.tabWhisper; return; }
+      document.title = theme.strings.welcomeBack || title;
+      back = setTimeout(() => { document.title = title; }, 2600);
+    });
+  }
+
+  // Buttons that let you off the hook if you hover long enough. Delegated, since the cart drawer re-renders.
+  let patientBtn = null;
+  let patientWait;
+  let patientLabel = '';
+  const unwait = () => {
+    clearTimeout(patientWait);
+    if (patientBtn?.classList.contains('is-patient')) {
+      patientBtn.classList.remove('is-patient');
+      patientBtn.textContent = patientLabel;
+    }
+    patientBtn = null;
+  };
+  document.addEventListener('pointerover', (e) => {
+    const btn = e.target.closest?.('[data-patient]');
+    if (btn === patientBtn) return;
+    unwait();
+    if (!btn || e.pointerType !== 'mouse' || btn.disabled) return;
+    patientBtn = btn;
+    patientWait = setTimeout(() => {
+      patientLabel = btn.textContent;
+      btn.classList.add('is-patient');
+      btn.textContent = btn.dataset.patient;
+    }, 2600);
+  });
+  document.addEventListener('pointerdown', unwait, true);
+
+  // A note about the visitor's own hour, in the footer.
+  const hourNote = $('[data-hour-note]');
+  if (hourNote && seasoning.hourNote) {
+    const now = new Date();
+    const h = now.getHours();
+    const band = h < 6 || h >= 22 ? 0 : h < 11 ? 1 : h < 14 ? 2 : h < 18 ? 3 : 4;
+    $('[data-hour-time]', hourNote).textContent = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    $('[data-hour-text]', hourNote).textContent = (seasoning.hourNotes || [])[band] || '';
+    hourNote.hidden = false;
+  }
 })();

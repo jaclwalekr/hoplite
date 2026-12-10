@@ -26,6 +26,17 @@
     },
     "footer": { "payments": "Payment methods" }
   },
+  "seasoning": {
+    "turn_hint": "Another line",
+    "welcome_back": "Welcome back.",
+    "hour_notes": {
+      "night": "Far too late for anything urgent.",
+      "morning": "Early yet. The kettle comes first.",
+      "midday": "Lunch first, then we'll see.",
+      "afternoon": "A good hour for very little.",
+      "evening": "The light's going. Let it."
+    }
+  },
   "newsletter": {
     "label": "Email",
     "placeholder": "Your email",

@@ -55,6 +55,7 @@
       </div>
     {%- else -%}
       <div class="empty">
+        {% render 'doodle', name: 'doorway', class: 'empty__mark' %}
         <p class="display">{{ 'collections.general.empty' | t }}</p>
         <p class="display display--italic">{{ 'collections.general.empty_line' | t }}</p>
         {%- if active_count > 0 -%}<a class="text-link" href="{{ collection.url }}">{{ 'collections.filters.clear' | t }}</a>{%- endif -%}

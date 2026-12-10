@@ -26,6 +26,16 @@ An Online Store 2.0 theme in the manner of a quiet, film-photographed fashion ma
 
 The product page has blocks for title (with the italic metafield line), price, description, size chips, a single outline add button, motif/set/film notes, and Detail / Fit / Delivery accordions. Collections have a 2/3-column grid with an uneven rhythm, a "Filter" link that opens a drawer, and sorting reduced to *Editor's order* and *Price*. The cart drawer opens with "Nothing urgent." above the items.
 
+## Seasoning
+
+Small surprises, all in Theme settings → Seasoning and all easy to switch off:
+
+- **Ink marks** — candle, pear, keyhole and doorway line drawings in terracotta that draw themselves the first time they're seen; the candle flame flickers. On statement bands (pick one per band), the empty bag, an empty collection, the 404 page and the footer.
+- **Lines a click away** — clicking the hero's italic line or the footer line slowly turns it to the next line from the copy bank.
+- **Tab whisper** — the browser tab reads "Take your time." while the visitor is in another tab, and "Welcome back." when they return.
+- **Patient buttons** — rest the pointer on Add to bag for a few seconds and it says "Whenever you're ready."; checkout says "Only if you're sure."
+- **The hour** — the footer reads the visitor's own clock: "2:12 pm. A good hour for very little."
+
 ## Metafields
 
 Create these product metafield definitions (namespace `custom`, single-line text):

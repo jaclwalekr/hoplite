@@ -528,3 +528,40 @@ input:focus-visible + .chip { outline: 2px solid var(--ink); outline-offset: 2px
 .gift-card__brand { margin-bottom: 40px; }
 .gift-card__code { font-size: 22px; letter-spacing: .14em; padding: 18px 24px; border: 1px solid var(--sand); margin: 16px 0; }
 @media print { .gift-card .button, .gift-card .text-link { display: none; } }
+
+/* ---------- Seasoning ---------- */
+/* Ink marks: terracotta is the one small mark the palette allows. */
+.doodle { display: inline-block; width: 44px; height: 44px; color: var(--accent); }
+.doodle svg { width: 100%; height: 100%; overflow: visible; }
+.doodles-on .doodle path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.8s var(--ease); }
+.doodles-on .doodle path:nth-child(2) { transition-delay: .5s; }
+.doodles-on .doodle path:nth-child(3) { transition-delay: 1s; }
+.doodles-on .doodle path:nth-child(4) { transition-delay: 1.4s; }
+.doodles-on .doodle.is-drawn path { stroke-dashoffset: 0; }
+.doodle__flame { transform-box: fill-box; transform-origin: 50% 100%; }
+.doodle.is-drawn .doodle__flame { animation: flicker 3.2s ease-in-out 3s infinite; }
+@keyframes flicker {
+  0%, 100% { transform: scale(1, 1) rotate(0deg); }
+  30% { transform: scale(.94, 1.06) rotate(-3deg); }
+  55% { transform: scale(1.04, .95) rotate(2deg); }
+  80% { transform: scale(.97, 1.03) rotate(-1deg); }
+}
+.statement__mark { width: 64px; height: 64px; margin-bottom: clamp(20px, 2.4vw, 36px); }
+.empty__mark { width: 56px; height: 56px; margin-bottom: 16px; }
+.cart-empty .empty__mark { justify-self: center; }
+
+/* Lines a click away */
+.turn {
+  background: none; border: 0; padding: 0; font: inherit; font-style: inherit; color: inherit; text-align: inherit; cursor: pointer;
+  transition: opacity 600ms var(--ease);
+}
+.turn.is-turning { opacity: 0; }
+.turn:hover { color: var(--accent); }
+
+/* Footer hour note */
+.footer__hour { display: inline-flex; align-items: center; gap: 10px; color: var(--ink-80); font-size: 15px; }
+.footer__hour .caps { color: var(--ink); }
+.footer__mark { width: 26px; height: 26px; }
+
+/* Patient buttons */
+.button.is-patient { font-style: italic; text-transform: none; letter-spacing: .02em; font-size: 15px; }

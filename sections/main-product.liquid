@@ -91,7 +91,7 @@
               {%- form 'product', product, id: form_id, class: 'product-form', novalidate: 'novalidate', data-product-form: '' -%}
                 <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id>
                 <input type="hidden" name="quantity" value="1">
-                <button type="submit" name="add" class="button button--full caps" data-add-button {% unless current_variant.available %}disabled{% endunless %}>
+                <button type="submit" name="add" class="button button--full caps" data-add-button{% if settings.patient_add != blank %} data-patient="{{ settings.patient_add | escape }}"{% endif %} {% unless current_variant.available %}disabled{% endunless %}>
                   {%- if current_variant.available -%}{{ 'products.product.add_to_cart' | t }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
                 </button>
                 {%- if block.settings.show_dynamic_checkout -%}

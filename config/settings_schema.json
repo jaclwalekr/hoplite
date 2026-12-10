@@ -54,6 +54,18 @@
     ]
   },
   {
+    "name": "Seasoning",
+    "settings": [
+      { "type": "paragraph", "content": "Small surprises for visitors to find. None of them interrupt, and the moving ones stay still for visitors who prefer reduced motion." },
+      { "type": "checkbox", "id": "doodles", "label": "Ink marks draw themselves", "default": true, "info": "The candle, pear, keyhole and doorway marks are drawn in slowly the first time they scroll into view. The candle flame flickers." },
+      { "type": "textarea", "id": "turn_lines", "label": "Lines a click away", "default": "Nothing urgent.\nBy and by.\nIn good time.\nOn reflection.\nAt leisure.\nNo rush, truly.", "info": "Clicking the hero's italic line or the footer line turns it to the next of these, one per line. Leave empty to turn off." },
+      { "type": "text", "id": "tab_whisper", "label": "Tab title while away", "default": "Take your time.", "info": "Shown in the browser tab while the visitor looks at another tab. Leave empty to turn off." },
+      { "type": "text", "id": "patient_add", "label": "Add button after a long hover", "default": "Whenever you're ready.", "info": "Replaces the label after the pointer rests on it for a few seconds. Leave empty to turn off." },
+      { "type": "text", "id": "patient_checkout", "label": "Checkout button after a long hover", "default": "Only if you're sure." },
+      { "type": "checkbox", "id": "hour_note", "label": "Footer note about the visitor's hour", "default": true, "info": "For example: \"4:12 pm. A good hour for very little.\" Uses the visitor's own clock." }
+    ]
+  },
+  {
     "name": "Product cards",
     "settings": [
       {
