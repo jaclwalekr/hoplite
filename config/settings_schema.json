@@ -1,80 +1,74 @@
 [
   {
     "name": "theme_info",
-    "theme_name": "Idle Hours & Co.",
-    "theme_version": "2.0.0",
-    "theme_author": "Idle Hours & Co.",
+    "theme_name": "Nothing Urgent",
+    "theme_version": "1.0.0",
+    "theme_author": "Nothing Urgent",
     "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
     "theme_support_url": "https://help.shopify.com/"
   },
   {
-    "name": "Company",
+    "name": "Wordmark",
     "settings": [
-      { "type": "image_picker", "id": "logo", "label": "Logo image", "info": "Leave empty to use the shop name as an engraved letterhead." },
-      { "type": "range", "id": "logo_width", "label": "Logo width", "min": 60, "max": 300, "step": 10, "unit": "px", "default": 160 },
-      { "type": "text", "id": "monogram", "label": "Monogram", "default": "IH&Co.", "info": "Used by the screensaver, wax seal and business card." },
-      { "type": "text", "id": "established", "label": "Letterhead line", "default": "Est. 1897 · Not hiring since" },
+      { "type": "image_picker", "id": "logo", "label": "Logo image", "info": "Leave empty to set the shop name as a letterspaced serif wordmark." },
+      { "type": "range", "id": "logo_width", "label": "Logo width", "min": 60, "max": 300, "step": 10, "unit": "px", "default": 140 },
+      { "type": "text", "id": "wordmark", "label": "Wordmark text", "info": "Defaults to the shop name." },
       { "type": "image_picker", "id": "favicon", "label": "Favicon" }
     ]
   },
   {
-    "name": "Colors",
+    "name": "Colours",
     "settings": [
-      { "type": "color", "id": "color_paper", "label": "Paper", "default": "#EFE9DD" },
-      { "type": "color", "id": "color_paper_2", "label": "Card stock", "default": "#E5DCCB" },
-      { "type": "color", "id": "color_ink", "label": "Ink", "default": "#1A1915" },
-      { "type": "color", "id": "color_muted", "label": "Faded ink", "default": "#766E60" },
-      { "type": "color", "id": "color_line", "label": "Rules", "default": "#CFC4B0" },
-      { "type": "color", "id": "color_green", "label": "Boardroom green", "default": "#14251D" },
-      { "type": "color", "id": "color_brass", "label": "Brass", "default": "#B8995C" },
-      { "type": "color", "id": "color_seal", "label": "Sealing wax", "default": "#8E2A1C" }
+      { "type": "paragraph", "content": "Slate blue (#6C7A85) and teal (#2E7C79) belong inside photography only, so they are not theme colours. Never set ink type on terracotta, and never use terracotta for body copy." },
+      { "type": "color", "id": "color_paper", "label": "Paper (page ground)", "default": "#EFE8DC" },
+      { "type": "color", "id": "color_oat", "label": "Oat (blocks, fields)", "default": "#DCCCBA" },
+      { "type": "color", "id": "color_sand", "label": "Sand (rules, frames)", "default": "#C6AE93" },
+      { "type": "color", "id": "color_rose", "label": "Dusty rose (hover wash, one band)", "default": "#D9BEB8" },
+      { "type": "color", "id": "color_accent", "label": "Terracotta (accent)", "default": "#9C4A34" },
+      { "type": "color", "id": "color_ink", "label": "Ink (all type)", "default": "#1A1714" }
     ]
   },
   {
     "name": "Typography",
     "settings": [
-      { "type": "font_picker", "id": "font_heading", "label": "Engraved serif", "default": "cormorant_n5" },
-      { "type": "font_picker", "id": "font_body", "label": "Body", "default": "instrument_sans_n4" },
-      { "type": "font_picker", "id": "font_accent", "label": "Typewriter", "default": "ibm_plex_mono_n4" },
-      { "type": "range", "id": "heading_scale", "label": "Headline size", "min": 80, "max": 140, "step": 5, "unit": "%", "default": 100 }
+      { "type": "paragraph", "content": "Serif only. The display face sets headlines and the wordmark; the text face sets body copy, small caps, buttons and forms." },
+      { "type": "font_picker", "id": "font_display", "label": "Display serif", "default": "instrument_serif_n4" },
+      { "type": "font_picker", "id": "font_body", "label": "Text serif", "default": "lora_n4" },
+      { "type": "range", "id": "display_scale", "label": "Display size", "min": 85, "max": 120, "step": 5, "unit": "%", "default": 100 }
     ]
   },
   {
-    "name": "The building",
+    "name": "Film",
     "settings": [
-      { "type": "header", "content": "Elevator" },
-      { "type": "checkbox", "id": "elevator_enabled", "label": "Show elevator panel", "default": true, "info": "Floating floor buttons on desktop, bottom bar on mobile." },
-      { "type": "link_list", "id": "elevator_menu", "label": "Floors", "default": "main-menu", "info": "The homepage link becomes floor L, the rest are numbered." },
-      { "type": "checkbox", "id": "elevator_doors", "label": "Elevator door transition", "default": true },
-      { "type": "checkbox", "id": "elevator_chime", "label": "Chime on floor select", "default": true },
-      { "type": "header", "content": "Time card" },
-      { "type": "checkbox", "id": "timecard_enabled", "label": "Show time card in header", "default": true, "info": "Counts each visitor's total time on site." },
-      { "type": "text", "id": "timecard_label", "label": "Label", "default": "Hours not worked" },
-      { "type": "header", "content": "Screensaver" },
-      { "type": "checkbox", "id": "screensaver_enabled", "label": "Enable idle screensaver", "default": true },
-      { "type": "range", "id": "screensaver_delay", "label": "Idle time before it starts", "min": 15, "max": 180, "step": 15, "unit": "s", "default": 45 },
-      { "type": "text", "id": "screensaver_text", "label": "Screensaver caption", "default": "Away from desk. Move to resume doing nothing." },
-      { "type": "header", "content": "Atmosphere" },
-      { "type": "checkbox", "id": "grain", "label": "Paper grain", "default": true }
+      { "type": "checkbox", "id": "film_grade", "label": "Warm film grade on images", "default": true, "info": "Pulls every image towards one warm, low-contrast stock." },
+      { "type": "checkbox", "id": "film_grain", "label": "Grain on images", "default": true },
+      { "type": "checkbox", "id": "film_dust", "label": "Dust specks on images", "default": true },
+      { "type": "range", "id": "grain_strength", "label": "Grain strength", "min": 0, "max": 30, "step": 2, "unit": "%", "default": 14 },
+      { "type": "checkbox", "id": "paper_grain", "label": "Faint grain on the page ground", "default": true }
     ]
   },
   {
-    "name": "Personnel files",
+    "name": "Motion",
+    "settings": [
+      { "type": "checkbox", "id": "reveal", "label": "Slow fade-in as sections scroll into view", "default": true, "info": "Always off for visitors who prefer reduced motion." }
+    ]
+  },
+  {
+    "name": "Product cards",
     "settings": [
       {
-        "type": "select", "id": "card_ratio", "label": "Photo ratio", "default": "portrait",
+        "type": "select", "id": "card_ratio", "label": "Image ratio", "default": "portrait",
         "options": [
           { "value": "portrait", "label": "Portrait 4:5" },
-          { "value": "tall", "label": "Tall 2:3" },
+          { "value": "natural", "label": "Natural" },
           { "value": "square", "label": "Square" }
         ]
       },
-      { "type": "checkbox", "id": "card_hover_image", "label": "Show second photo on hover", "default": true },
-      { "type": "text", "id": "card_department", "label": "Default department", "default": "Leisure", "info": "Shown when a product has no type." }
+      { "type": "checkbox", "id": "card_second_image", "label": "Fade to second image on hover", "default": false }
     ]
   },
   {
-    "name": "Requisitions (cart)",
+    "name": "Cart",
     "settings": [
       {
         "type": "select", "id": "cart_type", "label": "Cart type", "default": "drawer",
@@ -83,8 +77,8 @@
           { "value": "page", "label": "Page" }
         ]
       },
-      { "type": "text", "id": "cart_form_name", "label": "Form name", "default": "Requisition Form 27-B" },
-      { "type": "text", "id": "cart_note_text", "label": "Fine print", "default": "Shipping and taxes calculated at checkout. No employment verification required." }
+      { "type": "text", "id": "cart_line", "label": "Line above items", "default": "Nothing urgent." },
+      { "type": "text", "id": "cart_note_text", "label": "Fine print", "default": "Shipping and taxes are settled at checkout." }
     ]
   },
   {
@@ -92,7 +86,7 @@
     "settings": [
       { "type": "text", "id": "social_instagram", "label": "Instagram URL" },
       { "type": "text", "id": "social_tiktok", "label": "TikTok URL" },
-      { "type": "text", "id": "social_x", "label": "X URL" }
+      { "type": "text", "id": "social_pinterest", "label": "Pinterest URL" }
     ]
   }
 ]

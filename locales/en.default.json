@@ -4,6 +4,7 @@
     "link_messages": { "new_window": "Opens in a new window." }
   },
   "general": {
+    "close": "Close",
     "breadcrumb": "Breadcrumb",
     "meta": {
       "tagged_with": "tagged \"{{ tags }}\"",
@@ -11,53 +12,25 @@
     },
     "pagination": {
       "label": "Pagination",
-      "previous": "← Previous page",
-      "next": "Next page →",
-      "page_of": "Page {{ current }} of {{ total }}"
-    }
-  },
-  "building": {
-    "elevator": "Elevator — select a floor",
-    "capacity": "Capacity: 1 idle person",
-    "lobby": "Lobby",
-    "local_time": "Local time",
-    "overtime": "Memo: overtime approved. Unpaid, naturally.",
-    "corner": "It hit the corner. Take the rest of the day off.",
-    "press_to_visit": "Press to visit",
-    "card_hint": "Move to tilt · Click to turn over",
-    "card_flip": "Turn the business card over",
-    "letter_sign": "Yours, with no particular urgency — The Management",
-    "board": {
-      "department": "Department",
-      "floor": "Fl.",
-      "status": "Status"
-    },
-    "application": {
-      "email": "Email address of applicant",
-      "experience": "Relevant work experience",
-      "none": "None",
-      "some": "Some",
-      "lots": "Lots",
-      "salary": "Desired salary",
-      "salary_value": "whatever's going"
+      "previous": "Previous",
+      "next": "Next",
+      "page_of": "{{ current }} of {{ total }}"
     }
   },
   "sections": {
-    "announcement": { "label": "Market ticker" },
     "header": {
       "menu": "Menu",
-      "directory": "Building directory",
-      "search": "Lost & found",
-      "account": "Personnel file",
-      "bag": "In-tray"
+      "search": "Search",
+      "account": "Account",
+      "bag": "Bag"
     },
-    "footer": { "follow": "Elsewhere" }
+    "footer": { "payments": "Payment methods" }
   },
   "newsletter": {
     "label": "Email",
-    "placeholder": "you@formerly-employed.com",
-    "submit": "Apply",
-    "success": "Application received. Welcome to the team (there is no team)."
+    "placeholder": "Your email",
+    "submit": "Write to me",
+    "success": "Thank you. We'll write when there's something to say."
   },
   "localization": {
     "country": "Country/region",
@@ -66,31 +39,16 @@
   },
   "products": {
     "product": {
-      "add_to_cart": "Add to requisition",
-      "adding": "Filing…",
-      "sold_out": "Position filled",
-      "sold_out_stamp": "Position filled",
+      "add_to_cart": "Add to bag",
+      "adding": "Adding",
+      "sold_out": "Sold out",
       "unavailable": "Unavailable",
-      "on_sale": "Pay cut",
-      "bestseller": "Employee of the month",
-      "new": "New hire",
-      "gallery": "Exhibits",
-      "exhibit": "Exhibit",
+      "gallery": "Images",
       "price_from": "From {{ price }}",
       "taxes_included": "Taxes included.",
-      "taxes_excluded": "Shipping calculated at checkout.",
-      "file_no": "File Nº",
-      "dept": "Dept.",
-      "department": "Department",
-      "compensation": "Compensation",
-      "start_date": "Start date",
-      "status": "Status",
-      "employed": "Employed",
-      "terminated": "Position filled",
-      "record_form": "Form P-1 · Personnel record",
-      "uniform": "Uniform {{ option }}",
-      "review": "Annual performance review",
-      "supervisor_notes": "Supervisor's notes",
+      "motif": "Print",
+      "set": "Set",
+      "film": "Film",
       "quantity": {
         "label": "Quantity",
         "increase": "Increase quantity",
@@ -100,76 +58,63 @@
   },
   "collections": {
     "general": {
-      "catalog": "Staff directory",
+      "catalog": "All",
       "items_count": {
-        "one": "{{ count }} item",
-        "other": "{{ count }} items"
+        "one": "{{ count }} piece",
+        "other": "{{ count }} pieces"
       },
-      "on_payroll": {
-        "one": "{{ count }} on payroll",
-        "other": "{{ count }} on payroll"
-      },
-      "empty": "This floor is empty.",
-      "empty_joke": "Everyone went home early. Again."
+      "empty": "Nothing here yet.",
+      "empty_line": "In good time."
     },
-    "view": {
-      "label": "Directory view",
-      "files": "Files",
-      "ledger": "Ledger"
+    "sorting": {
+      "title": "Order",
+      "editor": "Editor's order",
+      "price": "Price"
     },
-    "ledger": {
-      "no": "Nº",
-      "name": "Name",
-      "department": "Department",
-      "status": "Status",
-      "compensation": "Compensation"
-    },
-    "sorting": { "title": "Sort" },
-    "filters": { "clear": "Clear all" }
+    "filters": {
+      "title": "Filter",
+      "apply": "Show pieces",
+      "clear": "Clear",
+      "from": "From",
+      "to": "To"
+    }
   },
   "cart": {
-    "title": "In-tray",
-    "triplicate": "To be completed in triplicate",
-    "close": "Close in-tray",
-    "empty": "Nothing requisitioned.",
-    "empty_joke": "Typical.",
-    "continue": "Return to the staff directory",
-    "subtotal": "Total requisitioned",
-    "checkout": "Submit for approval",
-    "view": "View full requisition",
-    "remove": "Strike out",
-    "note": "Note to accounts",
-    "authorised": "Authorised signatory"
+    "title": "Bag",
+    "empty": "The bag is empty.",
+    "empty_line": "No hurry.",
+    "continue": "The collection",
+    "subtotal": "Subtotal",
+    "checkout": "Checkout",
+    "view": "View bag",
+    "remove": "Remove",
+    "note": "A note for us"
   },
   "templates": {
     "404": {
-      "memo": "Memo Nº 404 — Re: Restructuring",
-      "title": "This position has been eliminated.",
-      "subtext": "The page you were looking for was let go during the last round of restructuring. It was not personal.",
-      "stamp": "Redundant",
-      "back": "Return to the lobby"
+      "title": "On reflection,",
+      "subtext": "this page isn't here.",
+      "back": "Return home"
     },
     "search": {
-      "eyebrow": "Lost & found",
-      "title": "Misplaced something?",
-      "placeholder": "Describe the item",
+      "title": "Search",
+      "line": "Take your time.",
+      "placeholder": "A name, a print, a colour",
       "submit": "Search",
       "results_count": {
-        "one": "{{ count }} item turned in for \"{{ terms }}\"",
-        "other": "{{ count }} items turned in for \"{{ terms }}\""
+        "one": "{{ count }} result for \"{{ terms }}\"",
+        "other": "{{ count }} results for \"{{ terms }}\""
       },
-      "no_results": "Nothing turned in. Try something less ambitious."
+      "no_results": "Nothing by that name. Perhaps something simpler."
     },
     "password": {
-      "sorry": "Sorry, we're",
-      "closed": "Closed",
-      "notify": "Notify me",
-      "enter": "Staff entrance",
+      "notify": "Write to me",
+      "enter": "Enter with password",
       "password": "Password",
       "submit": "Enter"
     }
   },
-  "blogs": { "eyebrow": "The company gazette" },
+  "blogs": { "line": "Notes from the studio." },
   "customer": {
     "fields": {
       "email": "Email",
@@ -177,7 +122,7 @@
       "password_confirm": "Confirm password",
       "first_name": "First name",
       "last_name": "Last name",
-      "company": "Company (former)",
+      "company": "Company",
       "address1": "Address",
       "address2": "Apartment, suite, etc.",
       "city": "City",
@@ -187,9 +132,9 @@
       "phone": "Phone"
     },
     "login": {
-      "eyebrow": "Staff entrance",
+      "eyebrow": "Account",
       "title": "Sign in",
-      "submit": "Clock in",
+      "submit": "Sign in",
       "forgot": "Forgot your password?",
       "create": "Create account",
       "guest": "Continue as guest"
@@ -201,29 +146,27 @@
       "success": "We've sent you an email with a link to update your password."
     },
     "register": {
-      "eyebrow": "Onboarding",
+      "eyebrow": "Account",
       "title": "Create account",
-      "job": "Current position",
-      "job_value": "Unemployed (pre-filled)",
       "submit": "Create account"
     },
     "account": {
-      "eyebrow": "Personnel file",
+      "eyebrow": "Account",
       "title": "Hello, {{ name }}",
-      "logout": "Clock out",
+      "logout": "Sign out",
       "details": "Account details",
-      "view_addresses": "View addresses ({{ count }})"
+      "view_addresses": "Addresses ({{ count }})"
     },
     "orders": {
-      "title": "Requisition history",
+      "title": "Orders",
       "order": "Order",
       "date": "Date",
       "status": "Status",
       "total": "Total",
-      "none": "No requisitions on file."
+      "none": "No orders yet."
     },
     "order": {
-      "title": "Requisition {{ name }}",
+      "title": "Order {{ name }}",
       "cancelled": "Cancelled on {{ date }}",
       "product": "Product",
       "quantity": "Quantity",
@@ -253,11 +196,11 @@
   },
   "gift_cards": {
     "title": "Your {{ shop }} gift card",
-    "eyebrow": "Severance package",
+    "eyebrow": "Gift card",
     "expired": "This gift card has expired or is disabled.",
     "remaining": "{{ balance }} remaining",
     "apple_wallet": "Add to Apple Wallet",
-    "shop": "Go shopping",
+    "shop": "Visit the shop",
     "print": "Print"
   }
 }

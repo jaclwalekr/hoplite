@@ -1,12 +1,12 @@
 {%- paginate customer.addresses by 10 -%}
 <section class="account page-width page-width--narrow">
   <header class="page-head">
-    <p class="type"><a href="{{ routes.account_url }}">{{ 'customer.account.eyebrow' | t }}</a></p>
-    <h1 class="display display--lg">{{ 'customer.addresses.title' | t }}</h1>
+    <p class="caps"><a href="{{ routes.account_url }}">{{ 'customer.account.eyebrow' | t }}</a></p>
+    <h1 class="display">{{ 'customer.addresses.title' | t }}</h1>
   </header>
 
   <details class="accordion">
-    <summary class="accordion__summary"><span>{{ 'customer.addresses.add' | t }}</span><span class="accordion__icon">{% render 'icon', name: 'plus' %}</span></summary>
+    <summary class="accordion__summary"><span class="caps">{{ 'customer.addresses.add' | t }}</span>{% render 'icon', name: 'plus' %}</summary>
     <div class="accordion__content">
       {%- form 'customer_address', customer.new_address, class: 'form-stack' -%}
         {% render 'address-fields', form: form, prefix: 'new' %}
@@ -17,10 +17,10 @@
 
   {%- for address in customer.addresses -%}
     <div class="address-card">
-      {%- if address == customer.default_address -%}<p class="type">{{ 'customer.addresses.default' | t }}</p>{%- endif -%}
+      {%- if address == customer.default_address -%}<p class="caps">{{ 'customer.addresses.default' | t }}</p>{%- endif -%}
       {{ address | format_address }}
       <details class="accordion">
-        <summary class="accordion__summary"><span>{{ 'customer.addresses.edit' | t }}</span><span class="accordion__icon">{% render 'icon', name: 'plus' %}</span></summary>
+        <summary class="accordion__summary"><span class="caps">{{ 'customer.addresses.edit' | t }}</span>{% render 'icon', name: 'plus' %}</summary>
         <div class="accordion__content">
           {%- form 'customer_address', address, class: 'form-stack' -%}
             {% render 'address-fields', form: form, prefix: address.id %}
@@ -28,7 +28,7 @@
           {%- endform -%}
           <form method="post" action="{{ address.url }}" class="address-card__delete">
             <input type="hidden" name="_method" value="delete">
-            <button type="submit" class="type link-button" data-confirm="{{ 'customer.addresses.delete_confirm' | t }}">{{ 'customer.addresses.delete' | t }}</button>
+            <button type="submit" class="type text-link" data-confirm="{{ 'customer.addresses.delete_confirm' | t }}">{{ 'customer.addresses.delete' | t }}</button>
           </form>
         </div>
       </details>

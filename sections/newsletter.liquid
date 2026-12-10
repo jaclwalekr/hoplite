@@ -1,46 +1,24 @@
-<section class="application section-pad" id="application">
-  <div class="page-width application__inner">
-    {%- form 'customer', class: 'application__form', id: 'ApplicationForm' -%}
+<section class="letters section-pad" data-reveal>
+  <div class="page-width page-width--text letters__inner">
+    {%- form 'customer', class: 'letters__form', id: 'LettersForm' -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="display letters__heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.line != blank -%}
+        <p class="display display--italic letters__line">{{ section.settings.line }}</p>
+      {%- endif -%}
       {%- if form.posted_successfully? -%}
-        <article class="letter">
-          <p class="engraved letter__co">{{ shop.name }}</p>
-          <p class="type letter__date">{{ 'now' | date: '%B %-d, %Y' }}</p>
-          <p class="letter__body">{{ section.settings.success_text }}</p>
-          <p class="letter__sign">{{ 'building.letter_sign' | t }}</p>
-          {% render 'seal', class: 'letter__seal', text: 'Accepted · Accepted · Accepted · ' %}
-        </article>
+        <p class="letters__done italic" role="status">{{ 'newsletter.success' | t }}</p>
       {%- else -%}
-        <header class="application__head">
-          <p class="type">{{ section.settings.form_no }}</p>
-          <h2 class="display display--lg">{{ section.settings.heading }}</h2>
-          <div class="rte application__text">{{ section.settings.text }}</div>
-        </header>
         <input type="hidden" name="contact[tags]" value="newsletter">
-        <ol class="application__fields">
-          <li class="application__field">
-            <label class="type" for="ApplicationEmail-{{ section.id }}">1. {{ 'building.application.email' | t }}</label>
-            <input id="ApplicationEmail-{{ section.id }}" type="email" name="contact[email]" autocomplete="email" required class="field--line" placeholder="{{ 'newsletter.placeholder' | t }}">
-          </li>
-          <li class="application__field">
-            <span class="type">2. {{ 'building.application.experience' | t }}</span>
-            <div class="application__checks type" aria-hidden="true">
-              <span class="checkbox-ink is-checked">{{ 'building.application.none' | t }}</span>
-              <span class="checkbox-ink">{{ 'building.application.some' | t }}</span>
-              <span class="checkbox-ink is-struck">{{ 'building.application.lots' | t }}</span>
-            </div>
-          </li>
-          <li class="application__field">
-            <span class="type">3. {{ 'building.application.salary' | t }}</span>
-            <span class="application__scrawl" aria-hidden="true">{{ 'building.application.salary_value' | t }}</span>
-          </li>
-        </ol>
-        {%- if form.errors -%}
-          <p class="form-status form-status--error type" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
-        {%- endif -%}
-        <div class="application__submit">
-          <button type="submit" class="button">{{ section.settings.button_label }}</button>
-          <p class="type muted">{{ section.settings.fine_print }}</p>
+        <div class="inline-field">
+          <label class="visually-hidden" for="LettersEmail-{{ section.id }}">{{ 'newsletter.label' | t }}</label>
+          <input id="LettersEmail-{{ section.id }}" type="email" name="contact[email]" autocomplete="email" required class="field field--line" placeholder="{{ 'newsletter.placeholder' | t }}">
+          <button type="submit" class="text-button caps">{{ 'newsletter.submit' | t }}</button>
         </div>
+        {%- if form.errors -%}
+          <p class="form-status" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+        {%- endif -%}
       {%- endif -%}
     {%- endform -%}
   </div>
@@ -48,16 +26,12 @@
 
 {% schema %}
 {
-  "name": "Job application",
-  "class": "section-application",
+  "name": "Letters (newsletter)",
+  "class": "section-letters",
   "settings": [
-    { "type": "text", "id": "form_no", "label": "Form number", "default": "Form UC-1 — Application for unemployment" },
-    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "We are not hiring. <em>Apply anyway.</em>" },
-    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Successful applicants receive first access to new departments, quiet restocks and the occasional memo. No interview. No follow-up call.</p>" },
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "Submit application" },
-    { "type": "text", "id": "fine_print", "label": "Fine print", "default": "By applying you agree to receive emails. Resign anytime." },
-    { "type": "textarea", "id": "success_text", "label": "Acceptance letter", "default": "Dear applicant, after careful consideration we are delighted to inform you that you have been accepted to absolutely nothing. You will hear from us occasionally, and without warning." }
+    { "type": "text", "id": "heading", "label": "Display line", "default": "At leisure." },
+    { "type": "text", "id": "line", "label": "Italic line", "default": "A letter when something new is ready. Rarely." }
   ],
-  "presets": [{ "name": "Job application" }]
+  "presets": [{ "name": "Letters (newsletter)" }]
 }
 {% endschema %}

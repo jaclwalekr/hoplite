@@ -1,22 +1,14 @@
 <section class="list-collections page-width">
   <header class="page-head">
-    <p class="type">{{ shop.name }}</p>
-    <h1 class="display display--lg">{{ section.settings.title }}</h1>
+    <h1 class="display">{{ section.settings.title }}</h1>
+    {%- if section.settings.line != blank -%}<p class="display display--italic">{{ section.settings.line }}</p>{%- endif -%}
   </header>
-  <div class="lookbook__grid lookbook__grid--3">
+  <div class="grid grid--3 grid--uneven">
     {%- for collection in collections -%}
-      <a class="lookbook__tile" href="{{ collection.url }}">
-        <div class="lookbook__media">
-          {%- if collection.featured_image -%}
-            {{ collection.featured_image | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 33vw, 100vw', widths: '400, 800, 1200', class: 'lookbook__img' }}
-          {%- else -%}
-            {{ 'collection-1' | placeholder_svg_tag: 'lookbook__img placeholder-svg' }}
-          {%- endif -%}
-        </div>
-        <div class="lookbook__caption">
-          <span class="type">{{ 'collections.general.items_count' | t: count: collection.products_count }}</span>
-          <span class="display lookbook__title">{{ collection.title }}</span>
-        </div>
+      <a class="grid__item collection-tile" href="{{ collection.url }}" data-reveal>
+        {% render 'film-image', image: collection.featured_image, sizes: '(min-width: 990px) 33vw, 50vw', placeholder: 'collection-1', class: 'collection-tile__film' %}
+        <span class="collection-tile__name">{{ collection.title }}</span>
+        <span class="caps meta">{{ 'collections.general.items_count' | t: count: collection.products_count }}</span>
       </a>
     {%- endfor -%}
   </div>
@@ -26,6 +18,9 @@
 {
   "name": "Collections list",
   "class": "section-main-list-collections",
-  "settings": [{ "type": "text", "id": "title", "label": "Heading", "default": "Departments" }]
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "Collections" },
+    { "type": "text", "id": "line", "label": "Italic line", "default": "At leisure." }
+  ]
 }
 {% endschema %}

@@ -1,20 +1,18 @@
 <section class="account page-width page-width--form">
   <header class="page-head">
-    <p class="type">{{ 'customer.register.eyebrow' | t }}</p>
-    <h1 class="display display--lg">{{ 'customer.register.title' | t }}</h1>
+    <p class="caps">{{ 'customer.register.eyebrow' | t }}</p>
+    <h1 class="display">{{ 'customer.register.title' | t }}</h1>
   </header>
   {%- form 'create_customer', class: 'form-stack' -%}
-    {%- if form.errors -%}<p class="form-status form-status--error" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
-    <label class="type" for="RegisterFirstName">{{ 'customer.fields.first_name' | t }}</label>
+    {%- if form.errors -%}<p class="form-status" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+    <label class="caps" for="RegisterFirstName">{{ 'customer.fields.first_name' | t }}</label>
     <input class="field" type="text" id="RegisterFirstName" name="customer[first_name]" autocomplete="given-name">
-    <label class="type" for="RegisterLastName">{{ 'customer.fields.last_name' | t }}</label>
+    <label class="caps" for="RegisterLastName">{{ 'customer.fields.last_name' | t }}</label>
     <input class="field" type="text" id="RegisterLastName" name="customer[last_name]" autocomplete="family-name">
-    <label class="type" for="RegisterEmail">{{ 'customer.fields.email' | t }}</label>
+    <label class="caps" for="RegisterEmail">{{ 'customer.fields.email' | t }}</label>
     <input class="field" type="email" id="RegisterEmail" name="customer[email]" autocomplete="email" required>
-    <label class="type" for="RegisterPassword">{{ 'customer.fields.password' | t }}</label>
+    <label class="caps" for="RegisterPassword">{{ 'customer.fields.password' | t }}</label>
     <input class="field" type="password" id="RegisterPassword" name="customer[password]" autocomplete="new-password" required>
-    <label class="type" for="RegisterJob">{{ 'customer.register.job' | t }}</label>
-    <input class="field" type="text" id="RegisterJob" value="{{ 'customer.register.job_value' | t }}" disabled>
     <button class="button button--full">{{ 'customer.register.submit' | t }}</button>
   {%- endform -%}
 </section>

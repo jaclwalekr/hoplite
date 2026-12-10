@@ -1,0 +1,79 @@
+{%- liquid
+  assign s = section.settings
+  assign first_section = false
+  if section.index == 1
+    assign first_section = true
+  endif
+-%}
+<section class="hero" style="--hero-h: {{ s.height }}vh; --hero-h-mobile: {{ s.height_mobile }}svh; --figure-opacity: {{ s.figure_opacity | divided_by: 100.0 }}; --veil-opacity: {{ s.veil_opacity | divided_by: 100.0 }}; --figure-blend: {{ s.figure_blend }}; --figure-x: {{ s.figure_x }}%;">
+  <div class="hero__layers film{% if s.light_leak %} film--leak{% endif %}">
+    {%- if s.image_ground != blank -%}
+      {%- if first_section -%}
+        {{ s.image_ground | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', preload: true, sizes: '100vw', widths: '750, 1100, 1500, 1800, 2400', class: 'film__img hero__ground', alt: s.image_ground.alt }}
+      {%- else -%}
+        {{ s.image_ground | image_url: width: 2400 | image_tag: loading: 'lazy', sizes: '100vw', widths: '750, 1100, 1500, 1800, 2400', class: 'film__img hero__ground', alt: s.image_ground.alt }}
+      {%- endif -%}
+    {%- else -%}
+      {{ 'lifestyle-1' | placeholder_svg_tag: 'film__img hero__ground placeholder-svg' }}
+    {%- endif -%}
+
+    {%- if s.image_veil != blank -%}
+      {{ s.image_veil | image_url: width: 2000 | image_tag: loading: 'lazy', sizes: '100vw', widths: '750, 1100, 1500, 2000', class: 'film__img hero__veil', alt: '' }}
+    {%- endif -%}
+
+    {%- if s.image_figure != blank -%}
+      {{ s.image_figure | image_url: width: 2000 | image_tag: loading: 'eager', sizes: '(min-width: 750px) 60vw, 100vw', widths: '600, 900, 1200, 1600, 2000', class: 'film__img hero__figure', alt: s.image_figure.alt }}
+    {%- endif -%}
+  </div>
+
+  {%- if s.show_wordmark -%}
+    <div class="hero__top">
+      <p class="scrim hero__wordmark" aria-hidden="true">{% render 'wordmark', size: 'lg' %}</p>
+    </div>
+  {%- endif -%}
+
+  <div class="hero__bottom">
+    {%- if s.line != blank -%}
+      <p class="scrim italic hero__line">{{ s.line }}</p>
+    {%- else -%}
+      <span></span>
+    {%- endif -%}
+    {%- if s.link_label != blank -%}
+      <a class="scrim text-link hero__link" href="{{ s.link | default: routes.all_products_collection_url }}">{{ s.link_label }}</a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero (layered)",
+  "class": "section-hero",
+  "settings": [
+    { "type": "paragraph", "content": "A double exposure: the ground is the set (arches, water, sky), the figure sits translucent over it. Grain and grade come from Theme settings → Film." },
+    { "type": "image_picker", "id": "image_ground", "label": "Ground image", "info": "Arches, water or sky. Loaded first and preloaded." },
+    { "type": "image_picker", "id": "image_figure", "label": "Figure image", "info": "The figure on a plaster step, on a pale ground." },
+    { "type": "image_picker", "id": "image_veil", "label": "Third exposure (optional)", "info": "A faint extra layer such as sky or linen." },
+    { "type": "range", "id": "figure_opacity", "label": "Figure opacity", "min": 20, "max": 100, "step": 5, "unit": "%", "default": 60 },
+    {
+      "type": "select", "id": "figure_blend", "label": "Figure blend", "default": "multiply",
+      "options": [
+        { "value": "multiply", "label": "Multiply (figure darkens the ground)" },
+        { "value": "screen", "label": "Screen (figure lightens the ground)" },
+        { "value": "luminosity", "label": "Luminosity" },
+        { "value": "normal", "label": "Normal" }
+      ]
+    },
+    { "type": "range", "id": "figure_x", "label": "Figure position", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 60 },
+    { "type": "range", "id": "veil_opacity", "label": "Third exposure opacity", "min": 5, "max": 60, "step": 5, "unit": "%", "default": 25 },
+    { "type": "checkbox", "id": "light_leak", "label": "Light leak", "default": true },
+    { "type": "range", "id": "height", "label": "Height on desktop", "min": 50, "max": 82, "step": 2, "unit": "vh", "default": 82 },
+    { "type": "range", "id": "height_mobile", "label": "Height on mobile", "min": 50, "max": 82, "step": 2, "unit": "vh", "default": 72 },
+    { "type": "header", "content": "Copy" },
+    { "type": "checkbox", "id": "show_wordmark", "label": "Show letterspaced wordmark at top", "default": true },
+    { "type": "text", "id": "line", "label": "Italic line (bottom left)", "default": "By and by." },
+    { "type": "text", "id": "link_label", "label": "Link label (bottom right)", "default": "The collection" },
+    { "type": "url", "id": "link", "label": "Link" }
+  ],
+  "presets": [{ "name": "Hero (layered)" }]
+}
+{% endschema %}

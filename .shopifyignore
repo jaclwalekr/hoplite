@@ -1,4 +1,5 @@
-# Local preview tooling — not part of the theme.
+# Local preview tooling and email templates — not part of the theme.
 dev/**
+notifications/**
 README.md
 .hoplite/**

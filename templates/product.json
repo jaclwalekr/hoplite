@@ -3,22 +3,26 @@
     "main": {
       "type": "main-product",
       "blocks": {
-        "title": { "type": "title" },
-        "record": { "type": "record", "settings": { "start_date": "Immediately" } },
-        "variant_picker": { "type": "variant_picker", "settings": { "size_note": "Cut boxy. Take your usual size, or one up for maximum leisure." } },
-        "buy_buttons": { "type": "buy_buttons", "settings": { "show_dynamic_checkout": false } },
-        "review": { "type": "review", "settings": { "stars": 5, "text": "Consistently exceeds expectations at doing absolutely nothing.", "by": "Line manager (on leave)" } },
+        "title": { "type": "title", "settings": { "fallback_line": "" } },
+        "price": { "type": "price" },
         "description": { "type": "description" },
-        "details": { "type": "collapsible", "settings": { "heading": "Composition & care", "content": "<p>100% long-staple cotton, 280 gsm. Garment-dyed. Wash cold, dry flat, iron never.</p>", "open": false } },
-        "shipping": { "type": "collapsible", "settings": { "heading": "Shipping & returns", "content": "<p>Complimentary shipping on all orders. Returns accepted within 30 days, which is longer than most of our customers' notice periods.</p>", "open": false } },
-        "memo": { "type": "memo", "settings": { "label": "Note", "text": "Not suitable for job interviews." } }
+        "variant_picker": { "type": "variant_picker" },
+        "buy_buttons": { "type": "buy_buttons", "settings": { "show_dynamic_checkout": false } },
+        "notes": { "type": "set_notes" },
+        "detail": { "type": "accordion", "settings": { "heading": "Detail", "content": "<p>Heavyweight cotton jersey, 300 gsm. Garment-dyed after printing so the ink softens with the cloth. Ribbed collar, double-needle hems.</p><p>Wash cold, inside out. Dry flat in the shade.</p>", "open": false } },
+        "fit": { "type": "accordion", "settings": { "heading": "Fit", "content": "<p>Boxy and square: wide through the body, dropped shoulder, short in the sleeve. Take your usual size; size down for a closer fit.</p>", "open": false } },
+        "delivery": { "type": "accordion", "settings": { "heading": "Delivery", "content": "<p>Parcels leave the studio on Thursdays. Returns within thirty days, unhurried.</p>", "open": false } }
       },
-      "block_order": ["title", "record", "variant_picker", "buy_buttons", "review", "description", "details", "shipping", "memo"]
+      "block_order": ["title", "price", "description", "variant_picker", "buy_buttons", "notes", "detail", "fit", "delivery"]
     },
-    "recommendations": {
-      "type": "product-recommendations",
-      "settings": { "eyebrow": "Colleagues", "heading": "Also on payroll", "limit": 4 }
+    "worn": {
+      "type": "worn-with",
+      "settings": { "heading": "Worn with" }
+    },
+    "spread": {
+      "type": "editorial-fullbleed",
+      "settings": { "source": "product", "caption": "From the same set.", "ratio": "wide", "inset": false, "light_leak": true }
     }
   },
-  "order": ["main", "recommendations"]
+  "order": ["main", "worn", "spread"]
 }

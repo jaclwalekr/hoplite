@@ -1,0 +1,48 @@
+<section class="set section-pad" data-reveal>
+  <div class="page-width">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="caps set__title">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    <div class="set__grid set__grid--{{ section.blocks.size }}">
+      {%- for block in section.blocks -%}
+        <figure class="set__item" {{ block.shopify_attributes }}>
+          {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}" class="set__link">{%- endif -%}
+          {%- assign ph = forloop.index | modulo: 2 | plus: 1 | prepend: 'lifestyle-' -%}
+          {% render 'film-image', image: block.settings.image, sizes: '(min-width: 990px) 33vw, 100vw', placeholder: ph, class: 'set__film' %}
+          {%- if block.settings.link != blank -%}</a>{%- endif -%}
+          {%- if block.settings.line != blank -%}
+            <figcaption class="set__line">{{ block.settings.line }}</figcaption>
+          {%- endif -%}
+        </figure>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "The set",
+  "class": "section-set",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading (small caps)", "default": "The set" }
+  ],
+  "blocks": [
+    {
+      "type": "set",
+      "name": "Studio image",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "line", "label": "One line", "default": "A plaster step, built for sitting." },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [
+    {
+      "name": "The set",
+      "blocks": [{ "type": "set" }, { "type": "set" }, { "type": "set" }]
+    }
+  ]
+}
+{% endschema %}

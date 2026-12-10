@@ -1,40 +1,36 @@
 {%- liquid
-  assign heading_font = settings.font_heading
-  assign heading_italic = settings.font_heading | font_modify: 'style', 'italic'
+  assign display_font = settings.font_display
+  assign display_italic = settings.font_display | font_modify: 'style', 'italic'
   assign body_font = settings.font_body
-  assign body_bold = settings.font_body | font_modify: 'weight', 'bold'
+  assign body_italic = settings.font_body | font_modify: 'style', 'italic'
   assign body_medium = settings.font_body | font_modify: 'weight', '500'
-  assign accent_font = settings.font_accent
 -%}
 <style>
-  {{ heading_font | font_face: font_display: 'swap' }}
-  {{ heading_italic | font_face: font_display: 'swap' }}
+  {{ display_font | font_face: font_display: 'swap' }}
+  {{ display_italic | font_face: font_display: 'swap' }}
   {{ body_font | font_face: font_display: 'swap' }}
-  {{ body_bold | font_face: font_display: 'swap' }}
+  {{ body_italic | font_face: font_display: 'swap' }}
   {{ body_medium | font_face: font_display: 'swap' }}
-  {{ accent_font | font_face: font_display: 'swap' }}
 
   :root {
     --paper: {{ settings.color_paper }};
-    --paper-2: {{ settings.color_paper_2 }};
+    --oat: {{ settings.color_oat }};
+    --sand: {{ settings.color_sand }};
+    --rose: {{ settings.color_rose }};
+    --accent: {{ settings.color_accent }};
     --ink: {{ settings.color_ink }};
-    --muted: {{ settings.color_muted }};
-    --line: {{ settings.color_line }};
-    --green: {{ settings.color_green }};
-    --brass: {{ settings.color_brass }};
-    --seal: {{ settings.color_seal }};
 
-    --font-display: {{ heading_font.family }}, {{ heading_font.fallback_families }};
-    --font-display-weight: {{ heading_font.weight }};
+    --font-display: {{ display_font.family }}, {{ display_font.fallback_families }};
+    --font-display-weight: {{ display_font.weight }};
     --font-body: {{ body_font.family }}, {{ body_font.fallback_families }};
     --font-body-weight: {{ body_font.weight }};
-    --font-type: {{ accent_font.family }}, {{ accent_font.fallback_families }};
 
-    --display-scale: {{ settings.heading_scale | divided_by: 100.0 }};
+    --display-scale: {{ settings.display_scale | divided_by: 100.0 }};
+    --grain-opacity: {{ settings.grain_strength | divided_by: 100.0 }};
     --logo-width: {{ settings.logo_width }}px;
     {%- case settings.card_ratio -%}
-      {%- when 'tall' -%}--card-ratio: 2 / 3;
       {%- when 'square' -%}--card-ratio: 1 / 1;
+      {%- when 'natural' -%}--card-ratio: auto;
       {%- else -%}--card-ratio: 4 / 5;
     {%- endcase %}
   }

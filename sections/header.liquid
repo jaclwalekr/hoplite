@@ -1,47 +1,45 @@
 {%- assign menu = section.settings.menu -%}
-<header class="letterhead" data-header>
-  <div class="letterhead__inner">
-    <div class="letterhead__left">
+<header class="header{% if section.settings.quiet_on_home and template.name == 'index' %} header--quiet{% endif %}" data-header>
+  <div class="header__inner page-width">
+    <div class="header__left">
       <details class="mobile-nav" data-mobile-nav>
-        <summary class="letterhead__icon" aria-label="{{ 'sections.header.menu' | t }}">
-          {% render 'icon', name: 'menu' %}
-        </summary>
+        <summary class="caps header__link mobile-nav__toggle">{{ 'sections.header.menu' | t }}</summary>
         <div class="mobile-nav__panel">
-          <p class="type mobile-nav__eyebrow">{{ 'sections.header.directory' | t }}</p>
           <nav aria-label="{{ 'sections.header.menu' | t }}">
-            <ol class="mobile-nav__list">
+            <ul class="mobile-nav__list">
               {%- for link in menu.links -%}
                 <li>
-                  <a href="{{ link.url }}" class="mobile-nav__link">
-                    <span class="type mobile-nav__no">{{ forloop.index | prepend: '0' }}</span>{{ link.title }}
-                  </a>
+                  <a href="{{ link.url }}" class="mobile-nav__link{% if link.active %} is-active{% endif %}">{{ link.title }}</a>
                   {%- if link.links.size > 0 -%}
                     <ul class="mobile-nav__sub">
-                      {%- for child in link.links -%}<li><a href="{{ child.url }}">{{ child.title }}</a></li>{%- endfor -%}
+                      {%- for child in link.links -%}<li><a class="caps" href="{{ child.url }}">{{ child.title }}</a></li>{%- endfor -%}
                     </ul>
                   {%- endif -%}
                 </li>
               {%- endfor -%}
-            </ol>
+            </ul>
           </nav>
-          <div class="mobile-nav__footer type">
+          <div class="mobile-nav__foot caps">
             {%- if shop.customer_accounts_enabled -%}
               <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}">{{ 'sections.header.account' | t }}</a>
             {%- endif -%}
             <a href="{{ routes.search_url }}">{{ 'sections.header.search' | t }}</a>
           </div>
+          {%- if section.settings.menu_line != blank -%}
+            <p class="mobile-nav__line italic">{{ section.settings.menu_line }}</p>
+          {%- endif -%}
         </div>
       </details>
 
-      <nav class="letterhead__nav" aria-label="{{ 'sections.header.menu' | t }}">
+      <nav class="header__nav" aria-label="{{ 'sections.header.menu' | t }}">
         <ul>
           {%- for link in menu.links -%}
-            <li class="letterhead__item{% if link.links.size > 0 %} has-dropdown{% endif %}">
-              <a href="{{ link.url }}" class="letterhead__link{% if link.active or link.child_active %} is-active{% endif %}">{{ link.title }}</a>
+            <li class="header__item{% if link.links.size > 0 %} has-sub{% endif %}">
+              <a href="{{ link.url }}" class="caps header__link{% if link.active or link.child_active %} is-active{% endif %}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title }}</a>
               {%- if link.links.size > 0 -%}
-                <div class="letterhead__dropdown">
-                  <ul>{%- for child in link.links -%}<li><a href="{{ child.url }}">{{ child.title }}</a></li>{%- endfor -%}</ul>
-                </div>
+                <ul class="header__sub">
+                  {%- for child in link.links -%}<li><a class="caps header__link" href="{{ child.url }}">{{ child.title }}</a></li>{%- endfor -%}
+                </ul>
               {%- endif -%}
             </li>
           {%- endfor -%}
@@ -49,30 +47,17 @@
       </nav>
     </div>
 
-    {%- if template.name == 'index' -%}<h1 class="letterhead__brand">{%- else -%}<div class="letterhead__brand">{%- endif -%}
-      <a href="{{ routes.root_url }}" class="letterhead__logo">
-        {%- if settings.logo != blank -%}
-          {{ settings.logo | image_url: width: 600 | image_tag: class: 'letterhead__logo-img', alt: shop.name, widths: '200, 300, 400, 600', sizes: '300px' }}
-        {%- else -%}
-          <span class="engraved letterhead__name">{{ shop.name }}</span>
-        {%- endif -%}
-        {%- if settings.established != blank -%}
-          <span class="letterhead__est type">{{ settings.established }}</span>
-        {%- endif -%}
-      </a>
+    {%- if template.name == 'index' -%}<h1 class="header__brand">{%- else -%}<div class="header__brand">{%- endif -%}
+      <a href="{{ routes.root_url }}" class="header__home">{% render 'wordmark' %}</a>
     {%- if template.name == 'index' -%}</h1>{%- else -%}</div>{%- endif -%}
 
-    <div class="letterhead__right">
-      {%- if settings.timecard_enabled -%}
-        <button type="button" class="timecard" data-timecard title="{{ settings.timecard_label | escape }}">
-          <span class="timecard__slot" aria-hidden="true"></span>
-          <span class="timecard__label type">{{ settings.timecard_label }}</span>
-          <span class="timecard__value type" data-timecard-value>00:00:00</span>
-        </button>
+    <div class="header__right">
+      <a href="{{ routes.search_url }}" class="caps header__link header__util">{{ 'sections.header.search' | t }}</a>
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="caps header__link header__util">{{ 'sections.header.account' | t }}</a>
       {%- endif -%}
-      <a href="{{ routes.search_url }}" class="letterhead__link letterhead__util">{{ 'sections.header.search' | t }}</a>
-      <a href="{{ routes.cart_url }}" class="letterhead__link letterhead__tray" data-cart-toggle>
-        {{ 'sections.header.bag' | t }} <span class="letterhead__count">(<span data-cart-count>{{ cart.item_count }}</span>)</span>
+      <a href="{{ routes.cart_url }}" class="caps header__link" data-cart-toggle>
+        {{ 'sections.header.bag' | t }} <span class="header__count">(<span data-cart-count>{{ cart.item_count }}</span>)</span>
       </a>
     </div>
   </div>
@@ -80,10 +65,12 @@
 
 {% schema %}
 {
-  "name": "Letterhead",
+  "name": "Header",
   "class": "section-header",
   "settings": [
-    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" }
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "checkbox", "id": "quiet_on_home", "label": "Hide header wordmark on the homepage until the hero scrolls away", "default": true, "info": "Avoids two wordmarks on screen when the hero shows its own." },
+    { "type": "text", "id": "menu_line", "label": "Italic line in mobile menu", "default": "In good time." }
   ]
 }
 {% endschema %}

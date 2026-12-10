@@ -1,62 +1,51 @@
 {%- comment -%}
-  Personnel file product card.
-  Accepts: card_product (product), index (number), sizes (optional)
+  Quiet product card: image, then name and price in small serif. No badges.
+  Accepts: card_product (product, optional — renders a placeholder when blank), index, sizes, title (placeholder title)
 {%- endcomment -%}
 {%- liquid
-  assign sizes = sizes | default: '(min-width: 990px) 25vw, 50vw'
-  assign first_image = card_product.featured_media
-  assign second_image = card_product.media[1]
-  assign file_no = card_product.id | modulo: 10000 | prepend: '000' | slice: -4, 4
-  assign dept = card_product.type | default: settings.card_department
-  assign tags = card_product.tags | join: ',' | downcase
-  assign stamp = blank
-  assign stamp_class = ''
-  if card_product.available == false
-    assign stamp = 'products.product.sold_out_stamp' | t
-    assign stamp_class = 'stamp-ink--red'
-  elsif card_product.compare_at_price > card_product.price
-    assign stamp = 'products.product.on_sale' | t
-    assign stamp_class = 'stamp-ink--red'
-  elsif tags contains 'new'
-    assign stamp = 'products.product.new' | t
-    assign stamp_class = 'stamp-ink--ink'
-  endif
+  assign sizes = sizes | default: '(min-width: 990px) 33vw, 50vw'
   assign loading = 'lazy'
-  if index and index < 4
+  if index and index < 3
     assign loading = 'eager'
   endif
 -%}
-<article class="file{% if settings.card_hover_image and second_image %} file--has-hover{% endif %}{% unless card_product.available %} file--filled{% endunless %}">
-  <a href="{{ card_product.url }}" class="file__link">
-    <span class="file__tab type" aria-hidden="true">{{ 'products.product.file_no' | t }} {{ file_no }}</span>
-    <div class="file__sheet">
-      <div class="file__head type" aria-hidden="true">
-        <span>{{ 'products.product.dept' | t }} {{ dept }}</span>
-        <span>{% if card_product.available %}{{ 'products.product.employed' | t }}{% else %}{{ 'products.product.terminated' | t }}{% endif %}</span>
-      </div>
-      <div class="file__photo">
+{%- if card_product != blank -%}
+  {%- liquid
+    assign first_image = card_product.featured_media
+    assign second_image = card_product.media[1]
+    assign card_alt = first_image.alt | default: card_product.title
+    assign show_second = false
+    if settings.card_second_image and second_image
+      assign show_second = true
+    endif
+  -%}
+  <article class="card{% if show_second %} card--swap{% endif %}{% unless card_product.available %} card--sold-out{% endunless %}">
+    <a href="{{ card_product.url }}" class="card__link">
+      <div class="card__media film">
         {%- if first_image -%}
-          {{ first_image | image_url: width: 1200 | image_tag: loading: loading, sizes: sizes, widths: '360, 540, 720, 900, 1200', class: 'file__img file__img--primary', alt: first_image.alt | default: card_product.title }}
-          {%- if settings.card_hover_image and second_image -%}
-            {{ second_image | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: sizes, widths: '360, 540, 720, 900, 1200', class: 'file__img file__img--secondary', alt: '' }}
+          {{ first_image | image_url: width: 1400 | image_tag: loading: loading, sizes: sizes, widths: '360, 540, 720, 960, 1400', class: 'film__img card__img', alt: card_alt }}
+          {%- if show_second -%}
+            {{ second_image | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: sizes, widths: '360, 540, 720, 960, 1400', class: 'film__img card__img card__img--second', alt: '' }}
           {%- endif -%}
         {%- else -%}
-          {{ 'product-apparel-1' | placeholder_svg_tag: 'file__img placeholder-svg' }}
-        {%- endif -%}
-        {% render 'icon', name: 'paperclip' %}
-        {%- if tags contains 'bestseller' -%}
-          {% render 'rosette' %}
-        {%- endif -%}
-        {%- if stamp != blank -%}
-          <span class="stamp-ink {{ stamp_class }}">{{ stamp }}</span>
+          {{ 'product-apparel-1' | placeholder_svg_tag: 'film__img card__img placeholder-svg' }}
         {%- endif -%}
       </div>
-      <h3 class="file__name">{{ card_product.title }}</h3>
-      <div class="file__row type">
-        <span class="file__k">{{ 'products.product.compensation' | t }}</span>
-        <span class="file__leader" aria-hidden="true"></span>
+      <div class="card__meta">
+        <h3 class="card__name">{{ card_product.title }}</h3>
         {% render 'price', product: card_product, use_from: true %}
       </div>
+    </a>
+  </article>
+{%- else -%}
+  {%- assign ph = index | modulo: 2 | plus: 1 | prepend: 'product-apparel-' -%}
+  <article class="card">
+    <div class="card__link">
+      <div class="card__media film">{{ ph | placeholder_svg_tag: 'film__img card__img placeholder-svg' }}</div>
+      <div class="card__meta">
+        <h3 class="card__name">{{ title | default: 'Candle Tee' }}</h3>
+        <div class="price"><span class="price__regular">{{ 6800 | money }}</span></div>
+      </div>
     </div>
-  </a>
-</article>
+  </article>
+{%- endif -%}

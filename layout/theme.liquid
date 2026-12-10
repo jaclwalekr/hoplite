@@ -4,9 +4,8 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="{{ settings.color_green }}">
+    <meta name="theme-color" content="{{ settings.color_paper }}">
     <link rel="canonical" href="{{ canonical_url }}">
-    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
     <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
 
     {%- if settings.favicon != blank -%}
@@ -27,13 +26,6 @@
     {% render 'meta-tags' %}
     {% render 'theme-styles' %}
 
-    {%- if settings.elevator_doors -%}
-      <script>
-        // Arriving via the elevator: paint the doors shut before first render so they can open.
-        try { if (sessionStorage.getItem('ih-doors')) { document.documentElement.classList.add('doors-arriving'); sessionStorage.removeItem('ih-doors'); } } catch (e) {}
-      </script>
-    {%- endif -%}
-
     {{ 'base.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
 
@@ -43,31 +35,39 @@
       document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
       window.theme = {
         cartType: {{ settings.cart_type | json }},
+        reveal: {{ settings.reveal | json }},
         designMode: {% if request.design_mode %}true{% else %}false{% endif %},
         routes: {
           cart: {{ routes.cart_url | json }},
           cartAdd: {{ routes.cart_add_url | json }},
           cartChange: {{ routes.cart_change_url | json }}
         },
-        building: {
-          doors: {{ settings.elevator_doors | json }},
-          chime: {{ settings.elevator_chime | json }},
-          screensaver: {{ settings.screensaver_enabled | json }},
-          screensaverDelay: {{ settings.screensaver_delay | json }}
-        },
         strings: {
           addToCart: {{ 'products.product.add_to_cart' | t | json }},
           soldOut: {{ 'products.product.sold_out' | t | json }},
           unavailable: {{ 'products.product.unavailable' | t | json }},
-          adding: {{ 'products.product.adding' | t | json }},
-          overtime: {{ 'building.overtime' | t | json }},
-          corner: {{ 'building.corner' | t | json }}
+          adding: {{ 'products.product.adding' | t | json }}
         }
       };
     </script>
   </head>
 
-  <body class="template-{{ template.name | handle }}{% if settings.grain %} has-grain{% endif %}{% if settings.elevator_enabled %} has-elevator{% endif %}">
+  {%- liquid
+    assign body_class = 'template-' | append: template.name
+    if settings.film_grade
+      assign body_class = body_class | append: ' film-grade'
+    endif
+    if settings.film_grain
+      assign body_class = body_class | append: ' film-grain'
+    endif
+    if settings.film_dust
+      assign body_class = body_class | append: ' film-dust'
+    endif
+    if settings.paper_grain
+      assign body_class = body_class | append: ' paper-grain'
+    endif
+  -%}
+  <body class="{{ body_class }}">
     <a class="skip-link visually-hidden" href="#MainContent">{{ 'accessibility.skip_to_content' | t }}</a>
 
     {% sections 'header-group' %}
@@ -81,18 +81,6 @@
     {%- if settings.cart_type == 'drawer' -%}
       {% section 'cart-drawer' %}
     {%- endif -%}
-
-    {%- if settings.elevator_enabled -%}
-      {% render 'elevator' %}
-    {%- endif -%}
-    {%- if settings.elevator_doors -%}
-      {% render 'elevator-doors' %}
-    {%- endif -%}
-    {%- if settings.screensaver_enabled -%}
-      {% render 'screensaver' %}
-    {%- endif -%}
-
-    <div class="toast type" role="status" aria-live="polite" data-toast></div>
 
     <ul hidden>
       <li id="a11y-new-window-message">{{ 'accessibility.link_messages.new_window' | t }}</li>

@@ -2,18 +2,8 @@
   "sections": {
     "main": {
       "type": "main-collection",
-      "settings": { "eyebrow": "Staff directory — Floor 1", "tagline": "", "show_description": true, "per_page": 24, "columns": "3", "enable_sorting": true, "enable_filtering": true }
-    },
-    "application": {
-      "type": "newsletter",
-      "settings": {
-        "form_no": "Form UC-1 — Application for unemployment",
-        "heading": "We are not hiring. <em>Apply anyway.</em>",
-        "text": "<p>First access to new departments, quiet restocks and the occasional memo.</p>",
-        "button_label": "Submit application",
-        "fine_print": "Resign anytime."
-      }
+      "settings": { "show_description": true, "per_page": 18, "columns": "3", "uneven": true, "enable_filtering": true, "sorting": "reduced" }
     }
   },
-  "order": ["main", "application"]
+  "order": ["main"]
 }
