@@ -5,17 +5,13 @@
     "footer": {
       "type": "footer",
       "blocks": {
-        "menu-1": { "type": "menu", "settings": { "title": "Policies & procedures", "menu": "footer" } },
-        "text-1": { "type": "text", "settings": { "title": "Office hours", "text": "<p>Monday to Friday, whenever we wake up. Closed on weekdays. Reception is a chair.</p>" } }
+        "shop": { "type": "menu", "settings": { "title": "Shop", "menu": "main-menu" } },
+        "help": { "type": "menu", "settings": { "title": "Care", "menu": "footer" } },
+        "studio": { "type": "text", "settings": { "title": "Studio", "text": "<p>Letters answered within the week. Parcels leave on Thursdays.</p>" } },
+        "social": { "type": "social", "settings": { "title": "Elsewhere" } }
       },
-      "block_order": ["menu-1", "text-1"],
-      "settings": {
-        "eyebrow": "Employee handbook · 14th edition",
-        "heading": "Dress for the job you don't want.",
-        "text": "<p>Please keep this handbook somewhere you will never look at it.</p>",
-        "legal_line": "All rights reserved. No positions available.",
-        "show_wordmark": true
-      }
+      "block_order": ["shop", "help", "studio", "social"],
+      "settings": { "line": "Made slowly. Sent when it's ready.", "show_payment_icons": false }
     }
   },
   "order": ["footer"]

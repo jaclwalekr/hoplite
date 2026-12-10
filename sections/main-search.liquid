@@ -1,35 +1,35 @@
 <section class="search page-width">
   <header class="page-head">
-    <p class="type">{{ 'templates.search.eyebrow' | t }}</p>
-    <h1 class="display display--lg">{{ 'templates.search.title' | t }}</h1>
-    <form action="{{ routes.search_url }}" method="get" role="search" class="search__form">
+    <h1 class="display">{{ 'templates.search.title' | t }}</h1>
+    <p class="display display--italic">{{ 'templates.search.line' | t }}</p>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="inline-field search__form">
       <label class="visually-hidden" for="SearchInput">{{ 'templates.search.title' | t }}</label>
       <input id="SearchInput" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'templates.search.placeholder' | t }}" class="field field--line">
       <input type="hidden" name="options[prefix]" value="last">
-      <button type="submit" class="link-button">{{ 'templates.search.submit' | t }} {% render 'icon', name: 'arrow' %}</button>
+      <button type="submit" class="text-button caps">{{ 'templates.search.submit' | t }}</button>
     </form>
   </header>
 
   {%- if search.performed -%}
-    {%- paginate search.results by 24 -%}
-      <p class="type muted search__count">{{ 'templates.search.results_count' | t: count: search.results_count, terms: search.terms }}</p>
+    {%- paginate search.results by 18 -%}
+      <p class="caps meta search__count">{{ 'templates.search.results_count' | t: count: search.results_count, terms: search.terms }}</p>
       {%- if search.results_count > 0 -%}
-        <div class="file-grid file-grid--4">
+        <div class="grid grid--3">
           {%- for item in search.results -%}
-            {%- if item.object_type == 'product' -%}
-              {% render 'product-card', card_product: item, index: forloop.index0 %}
-            {%- else -%}
-              <article class="search__result">
-                <p class="type muted">{{ item.object_type }}</p>
-                <a href="{{ item.url }}" class="display display--sm">{{ item.title }}</a>
-              </article>
-            {%- endif -%}
+            <div class="grid__item">
+              {%- if item.object_type == 'product' -%}
+                {% render 'product-card', card_product: item, index: forloop.index0 %}
+              {%- else -%}
+                <a href="{{ item.url }}" class="search__result">
+                  <span class="caps meta">{{ item.object_type }}</span>
+                  <span class="display search__result-title">{{ item.title }}</span>
+                </a>
+              {%- endif -%}
+            </div>
           {%- endfor -%}
         </div>
       {%- else -%}
-        <div class="empty-state">
-          <p class="type muted">{{ 'templates.search.no_results' | t }}</p>
-        </div>
+        <div class="empty"><p class="display display--italic">{{ 'templates.search.no_results' | t }}</p></div>
       {%- endif -%}
       {% render 'pagination', paginate: paginate %}
     {%- endpaginate -%}

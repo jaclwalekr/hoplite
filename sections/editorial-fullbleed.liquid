@@ -1,0 +1,46 @@
+{%- liquid
+  assign s = section.settings
+  assign image = s.image
+  if s.source == 'product' and product
+    assign image = product.media.last.preview_image | default: s.image
+  endif
+-%}
+<section class="spread spread--{{ s.ratio }}{% if s.inset %} spread--inset{% endif %}" data-reveal>
+  <figure class="spread__figure">
+    {% render 'film-image', image: image, sizes: '100vw', placeholder: 'lifestyle-2', leak: s.light_leak, class: 'spread__film' %}
+    {%- if s.caption != blank -%}
+      <figcaption class="spread__caption italic page-width">{{ s.caption }}</figcaption>
+    {%- endif -%}
+  </figure>
+</section>
+
+{% schema %}
+{
+  "name": "Editorial (full bleed)",
+  "class": "section-spread",
+  "settings": [
+    { "type": "paragraph", "content": "One photograph, one line beneath it. No type over the image." },
+    {
+      "type": "select", "id": "source", "label": "Image source", "default": "image",
+      "options": [
+        { "value": "image", "label": "Image below" },
+        { "value": "product", "label": "Product's last image (product pages)" }
+      ],
+      "info": "On a product page, the last product image is the full-bleed shot from the same set."
+    },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "caption", "label": "Caption (small italic)", "default": "The plaster room, late afternoon." },
+    {
+      "type": "select", "id": "ratio", "label": "Crop", "default": "wide",
+      "options": [
+        { "value": "natural", "label": "Natural" },
+        { "value": "wide", "label": "3:2" },
+        { "value": "cinema", "label": "21:9" }
+      ]
+    },
+    { "type": "checkbox", "id": "inset", "label": "Set inside page margins", "default": false },
+    { "type": "checkbox", "id": "light_leak", "label": "Light leak", "default": false }
+  ],
+  "presets": [{ "name": "Editorial (full bleed)" }]
+}
+{% endschema %}

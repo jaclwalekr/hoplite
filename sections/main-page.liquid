@@ -1,11 +1,17 @@
-<section class="page page-width page-width--narrow">
-  <header class="page-head">
-    <p class="type">{{ shop.name }} / {{ page.title }}</p>
-    <h1 class="display display--lg">{{ page.title }}</h1>
+<section class="page-body">
+  <header class="page-head page-width page-width--text">
+    <h1 class="display">{{ page.title }}</h1>
+    {%- if section.settings.line != blank -%}<p class="display display--italic">{{ section.settings.line }}</p>{%- endif -%}
   </header>
-  <div class="rte page__content">{{ page.content }}</div>
+  <div class="rte article__content page-width page-width--text">{{ page.content }}</div>
 </section>
 
 {% schema %}
-{ "name": "Page", "class": "section-main-page" }
+{
+  "name": "Page",
+  "class": "section-main-page",
+  "settings": [
+    { "type": "text", "id": "line", "label": "Italic line under the title" }
+  ]
+}
 {% endschema %}

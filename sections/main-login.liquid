@@ -1,33 +1,33 @@
 <section class="account page-width page-width--form">
   <header class="page-head">
-    <p class="type">{{ 'customer.login.eyebrow' | t }}</p>
-    <h1 class="display display--lg">{{ 'customer.login.title' | t }}</h1>
+    <p class="caps">{{ 'customer.login.eyebrow' | t }}</p>
+    <h1 class="display">{{ 'customer.login.title' | t }}</h1>
   </header>
 
   <div id="RecoverForm" class="account__recover">
     {%- form 'recover_customer_password', class: 'form-stack' -%}
-      {%- if form.posted_successfully? -%}<p class="form-status type" role="status">{{ 'customer.recover.success' | t }}</p>{%- endif -%}
-      <p class="type muted">{{ 'customer.recover.subtext' | t }}</p>
-      <label class="type" for="RecoverEmail">{{ 'customer.fields.email' | t }}</label>
+      {%- if form.posted_successfully? -%}<p class="form-status" role="status">{{ 'customer.recover.success' | t }}</p>{%- endif -%}
+      <p class="caps meta">{{ 'customer.recover.subtext' | t }}</p>
+      <label class="caps" for="RecoverEmail">{{ 'customer.fields.email' | t }}</label>
       <input class="field" type="email" id="RecoverEmail" name="email" autocomplete="email" required>
-      {%- if form.errors -%}<p class="form-status form-status--error" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+      {%- if form.errors -%}<p class="form-status" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
       <button class="button button--full">{{ 'customer.recover.submit' | t }}</button>
-      <a href="#login" class="type">{{ 'customer.recover.cancel' | t }}</a>
+      <a href="#login" class="caps">{{ 'customer.recover.cancel' | t }}</a>
     {%- endform -%}
   </div>
 
   <div id="login" class="account__login">
     {%- form 'customer_login', class: 'form-stack' -%}
-      {%- if form.errors -%}<p class="form-status form-status--error" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
-      <label class="type" for="CustomerEmail">{{ 'customer.fields.email' | t }}</label>
+      {%- if form.errors -%}<p class="form-status" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+      <label class="caps" for="CustomerEmail">{{ 'customer.fields.email' | t }}</label>
       <input class="field" type="email" id="CustomerEmail" name="customer[email]" autocomplete="email" required>
       {%- if form.password_needed -%}
-        <label class="type" for="CustomerPassword">{{ 'customer.fields.password' | t }}</label>
+        <label class="caps" for="CustomerPassword">{{ 'customer.fields.password' | t }}</label>
         <input class="field" type="password" id="CustomerPassword" name="customer[password]" autocomplete="current-password" required>
-        <a href="#RecoverForm" class="type">{{ 'customer.login.forgot' | t }}</a>
+        <a href="#RecoverForm" class="caps">{{ 'customer.login.forgot' | t }}</a>
       {%- endif -%}
       <button class="button button--full">{{ 'customer.login.submit' | t }}</button>
-      <a href="{{ routes.account_register_url }}" class="link-button">{{ 'customer.login.create' | t }} {% render 'icon', name: 'arrow' %}</a>
+      <a href="{{ routes.account_register_url }}" class="text-link">{{ 'customer.login.create' | t }}</a>
     {%- endform -%}
   </div>
 

@@ -1,0 +1,10 @@
+{%- comment -%}
+  Letterspaced serif wordmark, or the logo image when one is set.
+  Accepts: class (optional), size ('sm' | 'lg')
+{%- endcomment -%}
+{%- assign name = settings.wordmark | default: shop.name -%}
+{%- if settings.logo != blank and size != 'lg' -%}
+  {{ settings.logo | image_url: width: 600 | image_tag: class: 'wordmark__img', alt: name, widths: '200, 300, 400, 600', sizes: '300px' }}
+{%- else -%}
+  <span class="wordmark wordmark--{{ size | default: 'sm' }} {{ class }}">{{ name }}</span>
+{%- endif -%}

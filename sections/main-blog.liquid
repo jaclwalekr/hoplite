@@ -1,28 +1,27 @@
-{%- paginate blog.articles by 9 -%}
-  <section class="blog page-width">
+{%- paginate blog.articles by 8 -%}
+  <section class="journal page-width">
     <header class="page-head">
-      <p class="type">{{ 'blogs.eyebrow' | t }}</p>
-      <h1 class="display display--lg">{{ blog.title }}</h1>
+      <h1 class="display">{{ blog.title }}</h1>
+      <p class="display display--italic">{{ 'blogs.line' | t }}</p>
     </header>
-    <div class="blog__grid">
+    <ol class="journal__list">
       {%- for article in blog.articles -%}
-        <a href="{{ article.url }}" class="blog__card">
-          <div class="blog__media">
-            {%- if article.image -%}
-              {{ article.image | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 33vw, 100vw', widths: '400, 800, 1200', class: 'blog__img' }}
-            {%- else -%}
-              {{ 'lifestyle-1' | placeholder_svg_tag: 'blog__img placeholder-svg' }}
-            {%- endif -%}
-          </div>
-          <p class="type muted">{{ article.published_at | date: format: 'date' }}</p>
-          <h2 class="display display--sm">{{ article.title }}</h2>
-        </a>
+        <li class="journal__entry" data-reveal>
+          <a href="{{ article.url }}" class="journal__link">
+            {% render 'film-image', image: article.image, sizes: '(min-width: 990px) 50vw, 100vw', placeholder: 'lifestyle-1', class: 'journal__film' %}
+            <div class="journal__text">
+              <p class="caps meta">{{ article.published_at | date: format: 'date' }}</p>
+              <h2 class="display journal__title">{{ article.title }}</h2>
+              {%- if article.excerpt != blank -%}<p class="italic">{{ article.excerpt | strip_html | truncatewords: 24 }}</p>{%- endif -%}
+            </div>
+          </a>
+        </li>
       {%- endfor -%}
-    </div>
+    </ol>
     {% render 'pagination', paginate: paginate %}
   </section>
 {%- endpaginate -%}
 
 {% schema %}
-{ "name": "Blog", "class": "section-main-blog" }
+{ "name": "Journal", "class": "section-main-blog" }
 {% endschema %}

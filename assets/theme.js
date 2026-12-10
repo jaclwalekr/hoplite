@@ -1,26 +1,37 @@
-/* Idle Hours & Co. — building services */
+/* Nothing Urgent — small, slow, and only what the pages need. */
 (() => {
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
-  const theme = window.theme || { cartType: 'page', routes: {}, building: {}, strings: {} };
+  const theme = window.theme || { cartType: 'page', routes: {}, strings: {} };
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const store = {
-    get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } },
-    set(k, v) { try { localStorage.setItem(k, v); } catch (_) { /* private mode */ } }
-  };
 
-  /* ---------- Toast memos ---------- */
-  const toastEl = $('[data-toast]');
-  let toastTimer;
-  const toast = (msg) => {
-    if (!toastEl || !msg) return;
-    toastEl.textContent = msg;
-    toastEl.classList.add('is-visible');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 3600);
-  };
+  /* ---------- Reveal ---------- */
+  // Only hide content once we know the observer will run, so nothing stays invisible without JS.
+  if (theme.reveal && !reduceMotion && !theme.designMode && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('reveal-on');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('is-revealed');
+        io.unobserve(en.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    $$('[data-reveal]').forEach((el) => io.observe(el));
+  }
 
-  /* ---------- Mobile directory ---------- */
+  /* ---------- Header: wordmark appears once the hero has gone ---------- */
+  const header = $('[data-header]');
+  const hero = $('.hero');
+  if (header && header.classList.contains('header--quiet')) {
+    const heroMark = hero && $('.hero__wordmark', hero);
+    if (!heroMark) {
+      header.classList.add('is-past-hero');
+    } else {
+      new IntersectionObserver(([en]) => header.classList.toggle('is-past-hero', !en.isIntersecting), { rootMargin: '-64px 0px 0px 0px' }).observe(heroMark);
+    }
+  }
+
+  /* ---------- Mobile menu ---------- */
   $('[data-mobile-nav]')?.addEventListener('toggle', (e) => {
     document.body.style.overflow = e.target.open ? 'hidden' : '';
   });
@@ -33,335 +44,95 @@
     if (c && !window.confirm(c.dataset.confirm)) e.preventDefault();
   });
 
-  /* ---------- Elevator chime (two-tone, synthesised) ---------- */
-  let audio;
-  const chime = () => {
-    if (!theme.building.chime) return;
-    try {
-      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
-      const now = audio.currentTime;
-      [[1318.5, 0], [1046.5, 0.32]].forEach(([freq, t]) => {
-        const osc = audio.createOscillator();
-        const gain = audio.createGain();
-        osc.type = 'sine';
-        osc.frequency.value = freq;
-        gain.gain.setValueAtTime(0.0001, now + t);
-        gain.gain.exponentialRampToValueAtTime(0.12, now + t + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + t + 1.1);
-        osc.connect(gain).connect(audio.destination);
-        osc.start(now + t);
-        osc.stop(now + t + 1.2);
-      });
-    } catch (_) { /* no audio, no problem */ }
-  };
-
-  /* ---------- Elevator panel & doors ---------- */
-  const elevator = $('[data-elevator]');
-  const floorDisplay = $('[data-elevator-floor]');
-  const currentFloor = (() => {
-    const el = $('[data-elevator-current]');
-    try { return el ? JSON.parse(el.textContent) : '—'; } catch (_) { return '—'; }
-  })();
-  if (floorDisplay) floorDisplay.textContent = currentFloor;
-
-  const floorRank = (f) => (f === 'L' ? 0 : f === 'B' ? -1 : parseInt(f, 10) || 0);
-  const doors = $('[data-doors]');
-
-  window.addEventListener('pageshow', (e) => {
-    if (e.persisted) {
-      doors?.classList.remove('is-closing');
-      elevator?.classList.remove('is-moving');
-    }
-  });
-
-  document.addEventListener('click', (e) => {
-    const link = e.target.closest('[data-elevator-link]');
-    if (!link || e.defaultPrevented) return;
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-    const href = link.getAttribute('href');
-    if (!href || href.startsWith('#')) return;
-    const url = new URL(href, window.location.href);
-    if (url.origin !== window.location.origin) return;
-
-    const target = (link.dataset.floor || '').trim() || '—';
-    chime();
-    if (theme.designMode) return;
-
-    const btn = $(`.elevator__btn[data-floor="${CSS.escape(target)}"]`);
-    $$('.elevator__btn').forEach((b) => b.classList.remove('is-lit'));
-    btn?.classList.add('is-lit');
-
-    if (url.pathname === window.location.pathname && !url.search) return;
-    if (!theme.building.doors || reduceMotion || !doors) return;
-
-    e.preventDefault();
-    elevator?.classList.add('is-moving');
-    elevator?.classList.toggle('is-down', floorRank(target) < floorRank(currentFloor));
-    if (floorDisplay) floorDisplay.textContent = target;
-    const doorsFloor = $('[data-doors-floor]', doors);
-    if (doorsFloor) doorsFloor.textContent = target;
-    doors.classList.add('is-closing');
-    try { sessionStorage.setItem('ih-doors', '1'); } catch (_) { /* fine */ }
-    setTimeout(() => { window.location.href = url.href; }, 760);
-  });
-
-  /* ---------- Time card ---------- */
-  const timecard = $('[data-timecard]');
-  if (timecard) {
-    const out = $('[data-timecard-value]', timecard);
-    let seconds = parseInt(store.get('ih-hours') || '0', 10) || 0;
-    const fmt = (s) => [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map((n) => String(n).padStart(2, '0')).join(':');
-    out.textContent = fmt(seconds);
-    setInterval(() => {
-      if (document.hidden) return;
-      seconds += 1;
-      out.textContent = fmt(seconds);
-      if (seconds % 5 === 0) store.set('ih-hours', String(seconds));
-    }, 1000);
-    window.addEventListener('pagehide', () => store.set('ih-hours', String(seconds)));
-    timecard.addEventListener('click', () => toast(theme.strings.overtime));
-  }
-
-  /* ---------- Lobby clock ---------- */
-  $$('[data-lobby-clock]').forEach((el) => {
-    const tick = () => { el.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); };
-    tick();
-    setInterval(tick, 15000);
-  });
-
-  /* ---------- Split-flap departures board ---------- */
-  const DRUM = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-.,'&/!?:";
-  const flipCell = (cell, target, delay) => {
-    const glyph = cell.firstElementChild;
-    target = DRUM.includes(target) ? target : ' ';
-    let idx = DRUM.indexOf(cell.dataset.cur ?? ' ');
-    if (idx < 0) idx = 0;
-    const goal = DRUM.indexOf(target);
-    if (idx === goal) { glyph.textContent = target; return; }
-    clearTimeout(cell._t);
-    const step = () => {
-      idx = (idx + 1) % DRUM.length;
-      const ch = DRUM[idx];
-      glyph.textContent = ch;
-      cell.dataset.cur = ch;
-      glyph.animate?.([{ transform: 'scaleY(.15) translateY(-35%)', opacity: 0.4 }, { transform: 'none', opacity: 1 }], { duration: 60 });
-      if (idx !== goal) cell._t = setTimeout(step, 32 + Math.random() * 14);
-    };
-    cell._t = setTimeout(step, delay);
-  };
-
-  $$('[data-board]').forEach((board) => {
-    const cols = parseInt(getComputedStyle(board).getPropertyValue('--cols'), 10) || 26;
-    const cells = $$('.flap', board);
-    const headlineRows = $$('[data-headline-row]', board);
-    const phrases = (board.dataset.phrases || '').split(/\n/).map((p) => p.split('|').map((s) => s.trim().toUpperCase())).filter((p) => p[0]);
-    const interval = (parseInt(board.dataset.interval, 10) || 7) * 1000;
-    const centre = (text) => {
-      const t = text.slice(0, cols);
-      const left = Math.floor((cols - t.length) / 2);
-      return (' '.repeat(left) + t).padEnd(cols, ' ');
-    };
-
-    const start = () => {
-      board.classList.add('is-ready');
-      if (reduceMotion) return;
-      cells.forEach((cell) => {
-        cell.dataset.cur = ' ';
-        cell.firstElementChild.textContent = ' ';
-        flipCell(cell, cell.dataset.ch, 150 + Math.random() * 500);
-      });
-      if (phrases.length < 2) return;
-      let i = 0;
-      setInterval(() => {
-        if (document.hidden) return;
-        i = (i + 1) % phrases.length;
-        headlineRows.forEach((row, r) => {
-          const line = centre(phrases[i][r] || '');
-          $$('.flap', row).forEach((cell, c) => flipCell(cell, line[c], Math.random() * 300));
-        });
-      }, interval);
-    };
-
-    const io = new IntersectionObserver((entries) => {
-      if (entries.some((en) => en.isIntersecting)) { io.disconnect(); start(); }
-    }, { threshold: 0.2 });
-    io.observe(board);
-  });
-
-  /* ---------- Business card: tilt & turn ---------- */
-  $$('[data-bcard]').forEach((stage) => {
-    const card = $('.bcard', stage);
-    let flipped = false;
-    stage.addEventListener('pointermove', (e) => {
-      if (reduceMotion || e.pointerType === 'touch') return;
-      const r = stage.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      stage.classList.add('is-tilting');
-      stage.style.setProperty('--ry', `${(x * 22).toFixed(2)}deg`);
-      stage.style.setProperty('--rx', `${(-y * 16).toFixed(2)}deg`);
-      stage.style.setProperty('--gx', `${((x + 0.5) * 100).toFixed(1)}%`);
-      stage.style.setProperty('--gy', `${((y + 0.5) * 100).toFixed(1)}%`);
-    });
-    stage.addEventListener('pointerleave', () => {
-      stage.classList.remove('is-tilting');
-      stage.style.setProperty('--ry', '0deg');
-      stage.style.setProperty('--rx', '0deg');
-    });
-    card.addEventListener('click', () => {
-      flipped = !flipped;
-      stage.classList.remove('is-tilting');
-      stage.style.setProperty('--flip', flipped ? '180deg' : '0deg');
-      card.setAttribute('aria-pressed', String(flipped));
-    });
-  });
-
-  /* ---------- Typewriter memos ---------- */
-  $$('[data-typewriter]').forEach((el) => {
-    if (reduceMotion) return;
-    const originalHTML = el.innerHTML;
-    const chars = [];
-    const walk = (node) => {
-      [...node.childNodes].forEach((child) => {
-        if (child.nodeType === 3) {
-          const frag = document.createDocumentFragment();
-          [...child.textContent].forEach((ch) => {
-            const s = document.createElement('span');
-            s.textContent = ch;
-            s.className = 'tw-hidden';
-            frag.appendChild(s);
-            chars.push(s);
-          });
-          child.replaceWith(frag);
-        } else if (child.nodeType === 1) {
-          walk(child);
-        }
-      });
-    };
-    walk(el);
-    const caret = document.createElement('span');
-    caret.className = 'tw-caret';
-    const io = new IntersectionObserver((entries) => {
-      if (!entries[0].isIntersecting) return;
-      io.disconnect();
-      let i = 0;
-      const timer = setInterval(() => {
-        for (let k = 0; k < 3 && i < chars.length; k += 1, i += 1) {
-          chars[i].classList.remove('tw-hidden');
-          chars[i].after(caret);
-        }
-        // Restore the original markup once typed so kerning and spacing are clean.
-        if (i >= chars.length) { clearInterval(timer); setTimeout(() => { el.innerHTML = originalHTML; }, 2400); }
-      }, 22);
-    }, { threshold: 0.35 });
-    io.observe(el);
-  });
-
-  /* ---------- Staff directory: files / ledger ---------- */
-  $$('[data-directory]').forEach((dir) => {
-    const btns = $$('[data-view]', dir);
-    const panels = $$('[data-view-panel]', dir);
-    const setView = (v) => {
-      btns.forEach((b) => { const on = b.dataset.view === v; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on)); });
-      panels.forEach((p) => { p.hidden = p.dataset.viewPanel !== v; });
-      store.set('ih-view', v);
-    };
-    if (store.get('ih-view') === 'ledger') setView('ledger');
-    btns.forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
-
-    const peek = $('[data-ledger-peek]', dir);
-    if (!peek) return;
-    $$('[data-ledger-row]', dir).forEach((row) => {
-      row.addEventListener('mouseenter', () => {
-        if (!row.dataset.thumb) return;
-        peek.src = row.dataset.thumb;
-        peek.classList.add('is-visible');
-      });
-      row.addEventListener('mouseleave', () => peek.classList.remove('is-visible'));
-      row.addEventListener('mousemove', (e) => {
-        peek.style.setProperty('--px', `${e.clientX + 28}px`);
-        peek.style.setProperty('--py', `${e.clientY - 110}px`);
-      });
-      row.addEventListener('click', (e) => {
-        if (e.target.closest('a')) return;
-        $('a', row)?.click();
-      });
-    });
-  });
-
-  /* ---------- Requisition drawer ---------- */
-  const drawerRoot = () => $('[data-cart-drawer]');
-  const openDrawer = () => {
-    const d = drawerRoot();
+  /* ---------- Drawers (cart, filters) ---------- */
+  let lastFocus = null;
+  const drawer = (name) => $(`[data-drawer="${name}"]`);
+  const openDrawer = (name) => {
+    const d = drawer(name);
     if (!d) return false;
+    lastFocus = document.activeElement;
     d.classList.add('is-open');
     d.setAttribute('aria-hidden', 'false');
+    $$(`[data-drawer-open="${name}"]`).forEach((b) => b.setAttribute('aria-expanded', 'true'));
     document.body.style.overflow = 'hidden';
-    $('.cart-drawer__panel', d)?.focus();
+    $('.drawer__panel', d)?.focus();
     return true;
   };
-  const closeDrawer = () => {
-    const d = drawerRoot();
-    if (!d || !d.classList.contains('is-open')) return;
-    d.classList.remove('is-open');
-    d.setAttribute('aria-hidden', 'true');
+  const closeDrawers = () => {
+    $$('[data-drawer].is-open').forEach((d) => {
+      d.classList.remove('is-open');
+      d.setAttribute('aria-hidden', 'true');
+      $$(`[data-drawer-open="${d.dataset.drawer}"]`).forEach((b) => b.setAttribute('aria-expanded', 'false'));
+    });
     document.body.style.overflow = '';
+    lastFocus?.focus?.();
   };
-  const renderDrawer = (html) => {
+
+  document.addEventListener('click', (e) => {
+    const opener = e.target.closest('[data-drawer-open]');
+    if (opener) { e.preventDefault(); openDrawer(opener.dataset.drawerOpen); return; }
+    if (e.target.closest('[data-cart-toggle]') && theme.cartType === 'drawer' && drawer('cart')) {
+      e.preventDefault();
+      openDrawer('cart');
+      return;
+    }
+    if (e.target.closest('[data-drawer-close]')) closeDrawers();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeDrawers();
+    if (e.key !== 'Tab') return;
+    const open = $('[data-drawer].is-open .drawer__panel');
+    if (!open) return;
+    const items = $$('a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select, textarea, [tabindex]:not([tabindex="-1"])', open).filter((el) => el.offsetParent !== null);
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  /* ---------- Filters: keep the URL clean ---------- */
+  document.addEventListener('submit', (e) => {
+    if (!e.target.matches('.filters')) return;
+    $$('input', e.target).forEach((input) => { if (input.value === '' && input.type !== 'checkbox') input.disabled = true; });
+  });
+
+  /* ---------- Cart ---------- */
+  const renderCart = (html) => {
     if (!html) return;
     const doc = new DOMParser().parseFromString(html, 'text/html');
-    const fresh = $('.cart-drawer__panel', doc);
-    const current = $('.cart-drawer__panel');
+    const fresh = $('[data-cart-drawer] .drawer__panel', doc);
+    const current = $('[data-cart-drawer] .drawer__panel');
     if (fresh && current) current.innerHTML = fresh.innerHTML;
   };
   const setCount = (count) => $$('[data-cart-count]').forEach((el) => { el.textContent = count; });
 
-  document.addEventListener('click', (e) => {
-    if (e.target.closest('[data-cart-toggle]') && theme.cartType === 'drawer' && drawerRoot()) {
-      e.preventDefault();
-      chime();
-      openDrawer();
-    }
-    if (e.target.closest('[data-cart-close]')) closeDrawer();
-  });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawer(); });
-
   document.addEventListener('click', async (e) => {
     const btn = e.target.closest('[data-cart-qty]');
     if (!btn) return;
-    const item = btn.closest('[data-line]');
-    if (!item) return;
+    const line = btn.closest('[data-line]');
+    if (!line) return;
     e.preventDefault();
-    item.classList.add('is-loading');
+    line.classList.add('is-loading');
     const inDrawer = !!btn.closest('[data-cart-drawer]');
     try {
       const res = await fetch(`${theme.routes.cartChange}.js`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ line: Number(item.dataset.line), quantity: Number(btn.dataset.cartQty), sections: inDrawer ? ['cart-drawer'] : [] })
+        body: JSON.stringify({ line: Number(line.dataset.line), quantity: Number(btn.dataset.cartQty), sections: inDrawer ? ['cart-drawer'] : [] })
       });
       const cart = await res.json();
       if (!res.ok) throw new Error(cart.description || cart.message);
-      if (inDrawer) {
-        renderDrawer(cart.sections?.['cart-drawer']);
-        setCount(cart.item_count);
-      } else {
-        window.location.reload();
-      }
-    } catch (err) {
-      item.classList.remove('is-loading');
-      toast(err.message);
+      if (!inDrawer) { window.location.reload(); return; }
+      renderCart(cart.sections?.['cart-drawer']);
+      setCount(cart.item_count);
+      $('[data-cart-drawer] .drawer__panel')?.focus();
+    } catch (_) {
+      line.classList.remove('is-loading');
     }
   });
 
-  /* ---------- Personnel record: quantity, variants, requisition ---------- */
-  document.addEventListener('click', (e) => {
-    const step = e.target.closest('[data-qty-step]');
-    if (!step) return;
-    const input = $('.qty__input', step.closest('.qty'));
-    input.value = Math.max(1, (parseInt(input.value, 10) || 1) + Number(step.dataset.qtyStep));
-  });
-
+  /* ---------- Product: size chips and add to bag ---------- */
   $$('[data-product-section]').forEach((section) => {
     const json = $('[data-product-json]', section);
     const picker = $('[data-variant-picker]', section);
@@ -373,9 +144,8 @@
     const markAvailability = () => {
       const sel = selected();
       $$('input[data-option-index]', picker).forEach((input) => {
-        const idx = Number(input.dataset.optionIndex);
         const candidate = sel.slice();
-        candidate[idx] = input.value;
+        candidate[Number(input.dataset.optionIndex)] = input.value;
         const match = variants.find((v) => v.options.every((o, i) => o === candidate[i]));
         input.nextElementSibling.classList.toggle('is-unavailable', !match || !match.available);
       });
@@ -384,18 +154,15 @@
 
     picker.addEventListener('change', async (e) => {
       if (!e.target.matches('input[data-option-index]')) return;
-      const sel = selected();
-      const label = $(`[data-selected-option="${e.target.dataset.optionIndex}"]`, picker);
-      if (label) label.textContent = e.target.value;
       markAvailability();
-
+      const sel = selected();
       const variant = variants.find((v) => v.options.every((o, i) => o === sel[i]));
       const addBtn = $('[data-add-button]', section);
-      const idInput = $('[data-variant-id]', section);
       if (!variant) {
         if (addBtn) { addBtn.disabled = true; addBtn.textContent = theme.strings.unavailable; }
         return;
       }
+      const idInput = $('[data-variant-id]', section);
       if (idInput) idInput.value = variant.id;
       if (addBtn) {
         addBtn.disabled = !variant.available;
@@ -405,37 +172,23 @@
       url.searchParams.set('variant', variant.id);
       window.history.replaceState({}, '', url);
 
-      if (variant.featured_media) {
-        $(`[data-media-id="${variant.featured_media.id}"]`, section)?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-      }
       try {
         const res = await fetch(`${window.location.pathname}?variant=${variant.id}&section_id=${sectionId}`);
         const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
-        ['[data-product-price]', '[data-record-status]'].forEach((sel) => {
-          const fresh = $(sel, doc);
-          const current = $(sel, section);
-          if (fresh && current) current.innerHTML = fresh.innerHTML;
-        });
-      } catch (_) { /* keep current values */ }
+        const fresh = $('[data-product-price]', doc);
+        const current = $('[data-product-price]', section);
+        if (fresh && current) current.innerHTML = fresh.innerHTML;
+      } catch (_) { /* keep the current price */ }
     });
   });
 
-  const stampSeal = (form) => {
-    const seal = $('.record__seal', form.closest('.record__buy') || form.parentElement);
-    if (!seal || reduceMotion) return Promise.resolve();
-    seal.classList.remove('is-stamped');
-    void seal.offsetWidth;
-    seal.classList.add('is-stamped');
-    return new Promise((r) => setTimeout(r, 900));
-  };
-
   document.addEventListener('submit', async (e) => {
     const form = e.target.closest('[data-product-form]');
-    if (!form || theme.cartType !== 'drawer' || !drawerRoot()) return;
+    if (!form || theme.cartType !== 'drawer' || !drawer('cart')) return;
     e.preventDefault();
     const btn = $('[data-add-button]', form);
     const error = $('[data-form-error]', form);
-    const original = btn.textContent;
+    const label = btn.textContent;
     btn.disabled = true;
     btn.textContent = theme.strings.adding;
     if (error) error.hidden = true;
@@ -446,74 +199,15 @@
       const res = await fetch(`${theme.routes.cartAdd}.js`, { method: 'POST', headers: { Accept: 'application/json' }, body });
       const data = await res.json();
       if (!res.ok) throw new Error(data.description || data.message);
-      await stampSeal(form);
-      renderDrawer(data.sections?.['cart-drawer']);
+      renderCart(data.sections?.['cart-drawer']);
       const cart = await (await fetch(`${theme.routes.cart}.js`)).json();
       setCount(cart.item_count);
-      openDrawer();
+      openDrawer('cart');
     } catch (err) {
       if (error) { error.textContent = err.message; error.hidden = false; }
     } finally {
       btn.disabled = false;
-      btn.textContent = original;
+      btn.textContent = label;
     }
   });
-
-  /* ---------- Colleagues (recommendations) ---------- */
-  $$('[data-recommendations]').forEach(async (el) => {
-    if (el.children.length) return;
-    try {
-      const res = await fetch(el.dataset.url);
-      const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
-      const fresh = $('[data-recommendations]', doc);
-      if (fresh && fresh.innerHTML.trim()) el.innerHTML = fresh.innerHTML;
-    } catch (_) { /* optional */ }
-  });
-
-  /* ---------- Screensaver ---------- */
-  const saver = $('[data-screensaver]');
-  if (saver && theme.building.screensaver && !theme.designMode && !reduceMotion) {
-    const logo = $('[data-screensaver-logo]', saver);
-    const clock = $('[data-screensaver-clock]', saver);
-    const delay = (theme.building.screensaverDelay || 45) * 1000;
-    let idleTimer;
-    let raf;
-    let x = 80;
-    let y = 80;
-    let vx = 1.7;
-    let vy = 1.3;
-
-    const bounce = () => {
-      const w = window.innerWidth - logo.offsetWidth;
-      const h = window.innerHeight - logo.offsetHeight;
-      x += vx;
-      y += vy;
-      let hitX = false;
-      let hitY = false;
-      if (x <= 0 || x >= w) { vx *= -1; x = Math.max(0, Math.min(x, w)); hitX = true; }
-      if (y <= 0 || y >= h) { vy *= -1; y = Math.max(0, Math.min(y, h)); hitY = true; }
-      if (hitX || hitY) logo.classList.toggle('is-hue');
-      if (hitX && hitY) toast(theme.strings.corner);
-      logo.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-      if (clock) clock.textContent = new Date().toLocaleTimeString();
-      raf = requestAnimationFrame(bounce);
-    };
-    const show = () => {
-      if (drawerRoot()?.classList.contains('is-open')) return reset();
-      saver.hidden = false;
-      x = Math.random() * (window.innerWidth / 2);
-      y = Math.random() * (window.innerHeight / 2);
-      raf = requestAnimationFrame(bounce);
-    };
-    const reset = () => {
-      if (!saver.hidden) {
-        saver.hidden = true;
-        cancelAnimationFrame(raf);
-      }
-      clearTimeout(idleTimer);
-      idleTimer = setTimeout(show, delay);
-    };
-    ['pointermove', 'pointerdown', 'keydown', 'scroll', 'touchstart', 'wheel'].forEach((ev) => window.addEventListener(ev, reset, { passive: true }));
-    reset();
-  }
 })();

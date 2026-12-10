@@ -1,11 +1,8 @@
-<section class="eliminated page-width">
-  <div class="eliminated__sheet">
-    <p class="type">{{ 'templates.404.memo' | t }}</p>
-    <h1 class="display display--xl">{{ 'templates.404.title' | t }}</h1>
-    <p class="eliminated__text">{{ 'templates.404.subtext' | t }}</p>
-    <span class="stamp-ink stamp-ink--red eliminated__stamp">{{ 'templates.404.stamp' | t }}</span>
-    <a href="{{ routes.root_url }}" class="brass-button" data-elevator-link data-floor="L"><span class="brass-button__dot" aria-hidden="true"></span>{{ 'templates.404.back' | t }}</a>
-  </div>
+<section class="empty empty--page page-width">
+  <p class="caps meta">404</p>
+  <h1 class="display">{{ 'templates.404.title' | t }}</h1>
+  <p class="display display--italic">{{ 'templates.404.subtext' | t }}</p>
+  <a href="{{ routes.root_url }}" class="text-link">{{ 'templates.404.back' | t }}</a>
 </section>
 
 {% schema %}

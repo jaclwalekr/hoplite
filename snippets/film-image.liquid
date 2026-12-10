@@ -1,0 +1,21 @@
+{%- comment -%}
+  Image inside a film frame (grade, grain and dust come from body classes).
+  Accepts: image, sizes, widths, loading ('lazy'), preload (bool), class, alt, placeholder ('lifestyle-1'), leak (bool)
+{%- endcomment -%}
+{%- liquid
+  assign widths = widths | default: '480, 720, 960, 1280, 1600, 2000'
+  assign sizes = sizes | default: '100vw'
+  assign loading = loading | default: 'lazy'
+-%}
+<div class="film{% if leak %} film--leak{% endif %} {{ class }}">
+  {%- if image != blank -%}
+    {%- assign alt_text = alt | default: image.alt -%}
+    {%- if preload -%}
+      {{ image | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', preload: true, sizes: sizes, widths: widths, class: 'film__img', alt: alt_text }}
+    {%- else -%}
+      {{ image | image_url: width: 2400 | image_tag: loading: loading, sizes: sizes, widths: widths, class: 'film__img', alt: alt_text }}
+    {%- endif -%}
+  {%- else -%}
+    {{ placeholder | default: 'lifestyle-1' | placeholder_svg_tag: 'film__img placeholder-svg' }}
+  {%- endif -%}
+</div>

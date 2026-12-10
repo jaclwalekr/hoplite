@@ -1,5 +1,5 @@
 {%- comment -%}
-  Accepts: product (required)
+  Accepts: product (required), use_from (bool)
 {%- endcomment -%}
 {%- liquid
   assign target = product.selected_or_first_available_variant | default: product
@@ -10,13 +10,16 @@
     assign on_sale = true
   endif
 -%}
-<div class="price{% if on_sale %} price--sale{% endif %}{% unless product.available %} price--sold-out{% endunless %}">
+<div class="price{% unless product.available %} price--sold-out{% endunless %}">
   {%- if product.price_varies and use_from -%}
     <span class="price__regular">{{ 'products.product.price_from' | t: price: product.price_min | money }}</span>
   {%- else -%}
-    <span class="price__regular">{{ price | money_with_currency }}</span>
+    <span class="price__regular">{{ price | money }}</span>
   {%- endif -%}
   {%- if on_sale -%}
     <s class="price__compare">{{ compare_at | money }}</s>
   {%- endif -%}
+  {%- unless product.available -%}
+    <span class="price__note italic">{{ 'products.product.sold_out' | t }}</span>
+  {%- endunless -%}
 </div>

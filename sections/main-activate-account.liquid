@@ -1,12 +1,12 @@
 <section class="account page-width page-width--form">
   <header class="page-head">
-    <h1 class="display display--lg">{{ 'customer.activate.title' | t }}</h1>
+    <h1 class="display">{{ 'customer.activate.title' | t }}</h1>
   </header>
   {%- form 'activate_customer_password', class: 'form-stack' -%}
-    {%- if form.errors -%}<p class="form-status form-status--error" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
-    <label class="type" for="ActivatePassword">{{ 'customer.fields.password' | t }}</label>
+    {%- if form.errors -%}<p class="form-status" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+    <label class="caps" for="ActivatePassword">{{ 'customer.fields.password' | t }}</label>
     <input class="field" type="password" id="ActivatePassword" name="customer[password]" autocomplete="new-password" required>
-    <label class="type" for="ActivatePasswordConfirm">{{ 'customer.fields.password_confirm' | t }}</label>
+    <label class="caps" for="ActivatePasswordConfirm">{{ 'customer.fields.password_confirm' | t }}</label>
     <input class="field" type="password" id="ActivatePasswordConfirm" name="customer[password_confirmation]" autocomplete="new-password" required>
     <button class="button button--full">{{ 'customer.activate.submit' | t }}</button>
     <button class="button button--ghost button--full" name="decline">{{ 'customer.activate.decline' | t }}</button>

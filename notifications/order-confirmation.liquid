@@ -1,0 +1,53 @@
+{% comment %}
+  Nothing Urgent: order confirmation.
+  Paste into Settings → Notifications → Order confirmation. Same serif, paper ground, wordmark only, one line of copy, no discount blocks.
+{% endcomment %}
+{% capture email_title %}Thank you.{% endcapture %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>{{ email_title }}</title>
+    <style>
+      body { margin: 0; background: #EFE8DC; color: #1A1714; font-family: Lora, Georgia, 'Times New Roman', serif; font-size: 16px; line-height: 1.65; }
+      .wrap { max-width: 560px; margin: 0 auto; padding: 56px 28px 72px; }
+      .mark { text-align: center; text-transform: uppercase; letter-spacing: .34em; font-size: 15px; margin: 0 0 64px; }
+      h1 { font-weight: 400; font-size: 40px; line-height: 1; letter-spacing: -.01em; margin: 0; }
+      .line { font-style: italic; font-size: 22px; line-height: 1.2; margin: .3em 0 48px; }
+      .caps { text-transform: uppercase; letter-spacing: .14em; font-size: 11px; color: #1A1714; }
+      table { width: 100%; border-collapse: collapse; }
+      td { padding: 14px 0; border-top: 1px solid #C6AE93; vertical-align: top; font-size: 15px; }
+      .r { text-align: right; white-space: nowrap; }
+      .meta { font-size: 13px; letter-spacing: .04em; opacity: .8; }
+      .btn { display: inline-block; margin-top: 40px; padding: 14px 32px; border: 1px solid #1A1714; border-radius: 2px; color: #1A1714; text-decoration: none; text-transform: uppercase; letter-spacing: .14em; font-size: 11px; }
+      .foot { margin-top: 64px; text-align: center; font-style: italic; font-size: 14px; opacity: .8; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <p class="mark">{{ shop.name }}</p>
+      <h1>{{ email_title }}</h1>
+      <p class="line">Your order {{ order_name }} is with us. Nothing urgent; it leaves on Thursday.</p>
+
+      <table role="presentation">
+        {% for line in subtotal_line_items %}
+          <tr>
+            <td>{{ line.product.title }}{% if line.variant.title != 'Default Title' %}<br><span class="meta">{{ line.variant.title }}</span>{% endif %}</td>
+            <td class="r meta">{{ line.quantity }} &times; {{ line.final_price | money }}</td>
+          </tr>
+        {% endfor %}
+        <tr><td class="caps">Subtotal</td><td class="r meta">{{ subtotal_price | money }}</td></tr>
+        {% if shipping_price > 0 %}<tr><td class="caps">Delivery</td><td class="r meta">{{ shipping_price | money }}</td></tr>{% endif %}
+        {% if tax_price > 0 %}<tr><td class="caps">Tax</td><td class="r meta">{{ tax_price | money }}</td></tr>{% endif %}
+        <tr><td class="caps">Total</td><td class="r">{{ total_price | money_with_currency }}</td></tr>
+      </table>
+
+      {% if order_status_url %}
+        <p style="text-align: center;"><a class="btn" href="{{ order_status_url }}">View your order</a></p>
+      {% endif %}
+
+      <p class="foot">In good time.</p>
+    </div>
+  </body>
+</html>

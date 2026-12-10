@@ -1,0 +1,42 @@
+<section class="statement statement--{{ section.settings.tone }} statement--{{ section.settings.spacing }}" data-reveal>
+  <div class="page-width statement__inner">
+    {%- if section.settings.line_1 != blank -%}
+      <p class="display statement__line">{{ section.settings.line_1 }}</p>
+    {%- endif -%}
+    {%- if section.settings.line_2 != blank -%}
+      <p class="display display--italic statement__line statement__line--2">{{ section.settings.line_2 }}</p>
+    {%- endif -%}
+    {%- if section.settings.link_label != blank -%}
+      <a href="{{ section.settings.link | default: routes.all_products_collection_url }}" class="text-link statement__link">{{ section.settings.link_label }}</a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Statement band",
+  "class": "section-statement",
+  "settings": [
+    { "type": "text", "id": "line_1", "label": "Display line", "default": "Nothing urgent." },
+    { "type": "text", "id": "line_2", "label": "Italic line", "default": "Heavy cotton, cut square, printed once at the chest." },
+    { "type": "text", "id": "link_label", "label": "Link label" },
+    { "type": "url", "id": "link", "label": "Link" },
+    {
+      "type": "select", "id": "tone", "label": "Ground", "default": "paper",
+      "options": [
+        { "value": "paper", "label": "Paper" },
+        { "value": "oat", "label": "Oat" },
+        { "value": "rose", "label": "Dusty rose (use once)" }
+      ]
+    },
+    {
+      "type": "select", "id": "spacing", "label": "Margins", "default": "vast",
+      "options": [
+        { "value": "generous", "label": "Generous" },
+        { "value": "vast", "label": "Vast" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Statement band" }]
+}
+{% endschema %}

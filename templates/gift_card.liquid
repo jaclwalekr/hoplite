@@ -10,21 +10,21 @@
   </head>
   <body class="template-gift-card">
     <main class="gift-card page-width page-width--form">
-      <p class="wordmark wordmark--lg">{{ shop.name }}</p>
-      <p class="type">{{ 'gift_cards.eyebrow' | t }}</p>
-      <h1 class="display display--lg">{{ gift_card.initial_value | money }}</h1>
+      <p class="gift-card__brand">{% render 'wordmark', size: 'lg' %}</p>
+      <p class="caps">{{ 'gift_cards.eyebrow' | t }}</p>
+      <h1 class="display">{{ gift_card.initial_value | money }}</h1>
       {%- if gift_card.expired or gift_card.enabled == false -%}
-        <p class="type muted">{{ 'gift_cards.expired' | t }}</p>
+        <p class="caps meta">{{ 'gift_cards.expired' | t }}</p>
       {%- endif -%}
       {%- if gift_card.balance != gift_card.initial_value -%}
-        <p class="type">{{ 'gift_cards.remaining' | t: balance: gift_card.balance | money }}</p>
+        <p class="caps">{{ 'gift_cards.remaining' | t: balance: gift_card.balance | money }}</p>
       {%- endif -%}
       <p class="gift-card__code">{{ gift_card.code | format_code }}</p>
       {%- if gift_card.pass_url -%}
-        <a href="{{ gift_card.pass_url }}" class="link-button">{{ 'gift_cards.apple_wallet' | t }}</a>
+        <a href="{{ gift_card.pass_url }}" class="text-link">{{ 'gift_cards.apple_wallet' | t }}</a>
       {%- endif -%}
-      <a href="{{ shop.url }}" class="button">{{ 'gift_cards.shop' | t }}</a>
-      <button type="button" class="link-button" onclick="window.print()">{{ 'gift_cards.print' | t }}</button>
+      <a href="{{ shop.url }}" class="button caps">{{ 'gift_cards.shop' | t }}</a>
+      <button type="button" class="text-link" onclick="window.print()">{{ 'gift_cards.print' | t }}</button>
     </main>
   </body>
 </html>

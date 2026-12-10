@@ -17,8 +17,8 @@ function loadSettings() {
   const schema = JSON.parse(read('config/settings_schema.json'));
   const s = {};
   for (const g of schema) for (const x of g.settings || []) if ('default' in x) s[x.id] = x.default;
-  const families = { cormorant_n5: ['Cormorant', 500, 'serif'], instrument_sans_n4: ['Instrument Sans', 400, 'sans-serif'], ibm_plex_mono_n4: ['IBM Plex Mono', 400, 'monospace'] };
-  for (const id of ['font_heading', 'font_body', 'font_accent']) {
+  const families = { instrument_serif_n4: ['Instrument Serif', 400, 'serif'], lora_n4: ['Lora', 400, 'serif'] };
+  for (const id of ['font_display', 'font_body']) {
     const [family, weight, fallback] = families[s[id]] || ['serif', 400, 'serif'];
     s[id] = { family: `"${family}"`, fallback_families: fallback, weight };
   }
@@ -26,51 +26,66 @@ function loadSettings() {
 }
 
 /* ---------- Sample catalogue ---------- */
-const img = (id) => ({ src: `https://images.unsplash.com/${id}`, alt: '', width: 1600, height: 2000 });
+const img = (id, w = 1600, h = 2000) => ({ src: `https://images.unsplash.com/${id}`, alt: '', width: w, height: h, aspect_ratio: w / h });
 const SIZES = ['XS', 'S', 'M', 'L', 'XL'];
-const product = (id, handle, title, type, price, photos, { tags = [], compare = 0, soldOut = false, description } = {}) => {
-  const media = photos.map((p, j) => ({ ...img(p), id: id * 10 + j, media_type: 'image' }));
+const product = (id, handle, title, price, photos, { soldOut = false, compare = 0, missing = [0], description, line, motif, set, film = 'Portra 400, pushed one stop' } = {}) => {
+  // Last photo is landscape: the full-bleed shot from the same set.
+  const media = photos.map((p, j) => {
+    const im = j === photos.length - 1 && photos.length > 2 ? img(p, 2400, 1600) : img(p);
+    return { ...im, id: id * 10 + j, media_type: 'image', preview_image: im };
+  });
   const variants = SIZES.map((size, k) => ({
     id: id * 100 + k, title: size, options: [size], option1: size,
-    available: !soldOut && k !== 0, price, compare_at_price: compare, featured_media: null,
+    available: !soldOut && !missing.includes(k), price, compare_at_price: compare, featured_media: null,
   }));
+  const mf = (value) => (value ? { value } : null);
   return {
-    id, handle, title, type, vendor: 'Idle Hours & Co.', url: `/products/${handle}`,
+    id, handle, title, type: 'Tee', vendor: 'Nothing Urgent', url: `/products/${handle}`,
     price, price_min: price, price_varies: false, compare_at_price: compare, available: !soldOut,
-    tags, media, featured_media: media[0], variants, has_only_default_variant: false,
-    description: description || '<p>A heavyweight tee printed with our most honest job title. Boxy, dropped shoulder, ribbed collar that holds its shape through years of not going anywhere.</p>',
+    tags: [], media, featured_media: media[0], variants, has_only_default_variant: false,
+    metafields: { custom: { serif_line: mf(line), print_motif: mf(motif), set_name: mf(set), film_stock: mf(film) } },
+    description: description || '<p>A heavyweight cotton tee, cut square and printed once at the chest. It starts stiff and softens over a summer of wear.</p>',
   };
 };
 const PRODUCTS = [
-  product(1201, 'full-time-unemployed-tee', 'Full-Time Unemployed Graphic Tee', 'Graphic tees', 4900, ['photo-1521572163474-6864f9cf17ab', 'photo-1529139574466-a303027c1d8b'], { tags: ['Bestseller'] }),
-  product(1202, 'unemployed-tee', 'Unemployed Graphic Tee', 'Graphic tees', 4900, ['photo-1489987707025-afc232f7ea0f', 'photo-1552374196-1ab2a1c593e8'], { soldOut: true }),
-  product(1203, 'neet-desktop-tee', 'NEET Desktop Graphic Tee', 'Graphic tees', 4900, ['photo-1503342217505-b0a15ec3261c', 'photo-1521572163474-6864f9cf17ab'], { tags: ['New'] }),
-  product(1204, 'out-of-office-crewneck', 'Out of Office Crewneck', 'Knitwear', 12500, ['photo-1529139574466-a303027c1d8b', 'photo-1515886657613-9f3515b0c78f'], { compare: 14500, description: '<p>Loopback cotton fleece, brushed inside. For meetings you will not be attending.</p>' }),
-  product(1205, 'early-retirement-knit', 'Early Retirement Merino Knit', 'Knitwear', 18500, ['photo-1516826957135-700dedea698c', 'photo-1490481651871-ab68de25d43d'], { tags: ['New'], description: '<p>Extra-fine merino, fully fashioned. Retire early; retire warm.</p>' }),
-  product(1206, 'lunch-break-tee', 'Two-Hour Lunch Break Tee', 'Graphic tees', 5200, ['photo-1552374196-1ab2a1c593e8', 'photo-1489987707025-afc232f7ea0f']),
+  product(1201, 'candle-tee', 'Candle Tee', 6800, ['photo-1627225924765-552d49cf47ad', 'photo-1581655353564-df123a1eb820', 'photo-1507652313519-d4e9174996dd'], { line: 'A small light, kept low.', motif: 'Candle, line drawing', set: 'The plaster room' }),
+  product(1202, 'pear-tee', 'Pear Tee', 6800, ['photo-1586790170083-2f9ceadc732d', 'photo-1562157873-818bc0726f68', 'photo-1485462537746-965f33f7f6a7'], { line: 'Ripe in its own time.', motif: 'Pear, ink wash', set: 'The arches' }),
+  product(1203, 'keyhole-tee', 'Keyhole Tee', 7200, ['photo-1503341504253-dff4815485f1', 'photo-1618354691373-d851c5c3a990', 'photo-1519710164239-da123dc03ef4'], { line: 'Something to look through.', motif: 'Keyhole, woodcut', set: 'The white room', missing: [0, 4] }),
+  product(1204, 'doorway-tee', 'Doorway Tee', 7200, ['photo-1618354691373-d851c5c3a990', 'photo-1583743814966-8936f5b7be1a', 'photo-1485462537746-965f33f7f6a7'], { line: 'Stand in it a while.', motif: 'Doorway, line drawing', set: 'The arches' }),
+  product(1205, 'arch-tee', 'Arch Tee', 6800, ['photo-1521572163474-6864f9cf17ab', 'photo-1622445275463-afa2ab738c34'], { line: 'Holds the weight, quietly.', motif: 'Arch, pencil', set: 'The plaster room', soldOut: true }),
+  product(1206, 'plinth-tee', 'Plinth Tee', 7600, ['photo-1576566588028-4147f3842f27', 'photo-1552374196-1ab2a1c593e8'], { line: 'Something to rest on.', motif: 'Plinth, screen print', set: 'The stone floor' }),
 ];
-const SORTS = [{ value: 'manual', name: 'Featured' }, { value: 'price-ascending', name: 'Price, low to high' }, { value: 'price-descending', name: 'Price, high to low' }, { value: 'title-ascending', name: 'Alphabetically, A-Z' }];
-const collectionFor = (handle, sortBy) => {
-  const knit = handle === 'knitwear';
-  let items = PRODUCTS.filter((p) => !knit || p.type === 'Knitwear');
+const SORTS = [{ value: 'manual', name: 'Featured' }, { value: 'price-ascending', name: 'Price, low to high' }];
+const collectionFor = (handle, sortBy, params = new URLSearchParams()) => {
+  const sizes = params.getAll('filter.v.option.size');
+  let items = PRODUCTS.filter((p) => !sizes.length || p.variants.some((v) => v.available && sizes.includes(v.title)));
   if (sortBy === 'price-ascending') items = [...items].sort((a, b) => a.price - b.price);
-  if (sortBy === 'price-descending') items = [...items].sort((a, b) => b.price - a.price);
-  if (sortBy === 'title-ascending') items = [...items].sort((a, b) => a.title.localeCompare(b.title));
+  const sizeFilter = {
+    type: 'list', label: 'Size', param_name: 'filter.v.option.size',
+    values: SIZES.map((s) => ({ label: s, value: s, param_name: 'filter.v.option.size', active: sizes.includes(s), count: PRODUCTS.filter((p) => p.variants.some((v) => v.available && v.title === s)).length })),
+  };
+  sizeFilter.active_values = sizeFilter.values.filter((v) => v.active);
+  const priceFilter = { type: 'price_range', label: 'Price', active_values: [], range_max: 7600, min_value: { param_name: 'filter.v.price.gte', value: null }, max_value: { param_name: 'filter.v.price.lte', value: null } };
   return {
-    handle: handle || 'all', title: knit ? 'Knitwear' : 'Clothing', url: `/collections/${handle || 'all'}`,
-    products: items, products_count: items.length, description: knit ? '<p>Executive lounge attire. Business casual, minus the business.</p>' : '',
-    filters: [], sort_options: SORTS, sort_by: sortBy || '', default_sort_by: 'manual',
+    handle: handle || 'all', title: 'The collection', url: `/collections/${handle || 'all'}`,
+    products: items, products_count: items.length, description: '<p>Heavyweight tees, cut square, each printed once at the chest. Made in small runs.</p>',
+    filters: [sizeFilter, priceFilter], sort_options: SORTS, sort_by: sortBy || '', default_sort_by: 'manual',
   };
 };
+const ARTICLES = [
+  { id: 1, title: 'On plaster', handle: 'on-plaster', image: img('photo-1507652313519-d4e9174996dd', 2400, 1600), author: 'The studio', published_at: '2026-10-02', excerpt: 'Building a set that holds still long enough to be photographed.' },
+  { id: 2, title: 'Arches, in October', handle: 'arches-in-october', image: img('photo-1485462537746-965f33f7f6a7', 2400, 1600), author: 'The studio', published_at: '2026-09-11', excerpt: 'Notes from a week of light moving slowly along one wall.' },
+].map((a) => ({ ...a, url: `/blogs/journal/${a.handle}`, content: '<p>The set took three weeks to build and one afternoon to photograph. We wanted something that would sit still: a step, a curved wall, a plinth with nothing on it.</p><blockquote><p>A room with nothing in it but light.</p></blockquote><p>Plaster takes a long time to dry. In the meantime there is little to do but wait, which suited us. The shirts were printed in the same weeks, and by the time the walls had set the cotton had softened.</p><p>Every photograph was made on the same film stock, so the pictures would read as one roll rather than a catalogue.</p>' }));
+const BLOG = { title: 'Journal', url: '/blogs/journal', articles: ARTICLES, articles_count: ARTICLES.length };
 const withVariant = (p, variantId) => {
   const chosen = p.variants.find((v) => String(v.id) === String(variantId)) || p.variants.find((v) => v.available) || p.variants[0];
   return { ...p, selected_or_first_available_variant: chosen, options_with_values: [{ name: 'Size', values: SIZES, selected_value: chosen.option1 }] };
 };
 
 /* ---------- Menus ---------- */
-const MAIN_LINKS = [['Lobby', '/'], ['Staff directory', '/collections/all'], ['Knitwear', '/collections/knitwear'], ['Contact', '/pages/contact']];
+const MAIN_LINKS = [['Collection', '/collections/all'], ['Journal', '/blogs/journal'], ['About', '/pages/about']];
 const mainMenu = (pathname) => ({ links: MAIN_LINKS.map(([title, url]) => ({ title, url, links: [], active: url === pathname, child_active: false })) });
-const FOOTER_MENU = { links: ['Shipping', 'Returns', 'Terms & conditions', 'Privacy policy', 'Contact'].map((t) => ({ title: t, url: '/pages/' + t.toLowerCase().replace(/\W+/g, '-') })) };
+const FOOTER_MENU = { links: ['Delivery', 'Returns', 'Care', 'Contact'].map((t) => ({ title: t, url: '/pages/' + t.toLowerCase().replace(/\W+/g, '-') })) };
 const menuFor = (handle, pathname) => (handle === 'footer' ? FOOTER_MENU : mainMenu(pathname));
 
 /* ---------- Carts (one per browser, cookie keyed) ---------- */
@@ -131,6 +146,14 @@ engine.registerFilter('media_tag', () => '');
 engine.registerFilter('format_address', () => '');
 engine.registerFilter('default_errors', () => '');
 engine.registerFilter('format_code', (s) => s);
+engine.registerFilter('payment_type_svg_tag', () => '');
+// Shopify's named date formats (format: 'date') are not in liquidjs.
+const strftimeDate = engine.filters.date;
+engine.registerFilter('date', function (v, ...args) {
+  if (args.some((a) => Array.isArray(a) && a[0] === 'format')) return new Date(v).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  return strftimeDate.call(this, v, ...args);
+});
+engine.registerFilter('truncatewords', (s, n = 15) => { const w = String(s ?? '').split(/\s+/); return w.length > n ? `${w.slice(0, n).join(' ')}…` : w.join(' '); });
 
 class FormTag extends Tag {
   constructor(token, remain, liquid) {
@@ -178,13 +201,17 @@ engine.registerTag('schema', class extends BlockTag {
 /* ---------- Rendering ---------- */
 // Stock photography stands in for merchant-uploaded images.
 const SECTION_IMAGES = {
-  'lobby-board': { image: img('photo-1516826957135-700dedea698c') },
-  'editorial-memo': { image: img('photo-1490481651871-ab68de25d43d') },
+  'hero-layered': {
+    image_ground: img('photo-1485462537746-965f33f7f6a7', 2400, 1600),
+    image_figure: img('photo-1552374196-1ab2a1c593e8', 2400, 1600),
+    image_veil: img('photo-1507525428034-b723cf961d3e', 2400, 1600),
+  },
+  'editorial-fullbleed': { image: img('photo-1507652313519-d4e9174996dd', 2400, 1600) },
 };
-const BLOCK_IMAGES = { door: [img('photo-1503342217505-b0a15ec3261c'), img('photo-1515886657613-9f3515b0c78f'), img('photo-1552374196-1ab2a1c593e8')] };
+const BLOCK_IMAGES = { set: [img('photo-1552374196-1ab2a1c593e8'), img('photo-1485462537746-965f33f7f6a7'), img('photo-1519710164239-da123dc03ef4')] };
 
 const parseSchema = (src) => JSON.parse(src.match(/{%\s*schema\s*%}([\s\S]*?){%\s*endschema\s*%}/)[1]);
-async function renderSection(type, id, data, g) {
+async function renderSection(type, id, data, g, index = 0) {
   const src = read(`sections/${type}.liquid`);
   const schema = parseSchema(src);
   const resolve = (defs, values, imageFor) => {
@@ -208,20 +235,21 @@ async function renderSection(type, id, data, g) {
     const n = counters[b.type] - 1;
     return { id: bid, type: b.type, shopify_attributes: '', settings: resolve(def.settings, b.settings, () => BLOCK_IMAGES[b.type]?.[n] || null) };
   });
-  const html = await engine.parseAndRender(src, { ...g, section: { id, settings, blocks } });
+  const html = await engine.parseAndRender(src, { ...g, section: { id, index, settings, blocks } });
   return `<div id="shopify-section-${id}" class="shopify-section ${schema.class || ''}">${html}</div>`;
 }
 
 function globalsFor({ template, pathname, cart, extra = {} }) {
   const settings = loadSettings();
-  settings.elevator_menu = mainMenu(pathname);
+  const collections = [collectionFor('all')];
+  collections.all = collections[0];
   return {
     settings,
-    shop: { name: 'Idle Hours & Co.', customer_accounts_enabled: true, url: '/' },
-    routes: { root_url: '/', cart_url: '/cart', cart_add_url: '/cart/add', cart_change_url: '/cart/change', search_url: '/search', account_url: '/account', account_login_url: '/account/login', account_register_url: '/account/register', all_products_collection_url: '/collections/all', product_recommendations_url: '/recommendations' },
+    shop: { name: 'Nothing Urgent', customer_accounts_enabled: true, url: '/', enabled_payment_types: [] },
+    routes: { root_url: '/', cart_url: '/cart', cart_add_url: '/cart/add', cart_change_url: '/cart/change', search_url: '/search', account_url: '/account', account_login_url: '/account/login', account_register_url: '/account/register', all_products_collection_url: '/collections/all' },
     cart, template: { name: template }, request: { locale: { iso_code: 'en' }, page_type: template, path: pathname, design_mode: false },
     localization: { available_countries: [], available_languages: [] },
-    current_page: 1, page_title: extra.page_title || 'Idle Hours & Co.', canonical_url: pathname, collections: [collectionFor('all'), collectionFor('knitwear')],
+    current_page: 1, page_title: extra.page_title || 'Nothing Urgent', canonical_url: pathname, collections,
     ...extra,
   };
 }
@@ -230,7 +258,8 @@ async function renderPage(template, g) {
   engine.options.globals = g;
   const tpl = JSON.parse(read(`templates/${template}.json`));
   let content = '';
-  for (const id of tpl.order) content += await renderSection(tpl.sections[id].type, id, tpl.sections[id], g);
+  tpl.order.forEach((id, i) => { tpl.sections[id].index = i + 1; });
+  for (const id of tpl.order) content += await renderSection(tpl.sections[id].type, id, tpl.sections[id], g, tpl.sections[id].index);
   let layoutSrc = read(`layout/${tpl.layout || 'theme'}.liquid`);
   for (const group of ['header-group', 'footer-group']) {
     if (!layoutSrc.includes(`{% sections '${group}' %}`)) continue;
@@ -240,8 +269,8 @@ async function renderPage(template, g) {
     layoutSrc = layoutSrc.replace(`{% sections '${group}' %}`, html);
   }
   layoutSrc = layoutSrc.replace("{% section 'cart-drawer' %}", await renderSection('cart-drawer', 'cart-drawer', {}, g));
-  const head = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;700&family=Instrument+Sans:wght@400;500;700&display=swap">'
-    + '<style>.preview-badge{position:fixed;left:12px;top:44px;z-index:500;padding:4px 8px;background:#1a1915;color:#efe9dd;font:10px/1.4 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;opacity:.75;pointer-events:none}</style>';
+  const head = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">'
+    + '<style>.preview-badge{position:fixed;left:12px;bottom:12px;z-index:500;padding:4px 8px;background:#1a1714;color:#efe8dc;font:10px/1.4 Lora,serif;letter-spacing:.12em;text-transform:uppercase;opacity:.6;pointer-events:none}</style>';
   const html = await engine.parseAndRender(layoutSrc, { ...g, content_for_layout: content, content_for_header: head });
   return html.replace('<body', '<body data-preview').replace(/(<body[^>]*>)/, '$1<div class="preview-badge">Theme preview · sample data</div>');
 }
@@ -264,9 +293,9 @@ const MIME = { '.css': 'text/css', '.js': 'application/javascript', '.svg': 'ima
 http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   const pathname = url.pathname.replace(/\/+$/, '') || '/';
-  const cookie = /ihcart=([\w-]+)/.exec(req.headers.cookie || '')?.[1];
+  const cookie = /nucart=([\w-]+)/.exec(req.headers.cookie || '')?.[1];
   const cartId = cookie || crypto.randomUUID();
-  const headers = cookie ? {} : { 'Set-Cookie': `ihcart=${cartId}; Path=/; SameSite=Lax` };
+  const headers = cookie ? {} : { 'Set-Cookie': `nucart=${cartId}; Path=/; SameSite=Lax` };
   const send = (status, type, body, extraHeaders = {}) => { res.writeHead(status, { 'Content-Type': type, 'Cache-Control': 'no-store', ...headers, ...extraHeaders }); res.end(body); };
   const sendJson = (obj, status = 200) => send(status, 'application/json', JSON.stringify(obj));
 
@@ -302,7 +331,7 @@ http.createServer(async (req, res) => {
       const variantId = Number(form.id);
       const p = PRODUCTS.find((x) => x.variants.some((v) => v.id === variantId));
       const v = p?.variants.find((x) => x.id === variantId);
-      if (!v || !v.available) return pathname.endsWith('.js') ? sendJson({ status: 422, description: 'This position has already been filled.' }, 422) : send(303, 'text/plain', '', { Location: '/cart' });
+      if (!v || !v.available) return pathname.endsWith('.js') ? sendJson({ status: 422, description: 'That size has sold out.' }, 422) : send(303, 'text/plain', '', { Location: '/cart' });
       const qty = Math.max(1, Number(form.quantity) || 1);
       const line = lines.find((l) => l.variantId === variantId);
       if (line) line.quantity += qty; else lines.push({ productId: p.id, variantId, quantity: qty });
@@ -319,7 +348,7 @@ http.createServer(async (req, res) => {
       return sendJson({ ...cartJson(cartFor(cartId)), sections: await sectionsFor(form.sections) });
     }
     if (pathname === '/cart' && req.method === 'POST') {
-      return send(200, 'text/html; charset=utf-8', `<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font:16px/1.6 Georgia,serif;background:#14251D;color:#efe6cf;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center;padding:24px"><div><p style="font:12px monospace;letter-spacing:.1em;text-transform:uppercase;color:#B8995C">Requisition received</p><h1 style="font-weight:500;font-size:44px;margin:.2em 0">Checkout is handled by Shopify.</h1><p>In this preview the requisition stops here. On your store this button opens Shopify Checkout.</p><p><a href="/" style="color:#ead7a3">Return to the lobby</a></p></div>`);
+      return send(200, 'text/html; charset=utf-8', `<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font:16px/1.65 Lora,Georgia,serif;background:#EFE8DC;color:#1A1714;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center;padding:24px"><div><p style="font-size:11px;letter-spacing:.14em;text-transform:uppercase">Preview</p><h1 style="font-weight:400;font-size:44px;margin:.2em 0">Checkout is handled by Shopify.</h1><p style="font-style:italic">On your store this button opens Shopify Checkout.</p><p><a href="/" style="color:inherit;text-underline-offset:4px">Return home</a></p></div>`);
     }
 
     /* Newsletter / customer forms post back to the same page */
@@ -330,24 +359,13 @@ http.createServer(async (req, res) => {
     }
     const extra = { posted_form: postedForm };
 
-    /* Section rendering used by theme.js (variant price swaps, recommendations) */
-    if (pathname === '/recommendations') {
-      const current = PRODUCTS.find((p) => String(p.id) === url.searchParams.get('product_id'));
-      const recs = PRODUCTS.filter((p) => p !== current).slice(0, Number(url.searchParams.get('limit')) || 4);
-      const g = globalsFor({ template: 'product', pathname, cart: cartFor(cartId), extra: { recommendations: { performed: true, products: recs, products_count: recs.length } } });
-      engine.options.globals = g;
-      const tpl = JSON.parse(read('templates/product.json'));
-      const id = url.searchParams.get('section_id') || 'recommendations';
-      return send(200, 'text/html; charset=utf-8', await renderSection(tpl.sections[id]?.type || 'product-recommendations', id, tpl.sections[id], g));
-    }
-
     /* Storefront routes */
     if (pathname === '/') return page('index', extra);
     let m;
     if ((m = pathname.match(/^\/collections\/?([\w-]*)$/))) {
       const handle = m[1] || 'all';
-      if (!['all', 'knitwear', ''].includes(handle)) return page('404', extra, 404);
-      const collection = collectionFor(handle, url.searchParams.get('sort_by'));
+      if (!['all', ''].includes(handle)) return page('404', extra, 404);
+      const collection = collectionFor(handle, url.searchParams.get('sort_by'), url.searchParams);
       return page('collection', { ...extra, collection, page_title: collection.title });
     }
     if ((m = pathname.match(/^\/products\/([\w-]+)$/))) {
@@ -361,17 +379,23 @@ http.createServer(async (req, res) => {
         const tpl = JSON.parse(read('templates/product.json'));
         return send(200, 'text/html; charset=utf-8', await renderSection(tpl.sections[sectionId].type, sectionId, tpl.sections[sectionId], g));
       }
-      return page('product', { ...extra, product: p, collection: collectionFor('all'), page_title: p.title });
+      return page('product', { ...extra, product: p, page_title: p.title });
     }
-    if (pathname === '/cart') return page('cart', { ...extra, page_title: 'In-tray' });
+    if (pathname === '/cart') return page('cart', { ...extra, page_title: 'Bag' });
     if (pathname === '/search') {
       const q = (url.searchParams.get('q') || '').trim();
       const results = q ? PRODUCTS.filter((p) => `${p.title} ${p.type}`.toLowerCase().includes(q.toLowerCase())).map((p) => ({ ...p, object_type: 'product' })) : [];
-      return page('search', { ...extra, search: { performed: !!q, terms: q, results, results_count: results.length }, page_title: 'Lost & found' });
+      return page('search', { ...extra, search: { performed: !!q, terms: q, results, results_count: results.length }, page_title: 'Search' });
+    }
+    if (pathname === '/blogs/journal') return page('blog', { ...extra, blog: BLOG, page_title: 'Journal' });
+    if ((m = pathname.match(/^\/blogs\/journal\/([\w-]+)$/))) {
+      const article = ARTICLES.find((a) => a.handle === m[1]);
+      if (!article) return page('404', extra, 404);
+      return page('article', { ...extra, blog: BLOG, article, page_title: article.title });
     }
     if ((m = pathname.match(/^\/pages\/([\w-]+)$/))) {
       const title = m[1].replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
-      return page('page', { ...extra, page: { title, content: '<p>This page is written by the merchant in Shopify admin. In the preview it is placeholder text, filed in triplicate and never read.</p>' }, page_title: title });
+      return page('page', { ...extra, page: { title, content: '<p>This page is written in Shopify admin. In the preview it holds placeholder text, set in the same narrow column as the journal.</p><blockquote><p>Nothing urgent.</p></blockquote><p>A second paragraph, so the measure and the leading can be judged at length. Body copy stays near sixty characters a line.</p>' }, page_title: title });
     }
     if (pathname === '/password') return page('password', extra);
     return page('404', extra, 404);

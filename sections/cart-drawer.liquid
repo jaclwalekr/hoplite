@@ -1,45 +1,39 @@
-<div class="cart-drawer" data-cart-drawer aria-hidden="true">
-  <div class="cart-drawer__overlay" data-cart-close></div>
-  <aside class="cart-drawer__panel requisition" role="dialog" aria-modal="true" aria-label="{{ 'cart.title' | t }}" tabindex="-1">
-    <div class="requisition__head">
-      <div>
-        <p class="type requisition__form">{{ settings.cart_form_name }}</p>
-        <p class="type muted">{{ 'cart.triplicate' | t }}</p>
-      </div>
-      <button type="button" class="requisition__close" data-cart-close aria-label="{{ 'cart.close' | t }}">{% render 'icon', name: 'close' %}</button>
+<div class="drawer drawer--right cart-drawer" id="CartDrawer" data-cart-drawer data-drawer="cart" aria-hidden="true">
+  <div class="drawer__overlay" data-drawer-close></div>
+  <aside class="drawer__panel" role="dialog" aria-modal="true" aria-label="{{ 'cart.title' | t }}" tabindex="-1">
+    <div class="drawer__head">
+      <p class="caps drawer__label">{{ 'cart.title' | t }} ({{ cart.item_count }})</p>
+      <button type="button" class="text-button caps" data-drawer-close>{{ 'general.close' | t }}</button>
     </div>
-    <p class="display display--sm requisition__title">{{ 'cart.title' | t }} <span class="type">({{ cart.item_count }})</span></p>
 
-    <div class="requisition__body" data-cart-contents>
+    <div class="drawer__body">
       {%- if cart.item_count > 0 -%}
+        {%- if settings.cart_line != blank -%}
+          <p class="display display--italic cart-drawer__line">{{ settings.cart_line }}</p>
+        {%- endif -%}
         {% render 'cart-items' %}
       {%- else -%}
         <div class="cart-empty">
-          <p class="display display--md">{{ 'cart.empty' | t }}</p>
-          <p class="type muted">{{ 'cart.empty_joke' | t }}</p>
-          <a href="{{ routes.all_products_collection_url }}" class="link-type" data-elevator-link data-floor="1">{{ 'cart.continue' | t }} →</a>
+          <p class="display">{{ 'cart.empty' | t }}</p>
+          <p class="display display--italic">{{ 'cart.empty_line' | t }}</p>
+          <a href="{{ routes.all_products_collection_url }}" class="text-link">{{ 'cart.continue' | t }}</a>
         </div>
       {%- endif -%}
     </div>
 
     {%- if cart.item_count > 0 -%}
-      <div class="requisition__foot">
-        <div class="req-total type">
-          <span>{{ 'cart.subtotal' | t }}</span>
-          <span class="req-total__dots" aria-hidden="true"></span>
-          <span class="req-total__value">{{ cart.total_price | money_with_currency }}</span>
-        </div>
-        <div class="requisition__sign">
-          {% render 'signature' %}
-          <span class="type muted">{{ 'cart.authorised' | t }}</span>
+      <div class="drawer__foot">
+        <div class="cart-total">
+          <span class="caps">{{ 'cart.subtotal' | t }}</span>
+          <span class="meta">{{ cart.total_price | money_with_currency }}</span>
         </div>
         {%- if settings.cart_note_text != blank -%}
-          <p class="type muted requisition__fine">{{ settings.cart_note_text }}</p>
+          <p class="meta cart-fine">{{ settings.cart_note_text }}</p>
         {%- endif -%}
         <form action="{{ routes.cart_url }}" method="post">
-          <button type="submit" name="checkout" class="button button--full">{{ 'cart.checkout' | t }}</button>
+          <button type="submit" name="checkout" class="button button--full caps">{{ 'cart.checkout' | t }}</button>
         </form>
-        <a href="{{ routes.cart_url }}" class="type requisition__view">{{ 'cart.view' | t }}</a>
+        <a href="{{ routes.cart_url }}" class="text-link caps cart-drawer__view">{{ 'cart.view' | t }}</a>
       </div>
     {%- endif -%}
   </aside>
@@ -47,7 +41,7 @@
 
 {% schema %}
 {
-  "name": "Requisition drawer",
+  "name": "Cart drawer",
   "class": "section-cart-drawer"
 }
 {% endschema %}

@@ -2,19 +2,15 @@
   "current": "Default",
   "presets": {
     "Default": {
-      "color_paper": "#EFE9DD",
-      "color_paper_2": "#E5DCCB",
-      "color_ink": "#1A1915",
-      "color_muted": "#766E60",
-      "color_line": "#CFC4B0",
-      "color_green": "#14251D",
-      "color_brass": "#B8995C",
-      "color_seal": "#8E2A1C",
-      "font_heading": "cormorant_n5",
-      "font_body": "instrument_sans_n4",
-      "font_accent": "ibm_plex_mono_n4",
-      "cart_type": "drawer",
-      "elevator_menu": "main-menu"
+      "color_paper": "#EFE8DC",
+      "color_oat": "#DCCCBA",
+      "color_sand": "#C6AE93",
+      "color_rose": "#D9BEB8",
+      "color_accent": "#9C4A34",
+      "color_ink": "#1A1714",
+      "font_display": "instrument_serif_n4",
+      "font_body": "lora_n4",
+      "cart_type": "drawer"
     }
   }
 }

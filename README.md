@@ -1,36 +1,59 @@
-# Idle Hours & Co. — Shopify theme
+# Nothing Urgent — Shopify theme
 
-An Online Store 2.0 theme built around one idea: **the store is the headquarters of an old-money company (est. 1897) that has never done a day's work.** Quiet luxury in the materials (ivory paper, boardroom green, brass, engraved serif type), streetwear humour in everything those materials say.
+An Online Store 2.0 theme in the manner of a quiet, film-photographed fashion magazine: paper ground, one serif throughout, wide margins, slow fades, and no urgency of any kind. Built around boxy heavyweight printed tees.
 
-## The building
+## The rules it keeps
 
-| Store part | In the building |
+- **Colour**: paper `#EFE8DC` ground; oat `#DCCCBA` and sand `#C6AE93` for blocks and rules; dusty rose `#D9BEB8` for the hover wash and one editorial band; terracotta `#9C4A34` only as the accent (active link, link hover); ink `#1A1714` for all type. Slate blue and teal belong inside photography only.
+- **Type**: Instrument Serif for display, Lora for text — no sans anywhere, including buttons and forms. Display 44–72px (30–40px on mobile), small caps at 11.5px / 0.14em, body 15–16px at 1.65 leading, 62ch measure. The second line of any statement is italic, one size down.
+- **Buttons**: outline or underline only, no fills, 2px corners at most.
+- **Film**: every image gets the same warm grade, grain and dust specks (Theme settings → Film). Light leaks are per section.
+- **Motion**: opacity + 8px reveals at 700ms, hover zoom capped at 1.02, nothing auto-plays, all off under reduced motion.
+- **Never**: countdowns, stock badges, star ratings, sticky add-to-cart, rounded cards, shadows, UI gradients, icon sets, auto-advancing carousels, entry popups, cross-sell in the cart.
+
+## Sections
+
+| Section | Use |
 | --- | --- |
-| Navigation | Brass elevator panel with an LED floor display. Pressing a floor chimes, closes brass doors, and opens them on the next page. Bottom bar on mobile. |
-| Homepage hero | Split-flap departures board in the lobby; headlines clatter between phrases, departments show OPEN / BOARDING / CANCELLED and link to collections. |
-| Header | Engraved letterhead and a punch-clock time card counting each visitor's "hours not worked". |
-| Announcement bar | Company stock ticker (LEISURE ▲, AMBITION ▼). |
-| Product cards | Personnel files: tab number, paper clip, "Employee of the month" rosette (tag `Bestseller`), "New hire" (tag `New`), "Pay cut" on sale, "Position filled" when sold out. |
-| Collection | Staff directory with a Files / Ledger toggle; the ledger previews each photo at the cursor. |
-| Product page | Personnel record: compensation, start date, typewriter-key size picker, performance review. Adding to the bag stamps a wax "APPROVED" seal. |
-| Cart | Requisition Form 27-B, in triplicate, with a signature that writes itself. |
-| Sections | Business card (tilts, turns over), typed interoffice memo with coffee ring, office-door floor directory, job application newsletter with an acceptance letter, employee-handbook footer. |
-| Idle visitors | Screensaver: the monogram bounces around; hitting a corner earns the day off. |
-| 404 / password | "This position has been eliminated." / a swinging CLOSED sign. |
+| `hero-layered` | Double-exposure hero: ground (arches, water, sky), translucent figure, optional third exposure. Letterspaced wordmark top, italic line bottom-left, text link bottom-right, all on paper scrims. Max 82vh, ground image preloaded. |
+| `statement-band` | Display line + italic line, centred, vast margins. Paper, oat, or rose (use rose once). |
+| `featured-asymmetric` | Three products: one across 8 columns, two across 4, offset vertically. |
+| `editorial-fullbleed` | One photograph, one small italic caption beneath. On product pages it can use the product's last image. |
+| `set-grid` | Up to three studio images with one line each, hairline sand rules between. |
+| `worn-with` | Three products in a row (picked, or three others from the catalogue). |
+| `accordion-detail` | Standalone hairline accordions for pages. |
+| `newsletter` | "At leisure." — one field, one text button. |
 
-## Install
+The product page has blocks for title (with the italic metafield line), price, description, size chips, a single outline add button, motif/set/film notes, and Detail / Fit / Delivery accordions. Collections have a 2/3-column grid with an uneven rhythm, a "Filter" link that opens a drawer, and sorting reduced to *Editor's order* and *Price*. The cart drawer opens with "Nothing urgent." above the items.
+
+## Metafields
+
+Create these product metafield definitions (namespace `custom`, single-line text):
+
+| Key | Shown as |
+| --- | --- |
+| `custom.serif_line` | Italic line under the product name |
+| `custom.print_motif` | "Print" in the notes block |
+| `custom.set_name` | "Set" in the notes block |
+| `custom.film_stock` | "Film" in the notes block |
+
+## Imagery
+
+- First product image: garment squared to the camera, chest print legible, model at half to two-thirds of the frame height. The theme can't enforce this, so it's an upload rule.
+- Last product image: the landscape shot from the same set — the product page shows it full bleed.
+- Paper-toned backgrounds only, never pure white. No coffee cups, laptops, phones or street signage.
+
+## Setup
 
 ```sh
 shopify theme push --unpublished   # or zip the repo and upload in Online Store → Themes
 ```
 
-## Setup checklist
-
-- **Menus**: `main-menu` drives the header and the elevator floors (the homepage link becomes floor L); `footer` becomes the handbook's table of contents.
-- **Homepage**: pick a collection for *Personnel files*, link the lobby board rows and office doors to collections, and upload the arched portrait, memo photo and door photos.
-- **Tags**: `Bestseller` and `New` drive the rosette and stamps.
-- **Theme settings → The building**: turn the elevator, door transition, chime, time card and screensaver on or off, and set the screensaver delay.
+- **Menus**: `main-menu` drives the header; the footer takes up to four columns (menus, a text column, social links).
+- **Homepage**: upload the hero ground and figure images, the editorial image and the three set images, and pick the featured collection.
+- **Filters**: set them up in Search & Discovery; they appear in the Filter drawer.
+- **Email**: `notifications/order-confirmation.liquid` is a matching order-confirmation template. Paste it into Settings → Notifications → Order confirmation. It's excluded from theme uploads.
 
 ## Local preview
 
-`cd dev/preview && npm install && npm start` serves the theme at http://localhost:3000 with sample products and a working in-memory bag. It is excluded from theme uploads by `.shopifyignore`.
+`cd dev/preview && npm install && npm start` serves the theme at http://localhost:3000 with sample products, a working in-memory bag and filters. It is excluded from theme uploads by `.shopifyignore`.
